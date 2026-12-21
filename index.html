@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141416">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="하니타로 — 타로 심리 상담 · 무료 화선 체험판 · 오늘의 운세 · 상담 안내와 가격표">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hanitarot.github.io/hanitarot/">
+<meta property="og:site_name" content="하니타로">
+<meta property="og:title" content="하니타로 · 타로 심리 상담">
+<meta property="og:description" content="타로 심리 상담 · 14:00~새벽 4시 · 문의 24시간 — 무료 화선 체험판과 오늘의 운세, 상담 안내·가격표, SNS">
+<meta property="og:image" content="https://hanitarot.github.io/hanitarot/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="하니타로 · 타로 심리 상담">
+<meta name="twitter:description" content="타로 심리 상담 · 14:00~새벽 4시 · 문의 24시간 — 무료 화선 체험판과 오늘의 운세, 상담 안내·가격표, SNS">
+<meta name="twitter:image" content="https://hanitarot.github.io/hanitarot/og-logo.jpg">
+<title>하니타로 · 타로 심리 상담</title>
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="assets/hero-ink.png">
+<link rel="preload" as="image" href="logo-mark.png">
+<style>
+  :root{
+    --bg:#0c0c0e;
+    --bg-app:#141416;
+    --bg-soft:#1a1b20;
+    --surface:#212229;
+    --ivory:#ece6d8;
+    --text:#e8e9ec;
+    --text-2:#c5c8ce;
+    --text-mute:#8e939e;
+    --text-faint:#6b7280;
+    --line:rgba(236,230,216,.10);
+    --line-2:rgba(236,230,216,.18);
+    --accent:#d45b5b;
+    --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
+  html.lb-open,html.lb-open body{overflow:hidden}
+  body{
+    background:#0c0c0e;
+    color:var(--text);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .app{
+    position:relative;
+    max-width:440px;
+    margin:0 auto;
+    min-height:100vh;min-height:100dvh;
+    padding:0 20px calc(22px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(110% 34% at 50% 0%, #1e1f25 0%, rgba(20,20,22,0) 70%),
+      radial-gradient(90% 28% at 50% 100%, #17171b 0%, rgba(16,16,18,0) 70%),
+      var(--bg-app);
+    box-shadow:0 0 90px rgba(0,0,0,.7);
+    overflow:hidden;
+  }
+
+  /* ───────── hero ───────── */
+  .hero{position:relative;isolation:isolate;text-align:center;padding:calc(88px + env(safe-area-inset-top)) 0 22px}
+  .hero-glow{
+    position:absolute;left:50%;top:calc(156px + env(safe-area-inset-top));width:360px;height:360px;
+    transform:translate(-50%,-50%);z-index:-2;pointer-events:none;
+    background:radial-gradient(circle at 50% 50%, rgba(236,229,213,.11) 0%, rgba(236,229,213,.035) 36%, rgba(236,229,213,0) 66%);
+  }
+  .hero-art{
+    position:absolute;left:50%;top:calc(156px + env(safe-area-inset-top));width:440px;height:722px;
+    transform:translate(-50%,-50%);z-index:-1;pointer-events:none;opacity:.96;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.5) 77%,rgba(0,0,0,0) 96%);
+            mask-image:linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.5) 77%,rgba(0,0,0,0) 96%);
+  }
+  .hero-art img{display:block;width:100%;height:100%;object-fit:contain}
+  .hero-logo{
+    position:relative;display:block;width:128px;height:128px;margin:0 auto;
+    animation:rise .7s cubic-bezier(.2,.8,.25,1) both;
+  }
+  .hero-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(236,229,213,.10))}
+  .hero-title{
+    margin:30px 0 0;font-size:31px;font-weight:700;letter-spacing:.12em;text-indent:.12em;
+    color:var(--ivory);font-family:var(--sans);
+    text-shadow:0 2px 24px rgba(0,0,0,.65);
+    animation:rise .7s .08s cubic-bezier(.2,.8,.25,1) both;
+  }
+  .hero-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:216px;margin:15px auto 12px;animation:rise .7s .14s cubic-bezier(.2,.8,.25,1) both}
+  .hero-rule span{flex:1;height:1px;background:linear-gradient(90deg,rgba(236,230,216,0),rgba(236,230,216,.34))}
+  .hero-rule span:last-child{background:linear-gradient(90deg,rgba(236,230,216,.34),rgba(236,230,216,0))}
+  .hero-rule i{display:block;width:6px;height:6px;background:var(--accent);transform:rotate(45deg);border-radius:1px;box-shadow:0 0 10px rgba(212,91,91,.6)}
+  .hero-sub{margin:0;font-size:12.5px;line-height:1.5;letter-spacing:.02em;color:#c9c3b5;text-shadow:0 1px 12px rgba(0,0,0,.85);animation:rise .7s .18s cubic-bezier(.2,.8,.25,1) both}
+  .hero-sub b{color:var(--text-faint);font-weight:500;margin:0 4px}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* 프로필 사진 자리 (사진 확정 후 hero 안쪽, hero-sub 아래에 넣는다) */
+  .hero-photo{
+    position:relative;margin:20px auto 0;width:min(100%,320px);padding:6px;border-radius:20px;
+    background:rgba(20,20,22,.62);border:1px solid var(--line-2);
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  .hero-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+
+  /* ───────── sections ───────── */
+  .hub{position:relative;z-index:1}
+  .sec{margin:0 0 20px}
+  .sec-head{display:flex;align-items:center;gap:9px;margin:0 2px 10px}
+  .sec-head::before{content:"";flex:0 0 5px;width:5px;height:5px;background:#cfc7b6;opacity:.85;transform:rotate(45deg);border-radius:1px}
+  .sec-head h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.17em;color:#cfc7b6;white-space:nowrap}
+  .sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(236,230,216,.26),rgba(236,230,216,.02))}
+
+  .btn{
+    position:relative;display:flex;align-items:center;gap:13px;width:100%;
+    padding:14px 15px;border-radius:16px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#212229 0%,#1a1b20 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 22px rgba(0,0,0,.28);
+    color:var(--text);text-decoration:none;font-family:inherit;font-size:inherit;text-align:left;cursor:pointer;
+    transition:transform .12s ease,border-color .16s ease,background .16s ease;
+  }
+  .btn:hover{border-color:var(--line-2)}
+  .btn:active{transform:scale(.985)}
+  .btn + .btn{margin-top:9px}
+  .btn:focus-visible,.sns:focus-visible,.lb-close:focus-visible,.lb-nav:focus-visible,.lb-dot:focus-visible{outline:2px solid rgba(236,230,216,.65);outline-offset:2px}
+  .ico{
+    flex:0 0 42px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(236,230,216,.055);border:1px solid var(--line);color:#ddd6c5;
+  }
+  .ico svg{width:21px;height:21px;display:block}
+  .bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .bt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.005em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bt small{display:block;font-size:12px;color:var(--text-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.005em}
+  .chev{flex:0 0 auto;color:var(--text-faint);display:grid;place-items:center}
+  .chev svg{width:18px;height:18px;display:block}
+
+  /* 메인 CTA */
+  .btn-cta{
+    padding:17px 15px;border-radius:18px;
+    background:linear-gradient(180deg,#d96262 0%,#cb5151 55%,#b94242 100%);
+    border:1px solid rgba(255,255,255,.16);color:#fff;
+    box-shadow:0 12px 30px rgba(190,60,60,.30),inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn-cta:hover{border-color:rgba(255,255,255,.3)}
+  .btn-cta .ico{background:rgba(20,20,22,.18);border-color:rgba(255,255,255,.18);color:#fff}
+  .btn-cta .bt b{font-size:17px;font-weight:700;color:#fff;letter-spacing:-.01em}
+  .btn-cta .bt small{color:rgba(255,255,255,.86)}
+  .btn-cta .chev{color:rgba(255,255,255,.88)}
+
+  .pill{
+    display:inline-block;vertical-align:1px;margin-left:5px;padding:2.5px 7px 3px;border-radius:999px;
+    font-size:10.5px;font-weight:600;letter-spacing:.03em;line-height:1.25;
+    color:#f3b0b0;background:rgba(212,91,91,.16);border:1px solid rgba(212,91,91,.38);
+  }
+
+  /* SNS */
+  .sns-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .sns{
+    display:flex;align-items:center;gap:9px;min-height:62px;padding:11px 10px;border-radius:14px;
+    background:rgba(236,230,216,.045);border:1px solid rgba(236,230,216,.09);
+    text-decoration:none;color:var(--text);transition:border-color .16s ease,background .16s ease,transform .12s ease;
+  }
+  .sns:hover{border-color:var(--line-2);background:rgba(236,230,216,.065)}
+  .sns:active{transform:scale(.985)}
+  .sns-ico{
+    flex:0 0 32px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(14,14,16,.6);border:1px solid var(--line);color:#ddd6c5;
+  }
+  .sns-ico svg{width:17px;height:17px;display:block}
+  .sns-ico .at{font-size:17px;font-weight:700;line-height:1;transform:translateY(-1px)}
+  .sns-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .sns-txt b{font-size:12.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+  .sns-txt small{font-size:11.5px;color:var(--text-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+
+  /* footer */
+  .foot{margin-top:4px;padding-top:16px;border-top:1px solid rgba(236,230,216,.07);text-align:center;font-size:11px;letter-spacing:.14em;color:#5b606a}
+
+  /* ───────── lightbox ───────── */
+  .lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
+  .lb-backdrop{
+    position:absolute;inset:0;background:rgba(7,7,9,.88);opacity:0;transition:opacity .22s ease;
+    -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  }
+  .lb.open .lb-backdrop{opacity:1}
+  .lb-panel{
+    position:relative;z-index:1;width:min(100%,432px);border-radius:20px;overflow:hidden;
+    background:linear-gradient(180deg,#1b1c21 0%,#141418 100%);
+    border:1px solid rgba(236,230,216,.14);
+    box-shadow:0 30px 80px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.05);
+    opacity:0;transform:translateY(12px) scale(.985);
+    transition:transform .26s cubic-bezier(.2,.8,.25,1),opacity .2s ease;
+  }
+  .lb.open .lb-panel{opacity:1;transform:none}
+  .lb-head{display:flex;align-items:center;gap:10px;padding:11px 11px 10px 16px}
+  .lb-title{flex:1;min-width:0;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:#cfc7b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lb-count{flex:0 0 auto;font-size:12px;color:var(--text-mute);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .lb-count b{color:var(--ivory);font-weight:600}
+  .lb-close{
+    flex:0 0 34px;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;cursor:pointer;
+    background:rgba(236,230,216,.06);border:1px solid rgba(236,230,216,.14);color:var(--ivory);padding:0;
+  }
+  .lb-close svg{width:16px;height:16px;display:block}
+  .lb-stage{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#0d0d0f;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .lb-track{display:flex;width:100%;height:100%;transition:transform .3s cubic-bezier(.22,.8,.25,1);will-change:transform}
+  .lb-slide{flex:0 0 100%;width:100%;height:100%;margin:0;display:flex;align-items:center;justify-content:center}
+  .lb-slide img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+  .lb-nav{
+    position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:999px;
+    display:grid;place-items:center;cursor:pointer;padding:0;
+    background:rgba(14,14,16,.62);border:1px solid rgba(236,230,216,.18);color:var(--ivory);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .lb-nav:active{transform:translateY(-50%) scale(.94)}
+  .lb-nav svg{width:18px;height:18px;display:block}
+  .lb-nav.prev{left:8px}
+  .lb-nav.next{right:8px}
+  .lb-foot{display:flex;flex-direction:column;align-items:center;gap:9px;padding:11px 16px calc(14px + env(safe-area-inset-bottom))}
+  .lb-caption{font-size:12.5px;color:var(--text-2);letter-spacing:.02em;text-align:center;min-height:18px}
+  .lb-dots{display:flex;align-items:center;justify-content:center;gap:7px}
+  .lb-dot{width:7px;height:7px;border-radius:999px;padding:0;border:0;background:rgba(236,230,216,.24);cursor:pointer;transition:width .22s ease,background .22s ease}
+  .lb-dot.on{width:20px;background:var(--accent)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+  @media (max-width:360px){
+    .app{padding-left:16px;padding-right:16px}
+    .hero-title{font-size:28px}
+    .sns-txt b{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-art" aria-hidden="true"><img src="assets/hero-ink.png" alt="" width="800" height="1312"></div>
+    <div class="hero-logo"><img src="logo-mark.png" alt="하니타로 로고" width="512" height="512"></div>
+    <h1 class="hero-title">하니타로</h1>
+    <div class="hero-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+    <p class="hero-sub">타로 심리 상담 <b>·</b> 14:00~새벽 4시 <b>·</b> 문의 24시간</p>
+    <!-- 프로필 사진 자리: 사진 확정 후 assets/profile.jpg 를 넣고 아래 주석을 해제한다
+    <figure class="hero-photo"><img src="assets/profile.jpg" alt="하니타로 상담사 프로필 사진"></figure>
+    -->
+  </header>
+
+  <main class="hub">
+
+    <section class="sec" aria-labelledby="sec-consult">
+      <div class="sec-head"><h2 id="sec-consult">상담 문의</h2><span class="line" aria-hidden="true"></span></div>
+      <a class="btn btn-cta" id="link-kakao" href="http://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.2c0 4.1-3.8 7.4-8.5 7.4-1 0-1.9-.15-2.8-.42L4.6 20l1.1-3.5C4.4 15.2 3.5 13.3 3.5 11.2 3.5 7.1 7.3 3.8 12 3.8s8.5 3.3 8.5 7.4Z"/><circle cx="8.4" cy="11.2" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="11.2" r="1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="11.2" r="1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="bt"><b>카카오톡 채널 상담하기</b><small>카톡채널 “하니타로” 검색 · 24시간 접수</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </a>
+    </section>
+
+    <section class="sec" aria-labelledby="sec-free">
+      <div class="sec-head"><h2 id="sec-free">무료 체험</h2><span class="line" aria-hidden="true"></span></div>
+      <a class="btn" id="link-trial" href="https://hanitarot.github.io/hani-tarot-pick/?ref=linkhub" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.8h7.2L18.5 8.6v10.4a1.2 1.2 0 0 1-1.2 1.2H6.5a1.2 1.2 0 0 1-1.2-1.2V5a1.2 1.2 0 0 1 1.2-1.2Z"/><path d="M13.5 3.9v4.8h4.8"/><path d="M12 11.4v5.2M9.4 14h5.2"/></svg>
+        </span>
+        <span class="bt"><b>무료 화선 체험판</b><small>50장 화선 오라클 카드 무료로 뽑아보기</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </a>
+      <a class="btn" id="link-today" href="https://hanitarot.github.io/hani-tarot-pick/?subject=today&amp;ref=linkhub" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 14.6A7.8 7.8 0 0 1 9.4 4.8a7.9 7.9 0 1 0 9.8 9.8Z"/><path d="M17.2 4.2v2.4M16 5.4h2.4"/></svg>
+        </span>
+        <span class="bt"><b>오늘의 운세 <span class="pill">무제한 무료</span></b><small>오늘 하루의 흐름을 화선 카드로 확인</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </a>
+    </section>
+
+    <section class="sec" aria-labelledby="sec-guide">
+      <div class="sec-head"><h2 id="sec-guide">안내 · 가격표</h2><span class="line" aria-hidden="true"></span></div>
+      <button class="btn" id="open-notice" type="button" aria-haspopup="dialog" aria-controls="lightbox">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="12.5" height="15" rx="1.6"/><path d="M8 3.5h11a1.5 1.5 0 0 1 1.5 1.5v12"/><path d="M6.6 9.4h6.3M6.6 12.6h6.3M6.6 15.8h3.6"/></svg>
+        </span>
+        <span class="bt"><b>상담 안내 · 가격표 보기</b><small>상담 안내 1·2장 · 타로 수강 · 가격표</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+    </section>
+
+    <section class="sec" aria-labelledby="sec-sns">
+      <div class="sec-head"><h2 id="sec-sns">SNS · 후기</h2><span class="line" aria-hidden="true"></span></div>
+      <div class="sns-grid">
+        <a class="sns" href="https://www.instagram.com/lhan21_h/" target="_blank" rel="noopener noreferrer">
+          <span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="sns-txt"><b>인스타 · 개인</b><small>@lhan21_h</small></span>
+        </a>
+        <a class="sns" href="https://www.instagram.com/hanitaro_t_21/" target="_blank" rel="noopener noreferrer">
+          <span class="sns-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="sns-txt"><b>인스타 · 타로후기</b><small>@hanitaro_t_21</small></span>
+        </a>
+        <a class="sns" href="https://www.threads.com/@lhan21_h" target="_blank" rel="noopener noreferrer">
+          <span class="sns-ico" aria-hidden="true"><span class="at">@</span></span>
+          <span class="sns-txt"><b>스레드 · 개인</b><small>@lhan21_h</small></span>
+        </a>
+        <a class="sns" href="https://www.threads.com/@hanitaro_t_21" target="_blank" rel="noopener noreferrer">
+          <span class="sns-ico" aria-hidden="true"><span class="at">@</span></span>
+          <span class="sns-txt"><b>스레드 · 타로</b><small>@hanitaro_t_21</small></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">© 하니타로</footer>
+</div>
+
+<!-- 상담 안내 · 가격표 3장 라이트박스 -->
+<div class="lb" id="lightbox" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-panel" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lb-head">
+      <div class="lb-title" id="lb-title">상담 안내 · 가격표</div>
+      <div class="lb-count" aria-hidden="true"><b id="lb-i">1</b> / 3</div>
+      <button class="lb-close" id="lb-close" type="button" aria-label="닫기" data-lb-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <div class="lb-track" id="lb-track">
+        <figure class="lb-slide"><img src="assets/counseling-1.jpg" alt="상담 안내 1장 — 전문 상담 분야와 상담 원칙" width="1254" height="1254" draggable="false"></figure>
+        <figure class="lb-slide" aria-hidden="true"><img src="assets/counseling-2.jpg" alt="상담 안내 2장 — 진행 방식, 예약 안내, 타로 수강 모집" width="1254" height="1254" draggable="false"></figure>
+        <figure class="lb-slide" aria-hidden="true"><img src="assets/menu.jpg" alt="상담 가격표 — 시간제 상담 요금과 계좌 안내" width="1254" height="1254" draggable="false"></figure>
+      </div>
+      <button class="lb-nav prev" id="lb-prev" type="button" aria-label="이전 이미지">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <button class="lb-nav next" id="lb-next" type="button" aria-label="다음 이미지">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="lb-foot">
+      <div class="lb-caption" id="lb-caption" aria-live="polite">상담 안내 1장</div>
+      <div class="lb-dots" role="tablist" aria-label="상담 안내 이미지 선택">
+        <button class="lb-dot on" type="button" role="tab" aria-selected="true" aria-label="상담 안내 1장" data-i="0"></button>
+        <button class="lb-dot" type="button" role="tab" aria-selected="false" aria-label="상담 안내 2장 · 타로 수강" data-i="1"></button>
+        <button class="lb-dot" type="button" role="tab" aria-selected="false" aria-label="가격표" data-i="2"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── ?ref= 패스스루 — 체험판·오늘의 운세 링크에 유입경로를 붙인다 (없으면 linkhub) ── */
+  var PICK_BASE = 'https://hanitarot.github.io/hani-tarot-pick/';
+  function cleanRef(v) {
+    return String(v || '').trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 30);
+  }
+  var ref = '';
+  try { ref = cleanRef(new URLSearchParams(location.search).get('ref')); } catch (e) {}
+  if (!ref) ref = 'linkhub';
+  var qsRef = '?ref=' + encodeURIComponent(ref);
+  var elTrial = document.getElementById('link-trial');
+  var elToday = document.getElementById('link-today');
+  if (elTrial) elTrial.href = PICK_BASE + qsRef;
+  if (elToday) elToday.href = PICK_BASE + '?subject=today&ref=' + encodeURIComponent(ref);
+
+  /* ── 상담 안내 · 가격표 라이트박스 ── */
+  var lb = document.getElementById('lightbox');
+  var stage = document.getElementById('lb-stage');
+  var track = document.getElementById('lb-track');
+  var slides = Array.prototype.slice.call(track.children);
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.lb-dot'));
+  var capEl = document.getElementById('lb-caption');
+  var iEl = document.getElementById('lb-i');
+  var panel = lb.querySelector('.lb-panel');
+  var CAPS = ['상담 안내 1장', '상담 안내 2장 · 타로 수강', '가격표'];
+  var cur = 0, isOpen = false, lastFocus = null, closeTimer = null, drag = null;
+
+  function go(n, instant) {
+    cur = ((n % slides.length) + slides.length) % slides.length;
+    if (instant) track.style.transition = 'none';
+    track.style.transform = 'translate3d(' + (-cur * 100) + '%,0,0)';
+    if (instant) { void track.offsetWidth; track.style.transition = ''; }
+    dots.forEach(function (d, k) {
+      var on = k === cur;
+      d.classList.toggle('on', on);
+      d.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+    capEl.textContent = CAPS[cur] || '';
+    iEl.textContent = String(cur + 1);
+  }
+
+  function openLb() {
+    if (isOpen) return;
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    isOpen = true;
+    lastFocus = document.activeElement;
+    lb.hidden = false;
+    document.documentElement.classList.add('lb-open');
+    go(cur, true);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { lb.classList.add('open'); });
+    });
+    setTimeout(function () {
+      if (isOpen) { try { document.getElementById('lb-close').focus({ preventScroll: true }); } catch (e) {} }
+    }, 60);
+  }
+
+  function closeLb() {
+    if (!isOpen) return;
+    isOpen = false;
+    lb.classList.remove('open');
+    document.documentElement.classList.remove('lb-open');
+    closeTimer = setTimeout(function () {
+      closeTimer = null;
+      if (!isOpen) lb.hidden = true;
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    }, 240);
+  }
+
+  document.getElementById('open-notice').addEventListener('click', openLb);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lb-close]'), function (el) {
+    el.addEventListener('click', closeLb);
+  });
+  document.getElementById('lb-prev').addEventListener('click', function () { go(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function () { go(cur + 1); });
+  dots.forEach(function (d) {
+    d.addEventListener('click', function () { go(parseInt(d.getAttribute('data-i'), 10) || 0); });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen) return;
+    if (e.key === 'Escape') { closeLb(); return; }
+    if (e.key === 'ArrowLeft') { go(cur - 1); return; }
+    if (e.key === 'ArrowRight') { go(cur + 1); return; }
+    if (e.key === 'Tab') {
+      var f = Array.prototype.slice.call(panel.querySelectorAll('button'));
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1], a = document.activeElement;
+      if (e.shiftKey && (a === first || !panel.contains(a))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (a === last || !panel.contains(a))) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* 스와이프 · 드래그 */
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest && e.target.closest('.lb-nav')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, dx: 0, id: e.pointerId, moved: false, t: Date.now() };
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+      drag.moved = true;
+      track.style.transition = 'none';
+    }
+    if (!drag.moved) return;
+    drag.dx = dx;
+    var w = stage.clientWidth || 1;
+    var tx = -cur * w + dx;
+    if ((cur === 0 && dx > 0) || (cur === slides.length - 1 && dx < 0)) tx = -cur * w + dx * 0.35;
+    track.style.transform = 'translate3d(' + tx + 'px,0,0)';
+    if (e.cancelable) e.preventDefault();
+  });
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var d = drag;
+    drag = null;
+    track.style.transition = '';
+    if (!d.moved) return;
+    var w = stage.clientWidth || 1;
+    var dt = Math.max(Date.now() - d.t, 1);
+    if (Math.abs(d.dx) > w * 0.16 || Math.abs(d.dx / dt) > 0.5) go(cur + (d.dx < 0 ? 1 : -1));
+    else go(cur);
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+})();
+</script>
+</body>
+</html>
