@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="logo-mark.png">
-<link rel="preload" as="image" href="assets/hero-mountains.png">
+<link rel="preload" as="image" href="assets/hero-mist.png">
 <style>
   :root{
     --bg:#0c0c0e;
@@ -66,68 +66,66 @@
     overflow:hidden;
   }
 
-  /* ───────── hero — 첫 화면은 분위기만 (로고·달·잔잔한 수목 능선) ───────── */
+  /* ───────── hero — 달 로고와 제목만 단정하게. 첫 화면에 포스터와 카톡 버튼까지 들어오도록 짧게 ───────── */
   .hero{
-    position:relative;isolation:isolate;overflow:hidden;text-align:center;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    margin:0 -20px;padding:calc(96px + env(safe-area-inset-top)) 20px calc(196px + env(safe-area-inset-bottom));
-    min-height:100vh;min-height:100svh;
-    background:linear-gradient(180deg,#141416 0%,#121214 42%,#0e0e10 76%,#0c0c0e 100%);
-  }
-  /* 수묵 흘림 산 — 투명 알파 PNG(assets/hero-mountains.png)를 상·하단 그라데이션 마스크로 히어로 베이스에 경계 없이 얹는다 */
-  .hero-ridge{
-    position:absolute;left:0;right:0;bottom:0;height:200px;z-index:-1;pointer-events:none;
-    background:url("assets/hero-mountains.png") center bottom/cover no-repeat;
-    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 14%,#000 76%,rgba(0,0,0,0) 100%);
-            mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 14%,#000 76%,rgba(0,0,0,0) 100%);
+    position:relative;text-align:center;
+    display:flex;flex-direction:column;align-items:center;
+    margin:0 -20px;padding:calc(72px + env(safe-area-inset-top)) 20px 48px;
+    background:linear-gradient(180deg,#141416 0%,#111113 62%,#0c0c0e 100%);
   }
   .hero-logo{
-    position:relative;display:block;width:200px;height:200px;margin:0 auto;
+    position:relative;display:block;width:154px;height:154px;margin:0 auto;
     animation:rise .8s cubic-bezier(.2,.8,.25,1) both;
   }
   .hero-logo::before{
-    content:"";position:absolute;left:50%;top:50%;width:460px;height:460px;transform:translate(-50%,-50%);
+    content:"";position:absolute;left:50%;top:50%;width:360px;height:360px;transform:translate(-50%,-50%);
     pointer-events:none;z-index:0;
     background:radial-gradient(circle at 50% 50%, rgba(236,229,213,.11) 0%, rgba(236,229,213,.035) 36%, rgba(236,229,213,0) 66%);
   }
-  .hero-logo img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.60)) drop-shadow(0 0 34px rgba(236,229,213,.10))}
+  .hero-logo img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.60)) drop-shadow(0 0 28px rgba(236,229,213,.10))}
   .hero-title{
-    margin:36px 0 0;font-size:19px;font-weight:500;letter-spacing:.52em;text-indent:.52em;
-    color:#d6d0c3;font-family:var(--sans);
-    text-shadow:0 2px 20px rgba(0,0,0,.6);
+    margin:26px 0 0;font-size:20px;font-weight:600;letter-spacing:.48em;text-indent:.48em;
+    color:#f3efe6;font-family:var(--sans);
+    text-shadow:0 2px 14px rgba(0,0,0,.85);
     animation:rise .8s .1s cubic-bezier(.2,.8,.25,1) both;
   }
-  .hero-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:148px;margin:18px auto 14px;animation:rise .8s .18s cubic-bezier(.2,.8,.25,1) both}
+  .hero-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:148px;margin:18px auto 0;animation:rise .8s .18s cubic-bezier(.2,.8,.25,1) both}
   .hero-rule span{flex:1;height:1px;background:linear-gradient(90deg,rgba(236,230,216,0),rgba(236,230,216,.30))}
   .hero-rule span:last-child{background:linear-gradient(90deg,rgba(236,230,216,.30),rgba(236,230,216,0))}
   .hero-rule i{display:block;width:4px;height:4px;background:rgba(236,230,216,.55);transform:rotate(45deg);border-radius:1px}
-  .hero-sub{margin:0;font-size:11.5px;line-height:1.6;letter-spacing:.07em;color:#9d988d;text-shadow:0 1px 12px rgba(0,0,0,.7);animation:rise .8s .24s cubic-bezier(.2,.8,.25,1) both}
-  .hero-sub b{color:#676b73;font-weight:500;margin:0 6px}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  /* 옆선 실루엣 — 히어로 아래 상담 문의 위 여백에 페이지 오른쪽 가장자리로부터 스며들듯 배치.
-     IMG_3399 원본에서 검정 실루엣만 투명 PNG(assets/profile-silhouette.png)로 추출 + 은은한 달빛 림 글로우.
-     카드·테두리 없음. 섹션 콘텐츠 뒤(z-index)에 깔고 pointer-events 없음. 하단은 페이드로 녹여낸다. */
+  /* ───────── 포스터 — 짧은 먹번짐 안개 + 달빛 백라이트 옆선 실루엣 (첫 화면 한 프레임) ─────────
+     IMG_3399 원본에서 검정 실루엣만 투명 PNG(assets/profile-silhouette.png)로 추출하고
+     윤곽 바로 뒤에 아이보리 달빛 백라이트(alpha 0.95)를 입혔다. 안개(assets/hero-mist.png)는
+     상·하·좌우 모두 알파 0으로 페이드되어 사각 경계가 없다. */
+  .poster{position:relative;height:376px;margin:0 calc(var(--pad) * -1);z-index:0}
+  .mist{
+    position:absolute;left:0;right:0;top:-15px;height:410px;pointer-events:none;
+    background:url("assets/hero-mist.png") center top/100% 100% no-repeat;
+  }
+  .poster-copy{position:absolute;left:calc(var(--pad) + 2px);top:150px;z-index:1;pointer-events:none;text-align:left}
+  .poster-hr{display:block;width:36px;height:1px;margin:0 0 14px;background:linear-gradient(90deg,rgba(236,230,216,.60),rgba(236,230,216,0))}
+  .poster-k{margin:0 0 7px;font-size:12.5px;font-weight:600;letter-spacing:.16em;color:#f0ebdf;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
+  .poster-s{margin:0;font-size:11.5px;line-height:1.75;letter-spacing:.05em;color:#cbc5b8;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
   .profile-side{
-    position:absolute;top:0;right:calc(var(--pad) * -1);width:200px;
-    z-index:0;pointer-events:none;user-select:none;-webkit-user-select:none;
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 64%,rgba(0,0,0,0) 100%);
-            mask-image:linear-gradient(180deg,#000 0%,#000 64%,rgba(0,0,0,0) 100%);
+    position:absolute;top:-70px;right:0;width:330px;z-index:1;
+    pointer-events:none;user-select:none;-webkit-user-select:none;
   }
   .profile-side img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 
   /* ───────── sections ───────── */
-  /* 실루엣이 머무는 여백(390px 폭 기준 200px 실루엣 높이 ≈ 390px 중 얼굴 끝까지 ≈ 280px) */
-  .hub{position:relative;z-index:1;padding-top:286px}
-  .sec{position:relative;z-index:1;margin:0 0 20px}
-  .sec-head{display:flex;align-items:center;gap:9px;margin:0 2px 10px}
+  .hub{position:relative;z-index:1}
+  .sec{position:relative;z-index:1;margin:0 0 36px}
+  .hub .sec:last-child{margin-bottom:0}
+  .sec-head{display:flex;align-items:center;gap:9px;margin:0 2px 12px}
   .sec-head::before{content:"";flex:0 0 5px;width:5px;height:5px;background:#cfc7b6;opacity:.85;transform:rotate(45deg);border-radius:1px}
-  .sec-head h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.17em;color:#cfc7b6;white-space:nowrap}
+  .sec-head h2{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.17em;color:#cfc7b6;white-space:nowrap}
   .sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(236,230,216,.26),rgba(236,230,216,.02))}
 
   .btn{
-    position:relative;display:flex;align-items:center;gap:13px;width:100%;
-    padding:14px 15px;border-radius:16px;border:1px solid var(--line);
+    position:relative;display:flex;align-items:center;gap:14px;width:100%;
+    padding:17px 18px;border-radius:18px;border:1px solid var(--line);
     background:linear-gradient(180deg,#212229 0%,#1a1b20 100%);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 22px rgba(0,0,0,.28);
     color:var(--text);text-decoration:none;font-family:inherit;font-size:inherit;text-align:left;cursor:pointer;
@@ -135,40 +133,40 @@
   }
   .btn:hover{border-color:var(--line-2)}
   .btn:active{transform:scale(.985)}
-  .btn + .btn{margin-top:9px}
+  .btn + .btn{margin-top:12px}
   .btn:focus-visible,.guide-head:focus-visible,.guide-thumb:focus-visible,.sns:focus-visible,.lb-close:focus-visible,.lb-nav:focus-visible,.lb-dot:focus-visible{outline:2px solid rgba(236,230,216,.65);outline-offset:2px}
   .ico{
-    flex:0 0 42px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    flex:0 0 46px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
     background:rgba(236,230,216,.055);border:1px solid var(--line);color:#ddd6c5;
   }
-  .ico svg{width:21px;height:21px;display:block}
-  .bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-  .bt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.005em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bt small{display:block;font-size:12px;color:var(--text-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.005em}
+  .ico svg{width:22px;height:22px;display:block}
+  .bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .bt b{display:block;font-size:16px;font-weight:600;letter-spacing:-.005em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bt small{display:block;font-size:12.8px;color:var(--text-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.005em}
   .chev{flex:0 0 auto;color:var(--text-faint);display:grid;place-items:center}
-  .chev svg{width:18px;height:18px;display:block}
+  .chev svg{width:19px;height:19px;display:block}
 
   /* 메인 CTA — 무광 블랙 + 웜 옐로 포인트 테두리 */
   .btn-cta{
-    padding:16px 15px;border-radius:18px;
+    padding:20px 20px;border-radius:20px;
     background:linear-gradient(180deg,#1c1c1f 0%,#18181b 52%,#141416 100%);
     border:1px solid rgba(254,229,0,.38);color:#fff;
     box-shadow:0 10px 28px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.045);
   }
   .btn-cta:hover{border-color:rgba(254,229,0,.58)}
   .btn-cta .ico{background:rgba(254,229,0,.08);border-color:rgba(254,229,0,.24);color:#FEE500}
-  .btn-cta .ico svg{width:25px;height:25px}
-  .btn-cta .bt b{font-size:17px;font-weight:700;color:#fff;letter-spacing:-.01em}
-  .btn-cta .bt small{color:#9b9da5}
+  .btn-cta .ico svg{width:26px;height:26px}
+  .btn-cta .bt b{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.01em}
+  .btn-cta .bt small{font-size:13px;color:#9b9da5}
   .btn-cta .chev{color:rgba(255,255,255,.58)}
 
   /* 안내 · 가격표 미리보기 카드 */
-  .btn-guide{flex-direction:column;align-items:stretch;gap:11px;padding:13px}
+  .btn-guide{flex-direction:column;align-items:stretch;gap:13px;padding:16px}
   .guide-head{display:flex;align-items:center;gap:12px;width:100%;padding:1px 2px 0;border:0;background:none;color:inherit;font-family:inherit;text-align:left;cursor:pointer}
   .guide-head .bt b{font-size:16px}
-  .guide-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .guide-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .guide-thumb{
-    position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;
+    position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;
     background:#0d0d0f;border:1px solid rgba(236,230,216,.16);
     transition:border-color .16s ease,transform .12s ease;
   }
@@ -177,27 +175,27 @@
   .guide-thumb:active{transform:scale(.97)}
 
   /* SNS */
-  .sns-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .sns-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .sns{
-    display:flex;align-items:center;gap:9px;min-height:62px;padding:11px 10px;border-radius:14px;
+    display:flex;align-items:center;gap:11px;min-height:72px;padding:15px 14px;border-radius:16px;
     background:rgba(236,230,216,.045);border:1px solid rgba(236,230,216,.09);
     text-decoration:none;color:var(--text);transition:border-color .16s ease,background .16s ease,transform .12s ease;
   }
   .sns:hover{border-color:var(--line-2);background:rgba(236,230,216,.065)}
   .sns:active{transform:scale(.985)}
   .sns-ico{
-    flex:0 0 32px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    flex:0 0 36px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
     background:rgba(14,14,16,.6);border:1px solid var(--line);color:#ddd6c5;
   }
-  .sns-ico svg{width:18px;height:18px;display:block}
-  .sns-ico-ig svg{width:20px;height:20px}
+  .sns-ico svg{width:20px;height:20px;display:block}
+  .sns-ico-ig svg{width:22px;height:22px}
   .sns-ico .at{font-size:17px;font-weight:700;line-height:1;transform:translateY(-1px)}
-  .sns-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
-  .sns-txt b{font-size:12.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-  .sns-txt small{font-size:11.5px;color:var(--text-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+  .sns-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .sns-txt b{font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+  .sns-txt small{font-size:12px;color:var(--text-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
 
   /* footer */
-  .foot{margin-top:4px;padding-top:16px;border-top:1px solid rgba(236,230,216,.07);text-align:center;font-size:11px;letter-spacing:.14em;color:#5b606a}
+  .foot{margin-top:28px;padding-top:20px;border-top:1px solid rgba(236,230,216,.07);text-align:center;font-size:11.5px;letter-spacing:.14em;color:#5b606a}
 
   /* ───────── lightbox ───────── */
   .lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
@@ -255,11 +253,13 @@
   }
   @media (max-width:360px){
     .app{--pad:16px}
-    .hub{padding-top:266px}
-    .profile-side{width:184px}
-    .hero{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
-    .hero-logo{width:184px;height:184px}
+    .hero{margin-left:-16px;margin-right:-16px;padding:calc(56px + env(safe-area-inset-top)) 16px 38px}
+    .hero-logo{width:140px;height:140px}
     .hero-title{font-size:18px}
+    .poster{height:352px}
+    .profile-side{width:298px;top:-50px}
+    .poster-copy{top:136px}
+    .btn-cta .bt small{font-size:12.4px}
     .sns-txt b{font-size:12px}
   }
 </style>
@@ -268,18 +268,24 @@
 <div class="app">
 
   <header class="hero">
-    <div class="hero-ridge" aria-hidden="true"></div>
     <div class="hero-logo"><img src="logo-mark.png" alt="하니타로 로고" width="512" height="512"></div>
     <h1 class="hero-title">하니타로</h1>
     <div class="hero-rule" aria-hidden="true"><span></span><i></i><span></span></div>
-    <p class="hero-sub">타로 심리 상담 <b>·</b> 14:00~새벽 4시 <b>·</b> 문의 24시간</p>
   </header>
 
-  <main class="hub">
-
-    <div class="profile-side">
-      <img src="assets/profile-silhouette.png" alt="빛을 등진 하니타로 상담사의 옆선 실루엣" width="560" height="1092" draggable="false">
+  <section class="poster" aria-label="달빛 안개 위 하니타로 실루엣">
+    <div class="mist" aria-hidden="true"></div>
+    <div class="poster-copy">
+      <span class="poster-hr" aria-hidden="true"></span>
+      <p class="poster-k">타로 심리 상담</p>
+      <p class="poster-s">14:00 ~ 새벽 4시<br>문의 24시간</p>
     </div>
+    <div class="profile-side">
+      <img src="assets/profile-silhouette.png" alt="빛을 등진 하니타로 상담사의 옆선 실루엣" width="640" height="1052" draggable="false">
+    </div>
+  </section>
+
+  <main class="hub">
 
     <section class="sec" aria-labelledby="sec-consult">
       <div class="sec-head"><h2 id="sec-consult">상담 문의</h2><span class="line" aria-hidden="true"></span></div>
