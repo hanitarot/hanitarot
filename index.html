@@ -96,7 +96,8 @@
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
   /* ───────── 포스터 — 짧은 먹번짐 안개 + 달빛 백라이트 옆선 실루엣 (첫 화면 한 프레임) ─────────
-     IMG_3399 원본에서 검정 실루엣만 투명 PNG(assets/profile-silhouette.png)로 추출하고
+     IMG_3399 원본 픽셀에서 연속값 매트(루미넌스 램프)로 실루엣을 그대로 추출해
+     투명 PNG(assets/profile-silhouette.png)로 만들고 — 앞머리 잔머리 가닥 사이로 빛이 스며들도록
      윤곽 바로 뒤에 아이보리 달빛 백라이트(alpha 0.95)를 입혔다. 안개(assets/hero-mist.png)는
      상·하·좌우 모두 알파 0으로 페이드되어 사각 경계가 없다. */
   .poster{position:relative;height:376px;margin:0 calc(var(--pad) * -1);z-index:0}
@@ -106,10 +107,11 @@
   }
   .poster-copy{position:absolute;left:calc(var(--pad) + 2px);top:150px;z-index:1;pointer-events:none;text-align:left}
   .poster-hr{display:block;width:36px;height:1px;margin:0 0 14px;background:linear-gradient(90deg,rgba(236,230,216,.60),rgba(236,230,216,0))}
-  .poster-k{margin:0 0 7px;font-size:12.5px;font-weight:600;letter-spacing:.16em;color:#f0ebdf;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
-  .poster-s{margin:0;font-size:11.5px;line-height:1.75;letter-spacing:.05em;color:#cbc5b8;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
+  .poster-k{margin:0 0 10px;font-size:12.5px;font-weight:600;letter-spacing:.16em;color:#e2dccf;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
+  .poster-main{margin:0;font-size:15.5px;font-weight:600;line-height:1.55;letter-spacing:.02em;color:#ebe6da;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.85)}
+  .poster-s{margin:10px 0 0;font-size:12.5px;line-height:1.4;letter-spacing:.06em;color:#b3ada0;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
   .profile-side{
-    position:absolute;top:-70px;right:0;width:330px;z-index:1;
+    position:absolute;top:-59px;right:0;width:258px;z-index:1;
     pointer-events:none;user-select:none;-webkit-user-select:none;
   }
   .profile-side img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
@@ -257,8 +259,9 @@
     .hero-logo{width:140px;height:140px}
     .hero-title{font-size:18px}
     .poster{height:352px}
-    .profile-side{width:298px;top:-50px}
-    .poster-copy{top:136px}
+    .profile-side{width:222px;top:-54px}
+    .poster-copy{top:128px}
+    .poster-main{font-size:14.5px}
     .btn-cta .bt small{font-size:12.4px}
     .sns-txt b{font-size:12px}
   }
@@ -278,10 +281,11 @@
     <div class="poster-copy">
       <span class="poster-hr" aria-hidden="true"></span>
       <p class="poster-k">타로 심리 상담</p>
-      <p class="poster-s">14:00 ~ 새벽 4시<br>문의 24시간</p>
+      <p class="poster-main">말보다 숨겨진 성향과<br>심리를 봅니다</p>
+      <p class="poster-s">24시간 문의</p>
     </div>
     <div class="profile-side">
-      <img src="assets/profile-silhouette.png" alt="빛을 등진 하니타로 상담사의 옆선 실루엣" width="640" height="1052" draggable="false">
+      <img src="assets/profile-silhouette.png" alt="빛을 등진 하니타로 상담사의 옆선 실루엣" width="640" height="987" draggable="false">
     </div>
   </section>
 
