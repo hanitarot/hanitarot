@@ -3,28 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141416">
+<meta name="theme-color" content="#0b0c0e">
 <meta name="color-scheme" content="dark">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="하니타로">
 <meta name="description" content="HANITAROT · 화선 오라클 50장 카드 뽑기">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://hanitarot.github.io/hanitarot/trial/">
+<meta property="og:url" content="https://hanitarot.github.io/hani-tarot-pick/">
 <meta property="og:title" content="HANITAROT · 화선 오라클 체험판">
 <meta property="og:description" content="생각하는 질문을 속으로 되뇌이며 뽑아 봐요">
-<meta property="og:image" content="https://hanitarot.github.io/hanitarot/trial/og-logo.jpg">
+<meta property="og:image" content="https://hanitarot.github.io/hani-tarot-pick/og-logo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="HANITAROT · 화선 오라클 체험판">
 <meta name="twitter:description" content="생각하는 질문을 속으로 되뇌이며 뽑아 봐요">
-<meta name="twitter:image" content="https://hanitarot.github.io/hanitarot/trial/og-logo.jpg">
+<meta name="twitter:image" content="https://hanitarot.github.io/hani-tarot-pick/og-logo.jpg">
 <title>HANITAROT · 카드 뽑기</title>
 <link rel="icon" type="image/png" href="logo-mark.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="logo-mark.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -51,7 +46,7 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  .app{max-width:520px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));min-height:100%;position:relative;z-index:1}
+  .app{max-width:520px;margin:0 auto;padding:22px 20px calc(26px + env(safe-area-inset-bottom));min-height:100%;position:relative;z-index:1}
 
   /* 수묵 그림자 안개 배경 — 상단 제목 자리에는 번지지 않게 위를 덮어 둔다 */
   #mist{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
@@ -63,19 +58,7 @@
       radial-gradient(52% 40% at 86% 72%, rgba(138,63,63,.07), transparent 66%),
       radial-gradient(70% 55% at 50% 108%, rgba(0,0,0,.55), transparent 70%);
   }
-  .top{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:2px 0 2px}
-  /* 허브에서 들어온 사람이 한 번에 돌아갈 수 있는 뒤로가기 — 왼쪽 위에 조용히 둔다 */
-  .back-home{
-    align-self:flex-start;position:relative;z-index:5;
-    display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px 0 10px;
-    border-radius:999px;border:1px solid var(--line);background:rgba(19,20,24,.72);
-    color:var(--ivory);text-decoration:none;font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.02em;
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-    transition:background .16s ease,border-color .16s ease;
-  }
-  .back-home .arr{font-size:14px;line-height:1;transform:translateY(-.5px)}
-  .back-home:active{background:rgba(233,226,211,.12);border-color:rgba(233,226,211,.28)}
-  .back-home:focus-visible{outline:2px solid rgba(233,226,211,.65);outline-offset:2px}
+  .top{display:flex;align-items:center;justify-content:center;padding:6px 0 2px}
   .brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.26em;color:var(--ivory)}
   .brand img{width:28px;height:28px;max-width:28px;max-height:28px;object-fit:contain;flex:0 0 28px}
   .brand .tag{letter-spacing:.02em;font-family:var(--sans);font-weight:500;font-size:10.5px;color:var(--ivory-faint);border-left:1px solid var(--line);padding-left:9px;margin-left:2px}
@@ -394,7 +377,6 @@
 <canvas id="mist" aria-hidden="true"></canvas>
 <div class="app">
   <header class="top">
-    <a class="back-home" id="back-home" href="../" aria-label="하니타로 홈으로 돌아가기"><span class="arr" aria-hidden="true">←</span>홈</a>
     <div class="brand">
       <img class="brand-mark" src="logo-mark.png" alt="" width="28" height="28" aria-hidden="true">
       <span>HANITAROT</span>
@@ -562,7 +544,7 @@
 <div class="menu-modal" id="menu-modal" hidden>
   <div class="menu-back" id="menu-back"></div>
   <div class="menu-card" role="dialog" aria-modal="true" aria-label="하니타로 상담 가격표">
-    <img src="../assets/menu.jpg" alt="하니타로 상담 가격표 — 간단 한질문 5분내 6,000원, 시간제 상담 15분 15,000원·30분 30,000원, 10분 추가시 +10,000원">
+    <img src="menu.jpg" alt="하니타로 상담 가격표 — 간단 한질문 5분내 6,000원, 시간제 상담 15분 15,000원·30분 30,000원, 10분 추가시 +10,000원">
     <button class="menu-close" id="btn-menu-close" type="button">닫기</button>
   </div>
 </div>
@@ -570,7 +552,7 @@
 <script src="vendor/mqtt.min.js"></script>
 <script src="transport.js?v=20261218n"></script>
 <script src="visitlog.js?v=20261222d"></script>
-<script src="hwaseon.js?v=20261225g"></script>
+<script src="hwaseon.js?v=20261225i"></script>
 <script>
 (function(){
   "use strict";
@@ -922,7 +904,7 @@
       .catch(function(){ DECK_CARDS[key] = []; });
   }
 
-  Promise.all([ loadDeck('tarot', 'cards.json?v=20261224a'), loadDeck('hwaseon', 'hwaseon.json?v=20261225g') ]).then(function(){
+  Promise.all([ loadDeck('tarot', 'cards.json?v=20261224a'), loadDeck('hwaseon', 'hwaseon.json?v=20261225i') ]).then(function(){
     if(!DECK_CARDS.tarot.length && !TODAY_MODE) toast('카드 데이터를 불러오지 못했어요');
     /* 오늘의 운세 전용 — 첫 화면부터 바로 화선 오라클 1장 뽑기(질문·덱·주제 없이) */
     if(TODAY_MODE){
@@ -1966,7 +1948,11 @@
     /* 오늘 해야 할 것 */
     var doText = todayAsText(c && (c.today_do || c.today_action)) || todayAsText(day.do || day.today_do || day.action) ||
                  todayAsText(tObj.today_do || tObj.do || tObj.action);
-
+    if(!doText && tt && typeof tt === 'object'){
+      var v = c ? c.verdict : '';
+      doText = todayAsText(v === 'YES' ? (tObj.yes || tObj.hold) : v === 'NO' ? tObj.no : (tObj.hold || tObj.yes || tObj.no));
+    }
+    if(!doText) doText = todayAsText(flow || (c && (c.guide || c.meaning)));
     /* 오늘 조심할 것 */
     var caution = todayAsText(c && (c.today_caution || c.today_watch)) || todayAsText(day.caution || day.today_caution || day.watch) ||
                   todayAsText(tObj.today_caution || tObj.caution);
@@ -1975,11 +1961,15 @@
     /* 오늘의 연애운 — 새 필드가 없으면 기존 연애 축 문장으로 대신한다 */
     var love = todayAsText(c && (c.today_love || c.today_romance)) || todayAsText(day.love || day.today_love) ||
                todayAsText(tObj.today_love || tObj.love);
-
+    if(!love && c && c.trial){
+      love = todayAsText(c.trial.newlove && c.trial.newlove.say) ||
+             todayAsText(c.trial.couple && c.trial.couple.say) ||
+             todayAsText(c.trial.mind && c.trial.mind.say);
+    }
     /* 오늘의 금전운 — 새 필드가 없으면 기존 금전 축 문장으로 대신한다 */
     var money = todayAsText(c && (c.today_money || c.today_finance)) || todayAsText(day.money || day.today_money) ||
                 todayAsText(tObj.today_money || tObj.money);
-
+    if(!money && c && c.trial) money = todayAsText(c.trial.money && c.trial.money.say);
     return { flow: flow, doText: doText, caution: caution, love: love, money: money };
   }
   function renderTodayReading(){
@@ -2009,11 +1999,13 @@
         { k:'love', label:'오늘의 연애운', text:d.love },
         { k:'money', label:'오늘의 금전운', text:d.money }
       ];
-      var seenToday = {};
-      [d.flow, lk].forEach(function(t){ if(t) seenToday[t] = 1; });
+      var seenClause = {};
+      [d.flow].forEach(function(t){ String(t||'').split(', ').forEach(function(cl){ if(cl.length>12) seenClause[cl]=1; }); });
       rows.forEach(function(r){
-        if(!r.text || seenToday[r.text]) return;
-        seenToday[r.text] = 1;
+        if(!r.text) return;
+        r.text = r.text.split(', ').filter(function(cl){ return cl.length<=12 || !seenClause[cl]; }).join(', ');
+        r.text.split(', ').forEach(function(cl){ if(cl.length>12) seenClause[cl]=1; });
+        if(!r.text) return;
         var b = document.createElement('div');
         b.className = 'today-block ' + r.k;
         var l = document.createElement('span'); l.className = 'today-label'; l.textContent = r.label;
@@ -2155,7 +2147,7 @@
       /* 시기 질문(예: '새로운 연애 언제쯤?')이면 1장 체험판 결과 맨 위에 카드의 시기 감각 한 줄 + 맨 아래 상담 안내 */
       if(guest() && state.base.length === 1){
         var c0 = state.base[0];
-        if(c0 && c0.timing && c0.verdict !== '조건부' && isTimingQuestion(state.question)) renderTimingNote(box, c0.timing);
+        if(c0 && c0.timing && isTimingQuestion(state.question)) renderTimingNote(box, c0.timing);
       }
     }
   }
@@ -2525,14 +2517,6 @@
     count(PREFIX + 'all', 'hv_all_v1', false);
   }catch(e){}
 })();
-</script>
-<script>
-/* 허브 PWA 서비스워커 — 루트(/hanitarot/)의 sw.js를 등록해 설치형 앱과 오프라인 폴백을 함께 쓰게 한다 */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('../sw.js').catch(function () {});
-  });
-}
 </script>
 </body>
 </html>
