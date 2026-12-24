@@ -862,7 +862,7 @@
   function trialTip(c, sKey, dir) {
     var t = trialOf(c, sKey);
     if (t) {
-      var v = dir === 'no' ? t.no : (dir === 'yes' ? (t.yes || t.hold) : (t.hold || t.yes || t.no));
+      var v = dir === 'no' ? t.no : (dir === 'yes' ? (t.yes || t.hold) : t.hold);
       if (v) return plain(v);
     }
     if (isBiz(sKey)) return closeGuide(c, sKey, dir);
@@ -1244,8 +1244,8 @@
           if (biz && BIZ_BAN.test(w)) w = '';
           if (w && fdir !== 'hold') {
             guide += ', 다만 ' + w + (fdir === 'yes'
-              ? '이 함께 보이니, 그 신호가 실제로 반복되는지와 내가 감당할 수 있는 상태인지부터 확인해요'
-              : '이 함께 보이니, 기대를 걸기 전에 실제로 달라진 신호가 있는지 한 번 더 확인해요');
+              ? '이 함께 보이니, 다음 약속이 실제로 잡힐 때까지 큰 기대는 접어 두세요'
+              : '이 함께 보이니, 상대 행동이 달라지기 전에는 먼저 다가가지 마세요');
           }
         }
         /* 조언 앞머리가 둘째 줄에서 이미 한 말이면, 카드 문장을 되풀이하지 않는다 */
@@ -1260,6 +1260,20 @@
           if (seenT[ln.t]) return false;
           seenT[ln.t] = 1;
           return true;
+        });
+        if (cards.length === 2) {
+          var syn = fdir === 'yes' ? '두 장을 함께 보면 열리는 쪽으로 기울어요, 걸리는 한 가지를 넘기면 방향이 서요'
+            : fdir === 'no' ? '두 장을 함께 보면 닫히는 쪽으로 기울어요, 억지로 밀면 손해만 커져요'
+            : '두 장을 함께 봐도 방향이 한쪽으로 서지 않아요, 지금은 결론을 내릴 때가 아니에요';
+          lines.push({ t: syn });
+        }
+        var seenNow = false;
+        lines = lines.map(function (ln) {
+          if (ln.t.indexOf('지금은') >= 0) {
+            if (seenNow) ln = { t: ln.t.replace(/지금은\s*/g, '') };
+            seenNow = true;
+          }
+          return ln;
         });
         var rTitle = (sKey === 'all')
           ? (cards.length === 2 ? '두 장이 말하는 것' : '카드가 말하는 것')

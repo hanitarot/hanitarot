@@ -922,7 +922,7 @@
       .catch(function(){ DECK_CARDS[key] = []; });
   }
 
-  Promise.all([ loadDeck('tarot', 'cards.json?v=20261224a'), loadDeck('hwaseon', 'hwaseon.json?v=20261225b') ]).then(function(){
+  Promise.all([ loadDeck('tarot', 'cards.json?v=20261224a'), loadDeck('hwaseon', 'hwaseon.json?v=20261225c') ]).then(function(){
     if(!DECK_CARDS.tarot.length && !TODAY_MODE) toast('카드 데이터를 불러오지 못했어요');
     /* 오늘의 운세 전용 — 첫 화면부터 바로 화선 오라클 1장 뽑기(질문·덱·주제 없이) */
     if(TODAY_MODE){
@@ -1966,11 +1966,7 @@
     /* 오늘 해야 할 것 */
     var doText = todayAsText(c && (c.today_do || c.today_action)) || todayAsText(day.do || day.today_do || day.action) ||
                  todayAsText(tObj.today_do || tObj.do || tObj.action);
-    if(!doText && tt && typeof tt === 'object'){
-      var v = c ? c.verdict : '';
-      doText = todayAsText(v === 'YES' ? (tObj.yes || tObj.hold) : v === 'NO' ? tObj.no : (tObj.hold || tObj.yes || tObj.no));
-    }
-    if(!doText) doText = todayAsText(flow || (c && (c.guide || c.meaning)));
+
     /* 오늘 조심할 것 */
     var caution = todayAsText(c && (c.today_caution || c.today_watch)) || todayAsText(day.caution || day.today_caution || day.watch) ||
                   todayAsText(tObj.today_caution || tObj.caution);
@@ -1979,15 +1975,11 @@
     /* 오늘의 연애운 — 새 필드가 없으면 기존 연애 축 문장으로 대신한다 */
     var love = todayAsText(c && (c.today_love || c.today_romance)) || todayAsText(day.love || day.today_love) ||
                todayAsText(tObj.today_love || tObj.love);
-    if(!love && c && c.trial){
-      love = todayAsText(c.trial.newlove && c.trial.newlove.say) ||
-             todayAsText(c.trial.couple && c.trial.couple.say) ||
-             todayAsText(c.trial.mind && c.trial.mind.say);
-    }
+
     /* 오늘의 금전운 — 새 필드가 없으면 기존 금전 축 문장으로 대신한다 */
     var money = todayAsText(c && (c.today_money || c.today_finance)) || todayAsText(day.money || day.today_money) ||
                 todayAsText(tObj.today_money || tObj.money);
-    if(!money && c && c.trial) money = todayAsText(c.trial.money && c.trial.money.say);
+
     return { flow: flow, doText: doText, caution: caution, love: love, money: money };
   }
   function renderTodayReading(){
@@ -2017,8 +2009,11 @@
         { k:'love', label:'오늘의 연애운', text:d.love },
         { k:'money', label:'오늘의 금전운', text:d.money }
       ];
+      var seenToday = {};
+      [d.flow, lk].forEach(function(t){ if(t) seenToday[t] = 1; });
       rows.forEach(function(r){
-        if(!r.text) return;
+        if(!r.text || seenToday[r.text]) return;
+        seenToday[r.text] = 1;
         var b = document.createElement('div');
         b.className = 'today-block ' + r.k;
         var l = document.createElement('span'); l.className = 'today-label'; l.textContent = r.label;
@@ -2160,7 +2155,7 @@
       /* 시기 질문(예: '새로운 연애 언제쯤?')이면 1장 체험판 결과 맨 위에 카드의 시기 감각 한 줄 + 맨 아래 상담 안내 */
       if(guest() && state.base.length === 1){
         var c0 = state.base[0];
-        if(c0 && c0.timing && isTimingQuestion(state.question)) renderTimingNote(box, c0.timing);
+        if(c0 && c0.timing && c0.verdict !== '조건부' && isTimingQuestion(state.question)) renderTimingNote(box, c0.timing);
       }
     }
   }
