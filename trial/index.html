@@ -1,0 +1,2540 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141416">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="하니타로">
+<meta name="description" content="HANITAROT · 화선 오라클 50장 카드 뽑기">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hanitarot.github.io/hanitarot/trial/">
+<meta property="og:title" content="HANITAROT · 화선 오라클 체험판">
+<meta property="og:description" content="생각하는 질문을 속으로 되뇌이며 뽑아 봐요">
+<meta property="og:image" content="https://hanitarot.github.io/hanitarot/trial/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HANITAROT · 화선 오라클 체험판">
+<meta name="twitter:description" content="생각하는 질문을 속으로 되뇌이며 뽑아 봐요">
+<meta name="twitter:image" content="https://hanitarot.github.io/hanitarot/trial/og-logo.jpg">
+<title>HANITAROT · 카드 뽑기</title>
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --ink:#0b0c0e;
+    --ink-2:#131418;
+    --ivory:#e9e2d3;
+    --ivory-dim:rgba(233,226,211,.62);
+    --ivory-faint:rgba(233,226,211,.34);
+    --line:rgba(233,226,211,.16);
+    --wine:#8a3f3f;
+    --serif:"Pretendard Variable","Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif;
+    --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;height:100%;-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(120% 70% at 50% -10%, #1b1c21 0%, #101115 45%, #08090b 100%),
+      var(--ink);
+    color:var(--ivory);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .app{max-width:520px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));min-height:100%;position:relative;z-index:1}
+
+  /* 수묵 그림자 안개 배경 — 상단 제목 자리에는 번지지 않게 위를 덮어 둔다 */
+  #mist{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 96px,rgba(0,0,0,.35) 200px,#000 280px);
+            mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 96px,rgba(0,0,0,.35) 200px,#000 280px)}
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(52% 40% at 86% 72%, rgba(138,63,63,.07), transparent 66%),
+      radial-gradient(70% 55% at 50% 108%, rgba(0,0,0,.55), transparent 70%);
+  }
+  .top{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:2px 0 2px}
+  /* 허브에서 들어온 사람이 한 번에 돌아갈 수 있는 뒤로가기 — 왼쪽 위에 조용히 둔다 */
+  .back-home{
+    align-self:flex-start;position:relative;z-index:5;
+    display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px 0 10px;
+    border-radius:999px;border:1px solid var(--line);background:rgba(19,20,24,.72);
+    color:var(--ivory);text-decoration:none;font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.02em;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    transition:background .16s ease,border-color .16s ease;
+  }
+  .back-home .arr{font-size:14px;line-height:1;transform:translateY(-.5px)}
+  .back-home:active{background:rgba(233,226,211,.12);border-color:rgba(233,226,211,.28)}
+  .back-home:focus-visible{outline:2px solid rgba(233,226,211,.65);outline-offset:2px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.26em;color:var(--ivory)}
+  .brand img{width:28px;height:28px;max-width:28px;max-height:28px;object-fit:contain;flex:0 0 28px}
+  .brand .tag{letter-spacing:.02em;font-family:var(--sans);font-weight:500;font-size:10.5px;color:var(--ivory-faint);border-left:1px solid var(--line);padding-left:9px;margin-left:2px}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:16px 0 24px}
+  .screen{display:none;animation:fade .45s ease both}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .lead{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.75;color:var(--ivory);margin:6px 0 14px;text-align:center;letter-spacing:.005em}
+  .lead small{display:block;margin-top:10px;font-family:var(--sans);font-size:12px;color:var(--ivory-faint);letter-spacing:.02em}
+  .echo-line{font-family:var(--serif);font-size:13px;line-height:1.7;color:rgba(233,226,211,.72);text-align:center;letter-spacing:.02em;margin:0 0 24px}
+  .echo-line::before,.echo-line::after{content:"";display:inline-block;width:18px;height:1px;vertical-align:middle;background:rgba(203,186,141,.45);margin:0 9px}
+  .draw-echo{font-family:var(--serif);font-size:11.5px;line-height:1.6;color:rgba(233,226,211,.6);letter-spacing:.02em;margin:0 0 10px}
+
+  .field{margin-bottom:18px}
+  .field > label{display:block;font-size:11.5px;font-weight:500;letter-spacing:.09em;color:var(--ivory-faint);margin-bottom:8px}
+  .field > label span{color:rgba(233,226,211,.25)}
+  input[type=text],textarea{
+    width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;
+    color:var(--ivory);font-family:var(--sans);font-size:16px;padding:13px 14px;outline:none;transition:border-color .2s;
+  }
+  textarea{resize:none;line-height:1.6}
+  input[type=text]:focus,textarea:focus{border-color:rgba(233,226,211,.42)}
+  input::placeholder,textarea::placeholder{color:rgba(233,226,211,.24)}
+
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .chips.deck{grid-template-columns:repeat(2,1fr)}
+  .chips.deck .chip{padding:12px 0 11px}
+  .chips.deck .chip b{font-size:14.5px}
+  .chips.subject{grid-template-columns:repeat(4,1fr)}
+  .chips.subject .chip{padding:10px 0}
+  .chips.subject .chip b{font-size:12px;letter-spacing:0}
+  #f-subject{margin-top:-6px}
+  .chip{
+    flex:1;appearance:none;background:rgba(255,255,255,.02);border:1px solid var(--line);color:var(--ivory-dim);
+    border-radius:12px;padding:11px 0;display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-family:var(--sans);cursor:pointer;transition:.2s;
+  }
+  .chip b{font-family:var(--serif);font-size:15px;font-weight:500;letter-spacing:.005em;color:var(--ivory-dim)}
+  .chip span{font-size:10.5px;letter-spacing:.05em;color:rgba(233,226,211,.4)}
+  .chip.on{border-color:rgba(138,63,63,.85);background:rgba(138,63,63,.16)}
+  .chip.on b{color:var(--ivory)}
+  .chip.on span{color:rgba(233,226,211,.78)}
+  .tips{font-size:11px;line-height:1.7;color:rgba(233,226,211,.28);letter-spacing:.02em;margin:10px 2px 0}
+
+  .btn{
+    appearance:none;border:1px solid transparent;border-radius:999px;padding:15px 20px;width:100%;
+    font-family:var(--sans);font-size:14.5px;font-weight:500;letter-spacing:.04em;cursor:pointer;transition:.2s;
+  }
+  .btn.primary{background:var(--ivory);color:#15161a;border-color:var(--ivory);font-weight:600}
+  .btn.primary:active{transform:scale(.985)}
+  .btn.primary[disabled]{background:rgba(233,226,211,.09);color:rgba(233,226,211,.3);border-color:rgba(233,226,211,.12);cursor:default}
+  .btn.accent{background:rgba(138,63,63,.22);border-color:rgba(138,63,63,.72);color:var(--ivory)}
+  .btn.accent:active{background:rgba(138,63,63,.32)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--ivory-dim)}
+  .btn.ghost:active{background:rgba(255,255,255,.04)}
+  .btn-row{display:flex;gap:10px;margin-top:16px}
+  .btn-row .btn{flex:1}
+  .consult-btn{display:block;text-align:center;text-decoration:none;margin-top:0;font-size:15.5px;font-weight:600;letter-spacing:.01em;padding:18px 20px;box-shadow:0 14px 34px -20px rgba(138,63,63,.95)}
+  /* SNS는 큰 버튼 옆에서 조용한 한 줄 링크로만 둔다 */
+  .sns-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px 7px;margin:15px 0 2px;font-size:10.5px;letter-spacing:.02em;line-height:1.4}
+  .sns-links a{color:rgba(233,226,211,.42);text-decoration:none;border-bottom:1px solid rgba(233,226,211,.12);padding-bottom:1px}
+  .sns-links a:active{color:rgba(233,226,211,.72);border-bottom-color:rgba(233,226,211,.3)}
+  .sns-links .dot{color:rgba(233,226,211,.18);font-size:9px}
+  .consult-lead{text-align:center;font-size:12.5px;line-height:1.7;color:var(--ivory-dim);margin:16px 2px 8px;letter-spacing:.01em;text-wrap:balance}
+  .consult-note{text-align:center;font-family:var(--serif);font-size:13.5px;font-weight:500;color:var(--ivory);margin:0 0 11px;letter-spacing:.01em}
+  /* 체험판 결과 — 카카오 채널 버튼 위 작은 가격표 버튼과 메뉴판 팝업 */
+  .price-btn{padding:11px 14px;font-size:12.5px;letter-spacing:.04em;margin:0 0 8px}
+  /* 흐름이 안 정해졌을 때 → 확인용 1장 더 뽑기 안내 */
+  .extra-box{margin:16px 0 0;padding:14px 14px 12px;border:1px solid rgba(203,186,141,.3);border-radius:14px;background:rgba(203,186,141,.07)}
+  .extra-lead{font-family:var(--serif);font-size:12.5px;line-height:1.75;color:rgba(233,226,211,.84);margin:0 0 11px;text-align:center;letter-spacing:.01em}
+  .extra-btn{font-size:13.5px;padding:13px 16px;letter-spacing:.02em;margin:0}
+  /* 체험판 1회 사용 후 잠금 안내 */
+  .lock-card{margin:6px 0 0;padding:26px 18px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));text-align:center}
+  .lock-eyebrow{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.12em;color:rgba(233,226,211,.58);padding:3px 11px;border:1px solid rgba(233,226,211,.16);border-radius:999px;background:rgba(255,255,255,.02);margin:0 0 14px}
+  .lock-title{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.5;letter-spacing:.01em;color:var(--ivory);margin:0 0 12px;word-break:keep-all}
+  .lock-body{font-size:13px;line-height:1.75;color:var(--ivory-dim);margin:0 0 3px;letter-spacing:.005em;word-break:keep-all}
+  .lock-ask{color:rgba(233,226,211,.92);margin-top:9px}
+  .lock-notice{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(233,226,211,.1);font-size:11px;line-height:1.7;color:rgba(233,226,211,.48);letter-spacing:.015em;word-break:keep-all}
+  /* 체험판 결과 하단 공지 */
+  .trial-notice{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(233,226,211,.1);font-size:11px;line-height:1.7;color:rgba(233,226,211,.46);letter-spacing:.015em;text-align:center;word-break:keep-all}
+  .trial-notice p{margin:0}
+  .lock-prev{margin:18px 0 2px;padding:12px 14px;border:1px solid rgba(233,226,211,.13);border-radius:12px;background:rgba(0,0,0,.2);text-align:left}
+  .lock-prev-tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.08em;color:rgba(233,226,211,.56);border:1px solid rgba(233,226,211,.16);border-radius:999px;padding:2px 9px;margin-bottom:8px}
+  .lock-prev-q{font-size:12.5px;line-height:1.65;color:rgba(233,226,211,.84);margin:0 0 3px;word-break:keep-all;overflow-wrap:anywhere}
+  .lock-prev-cards{font-size:11.5px;line-height:1.6;color:rgba(233,226,211,.52);margin:0;word-break:keep-all}
+  .lock-cta{margin-top:20px}
+  .lock-today{margin:0 0 10px}
+  .lock-free{font-size:11.5px;line-height:1.65;color:rgba(233,226,211,.58);margin:0 0 10px;letter-spacing:.01em;word-break:keep-all}
+  .lock-price{margin:10px 0 0}
+  .menu-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}
+  .menu-modal[hidden]{display:none}
+  .menu-back{position:absolute;inset:0;background:rgba(8,7,6,.82);backdrop-filter:blur(3px)}
+  .menu-card{position:relative;width:min(92vw,480px);max-height:88vh;display:flex;flex-direction:column;gap:10px}
+  .menu-card img{width:100%;height:auto;max-height:calc(88vh - 56px);object-fit:contain;border-radius:12px;border:1px solid rgba(233,226,211,.16);background:rgba(255,255,255,.02)}
+  .menu-close{appearance:none;width:100%;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:var(--ivory);font-family:var(--sans);font-size:13.5px;letter-spacing:.04em;padding:12px 16px;cursor:pointer}
+  #s-draw .btn-row .btn.ghost{flex:0 0 32%}
+  /* 결과 화면 버튼 줄 — 복사 · 다음 질문 뽑기 나란히 */
+  #s-result .btn-row{gap:9px}
+  #s-result .btn-row .btn{padding:14px 8px;font-size:13.5px;letter-spacing:.03em;white-space:nowrap}
+
+  /* 뽑기 화면 */
+  .draw-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .greet{font-family:var(--serif);font-size:15px;font-weight:500;line-height:1.6;color:var(--ivory-dim)}
+  .counter{font-family:var(--serif);font-size:15px;color:var(--ivory-faint);letter-spacing:.05em;white-space:nowrap}
+  .counter b{color:var(--ivory);font-weight:600;font-size:19px}
+  .question{
+    font-family:var(--serif);font-size:13px;line-height:1.7;color:rgba(233,226,211,.55);
+    border-left:1px solid rgba(138,63,63,.6);padding:2px 0 2px 12px;margin:14px 0 4px;
+  }
+  /* ── 가로 스와이프 스프레드 ── */
+  .spread-outer{position:relative;margin:12px -20px 0}
+  /* iOS Safari(WebKit)는 가로 스크롤러에 mask-image를 걸면 내용이 안 그려지고 빈 채로 남는 경우가 있어
+     (터치는 되는데 화면엔 안 보임) 마스크를 걷어내고 가장자리 페이드는 덮개(.spread-fade)로 한다.
+     -webkit-overflow-scrolling:touch도 예전 합성 스크롤 경로라 뺀다(최신 iOS는 기본으로 모멘텀 스크롤). */
+  .spread-wrap{
+    position:relative;padding:32px 0 16px;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+    touch-action:pan-x pan-y;
+    scrollbar-width:none;-ms-overflow-style:none;
+    cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  }
+  .spread-wrap::-webkit-scrollbar{display:none;width:0;height:0}
+  .spread-wrap.dragging{cursor:grabbing}
+  .spread-fade{position:absolute;top:0;bottom:0;width:26px;z-index:55;pointer-events:none}
+  .spread-fade.l{left:0;background:linear-gradient(90deg,#0a0b0d 0,rgba(10,11,13,.86) 8px,rgba(10,11,13,0) 100%)}
+  .spread-fade.r{right:0;background:linear-gradient(270deg,#0a0b0d 0,rgba(10,11,13,.86) 8px,rgba(10,11,13,0) 100%)}
+  .spread{position:relative;height:1px}
+  /* 뽑힌 자리를 메울 때만 잠깐 left/transform을 이어 준다 */
+  .spread.reflowing .slot{transition:left .22s cubic-bezier(.2,.8,.3,1), transform .22s cubic-bezier(.2,.8,.3,1)}
+  .slot{position:absolute;left:0;top:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  /* 카드 뒷면 — CSS 변수 background 대신 실제 <img>로 그린다.
+     iOS Safari에서 CSS 변수+url() 배경이 통째로 비는 사례가 있어 img(원본·선명·즉시 로드)를 기본으로 둔다. */
+  .cardback{
+    position:relative;width:100%;height:100%;border-radius:6.5%/4.4%;overflow:hidden;
+    background:#efe6d2;
+    box-shadow:0 0 0 1px rgba(233,226,211,.55), 0 0 16px -2px rgba(233,226,211,.28), 0 2px 5px rgba(0,0,0,.55), 0 14px 28px -12px rgba(0,0,0,.95);
+    transition:transform .22s cubic-bezier(.2,.8,.3,1), box-shadow .22s, opacity .3s;
+  }
+  /* 검은 배경 위에서도 윤곽이 또렷하게 — 은은한 밝은 테두리 안쪽 선 */
+  .cardback::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.32), inset 0 0 12px rgba(255,255,255,.06);
+  }
+  .cardback img{
+    display:block;width:100%;height:100%;max-width:none;max-height:none;
+    object-fit:cover;object-position:center;border-radius:inherit;
+    filter:brightness(1.08) contrast(1.07) saturate(1.04);
+    pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+  }
+  .slot:hover{z-index:900 !important}
+  .slot:hover .cardback{
+    transform:translateY(-13px) scale(1.02);
+    box-shadow:0 0 0 1px rgba(233,226,211,.68), 0 0 18px -2px rgba(233,226,211,.32), 0 2px 4px rgba(0,0,0,.5), 0 22px 34px -16px rgba(0,0,0,.95);
+  }
+  @media (hover:none){
+    .slot:active .cardback{transform:translateY(-9px) scale(1.01);box-shadow:0 0 0 1px rgba(233,226,211,.55), 0 0 16px -2px rgba(233,226,211,.28), 0 2px 4px rgba(0,0,0,.5), 0 18px 30px -14px rgba(0,0,0,.95)}
+  }
+  .slot.taken{pointer-events:none}
+  .slot.taken .cardback{opacity:0;transform:translateY(-20px) scale(.86)}
+  /* 중앙을 통과하는 카드가 살짝 들리며 걸리는 느낌 */
+  .slot.pass .cardback{transform:translateY(-10px) scale(1.028);transition:transform .12s ease-out, box-shadow .12s ease-out;box-shadow:0 0 0 1px rgba(233,226,211,.6), 0 0 18px -2px rgba(233,226,211,.3), 0 2px 4px rgba(0,0,0,.5), 0 24px 34px -16px rgba(0,0,0,.98)}
+
+  .edge{
+    position:absolute;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;z-index:56;
+    display:flex;align-items:center;justify-content:center;padding:0;
+    border:1px solid rgba(233,226,211,.2);background:rgba(11,12,14,.62);color:rgba(233,226,211,.78);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;
+    opacity:0;transform:scale(.9);pointer-events:none;transition:opacity .25s,transform .25s;
+    box-shadow:0 6px 16px -8px rgba(0,0,0,.9);
+  }
+  .edge.show{opacity:1;transform:none;pointer-events:auto}
+  .edge svg{width:18px;height:18px;max-width:18px;max-height:18px}
+  .edge-l{left:6px}
+  .edge-r{right:6px}
+
+  .spread-ind{display:flex;align-items:center;gap:11px;margin:3px 24px 0;transition:opacity .3s}
+  .ind-num{font-family:var(--serif);font-size:10.5px;font-weight:500;letter-spacing:.06em;color:rgba(233,226,211,.4);white-space:nowrap;min-width:44px}
+  .spread-bar{position:relative;height:16px;flex:1;cursor:pointer;transition:opacity .3s}
+  .spread-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(233,226,211,.09)}
+  .spread-bar i{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;width:30%;border-radius:2px;background:rgba(233,226,211,.45)}
+
+  .hint{text-align:center;font-size:11.5px;letter-spacing:.05em;color:rgba(233,226,211,.46);margin:13px 0 0}
+  .hint .arw{color:rgba(180,110,110,.95);font-size:12.5px}
+  .tray{display:flex;justify-content:center;gap:8px;min-height:56px;margin-top:16px;align-items:center}
+  .tray .mini{
+    width:36px;height:52px;border-radius:4px;
+    background:#efe6d2 url("cards/back.jpg?v=20261222c") center/cover no-repeat;
+    box-shadow:0 2px 8px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.35);animation:pop .3s ease both;
+  }
+  body.deck-hwaseon .tray .mini{background-image:url("hwaseon/back.jpg?v=20261222c")}
+  .tray .empty{font-size:11.5px;color:rgba(233,226,211,.22);letter-spacing:.06em}
+  @keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.85)}to{opacity:1;transform:none}}
+
+  /* 결과 화면 */
+  .done{font-family:var(--serif);font-size:19px;font-weight:600;text-align:center;letter-spacing:.01em;margin:12px 0 8px}
+  .done-sub{text-align:center;font-size:13px;color:var(--ivory-dim);line-height:1.7;margin:0 0 6px}
+  .warn{text-align:center;font-size:12.5px;color:#d9a3a3;line-height:1.6;margin:14px 0 0}
+  .reveal-title{
+    font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.12em;text-align:center;
+    color:var(--ivory-dim);margin:34px 0 18px;
+  }
+  .reveal-title.sub{font-size:12.5px;font-weight:500;letter-spacing:.15em;color:rgba(233,226,211,.52);margin:30px 0 14px}
+  /* 결과 화면 — 내가 던진 질문·고른 주제를 카드 위에 다시 세운다 */
+  .ask-box{
+    margin:-6px 0 20px;padding:13px 15px 14px;text-align:center;
+    border:1px solid rgba(233,226,211,.13);border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012));
+  }
+  .ask-tag{
+    display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.1em;
+    color:rgba(233,226,211,.58);padding:3px 10px;border:1px solid rgba(233,226,211,.16);border-radius:999px;
+    background:rgba(255,255,255,.02);
+  }
+  .ask-tag + .ask-q{margin-top:10px}
+  /* 질문 없이 주제만 고른 경우 — 빈 상자 대신 라벨만 조용히 */
+  .ask-box.solo{margin:-2px 0 16px;padding:0;border:0;background:none}
+  .ask-q{
+    margin:0;font-family:var(--sans);font-size:14px;font-weight:400;line-height:1.72;
+    color:rgba(233,226,211,.92);letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  /* 간단 리딩 안에서 내 질문에 붙는 한 줄 */
+  .hw-ask{
+    font-family:var(--sans);font-size:11.5px;line-height:1.65;letter-spacing:.01em;
+    color:rgba(233,226,211,.52);margin:0 2px 11px;padding:1px 0 1px 9px;
+    border-left:2px solid rgba(138,63,63,.6);word-break:keep-all;overflow-wrap:anywhere;
+    text-wrap:balance;
+  }
+  /* 시기 질문(언제쯤) — 결과 맨 위 강조 한 줄과 맨 아래 상담 안내 한 줄 */
+  .hw-timing{
+    display:flex;flex-direction:column;gap:6px;margin:0 0 16px;padding:12px 14px;
+    border:1px solid rgba(203,186,141,.42);border-radius:12px;
+    background:linear-gradient(180deg,rgba(203,186,141,.14),rgba(203,186,141,.04));
+  }
+  .hw-timing-label{
+    align-self:flex-start;font-family:var(--serif);font-size:10.5px;font-weight:600;
+    letter-spacing:.14em;color:#e2d8bd;
+  }
+  .hw-timing-text{
+    margin:0;font-family:var(--serif);font-size:13.5px;line-height:1.7;color:var(--ivory);
+    letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .hw-timing-note{
+    font-family:var(--sans);font-size:10.5px;line-height:1.65;letter-spacing:.015em;
+    color:rgba(233,226,211,.46);text-align:center;margin:12px 2px 10px;word-break:keep-all;
+  }
+  .revealed{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:16px 10px}
+  .rcard{width:100%;max-width:132px;text-align:center;animation:deal .6s cubic-bezier(.2,.8,.3,1) both}
+  .revealed.dense{gap:13px 7px}
+  .revealed.dense .rcard .nm{font-size:10.5px;line-height:1.35}
+  .revealed.dense .badge{font-size:10px;min-width:17px;height:17px;padding:0 4px}
+  @keyframes deal{from{opacity:0;transform:translateY(14px) rotate(-2deg) scale(.96)}to{opacity:1;transform:none}}
+  .shot{position:relative;border-radius:7px;overflow:hidden;line-height:0;box-shadow:0 10px 24px -12px rgba(0,0,0,.95),0 0 0 1px rgba(233,226,211,.12)}
+  .shot img{width:100%;display:block}
+  .badge{
+    position:absolute;top:5px;left:5px;min-width:19px;height:19px;padding:0 5px;border-radius:6px;
+    background:rgba(9,10,12,.8);border:1px solid rgba(233,226,211,.34);color:var(--ivory);
+    font-family:var(--serif);font-size:11px;font-weight:600;line-height:1;display:flex;align-items:center;justify-content:center;
+  }
+  .rcard .nm{font-family:var(--serif);font-size:12.5px;font-weight:500;color:var(--ivory);margin-top:8px;letter-spacing:.005em}
+  .rcard .pos{font-size:9.5px;letter-spacing:.06em;color:rgba(233,226,211,.52);margin-bottom:5px;line-height:1.3}
+  .rcard .nm i{font-style:normal;color:rgba(233,226,211,.45);font-size:11px;margin-right:4px}
+  /* 화선 오라클 — 카드 성격(YES/조건부/NO)과 한 줄 핵심 */
+  .rcard .vd{
+    display:inline-block;margin-top:5px;padding:1px 6px;border-radius:4px;
+    font-family:var(--sans);font-size:9.5px;letter-spacing:.06em;line-height:1.5;
+    border:1px solid var(--line);color:var(--ivory-dim);background:rgba(255,255,255,.03);
+  }
+  .rcard .vd.yes{color:#cfe1cd;border-color:rgba(143,191,154,.45);background:rgba(143,191,154,.10)}
+  .rcard .vd.no{color:#e2bcbc;border-color:rgba(138,63,63,.6);background:rgba(138,63,63,.14)}
+  .rcard .vd.cond{color:#e2d8bd;border-color:rgba(203,186,141,.42);background:rgba(203,186,141,.08)}
+  .rcard .kw{
+    margin-top:4px;font-size:9.5px;line-height:1.45;color:rgba(233,226,211,.44);letter-spacing:.01em;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .revealed.dense .rcard .kw{font-size:9px}
+  .note{text-align:center;font-size:11.5px;line-height:1.6;color:rgba(233,226,211,.3);letter-spacing:.03em;margin:10px 2px 0}
+  .foot{margin-top:30px;text-align:center;font-size:10.5px;letter-spacing:.14em;color:rgba(233,226,211,.2)}
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);background:rgba(233,226,211,.94);color:#15161a;
+    font-size:12.5px;padding:11px 18px;border-radius:999px;opacity:0;transition:.28s;pointer-events:none;z-index:50;
+    width:max-content;max-width:calc(100vw - 48px);text-align:center;line-height:1.5;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* 오늘의 운세 전용 모드 — 제목·날짜·1장 뽑기만 (body.today-mode) */
+  .today-head{display:none;text-align:center;margin:2px 0 6px}
+  body.today-mode #s-intro{display:none !important}
+  body.today-mode #today-head{display:block}
+  body.today-mode #s-draw .draw-head,
+  body.today-mode #s-draw .draw-echo{display:none}
+  body.today-mode #btn-shuffle{display:none}
+  body.today-mode #s-draw .spread-outer{margin-top:2px}
+  .today-title{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:.05em;color:var(--ivory);margin:0 0 9px;line-height:1.3}
+  .today-date{font-size:12px;letter-spacing:.09em;color:rgba(233,226,211,.62);margin:0 0 7px}
+  .today-lead{font-size:13px;line-height:1.65;color:var(--ivory-dim);margin:0;word-break:keep-all}
+  /* 오늘의 운세 결과 — 흐름 한 줄 + 라벨 블록 4개(해야 할 것·조심할 것·연애운·금전운) */
+  .today-read{margin:22px 0 0}
+  .today-link{font-family:var(--serif);font-size:12.5px;line-height:1.7;color:rgba(233,226,211,.58);text-align:center;margin:0 4px 12px;letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere}
+  .today-flow{font-family:var(--serif);font-size:14.5px;line-height:1.8;color:rgba(233,226,211,.9);text-align:center;margin:0 2px 16px;letter-spacing:.005em;word-break:keep-all}
+  .today-blocks{display:flex;flex-direction:column;gap:9px}
+  .today-block{padding:13px 15px 14px;border:1px solid rgba(233,226,211,.14);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));text-align:left}
+  .today-label{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.08em;padding:3px 10px;border-radius:999px;border:1px solid rgba(233,226,211,.2);background:rgba(255,255,255,.03);color:var(--ivory);margin:0 0 8px}
+  .today-block.do .today-label{border-color:rgba(143,191,154,.45);background:rgba(143,191,154,.1);color:#cfe1cd}
+  .today-block.caution .today-label{border-color:rgba(138,63,63,.65);background:rgba(138,63,63,.16);color:#e2bcbc}
+  .today-block.love .today-label{border-color:rgba(203,186,141,.42);background:rgba(203,186,141,.08);color:#e2d8bd}
+  .today-block.money .today-label{border-color:rgba(203,186,141,.42);background:rgba(203,186,141,.08);color:#e2d8bd}
+  .today-text{margin:0;font-size:13.5px;line-height:1.75;color:rgba(233,226,211,.92);letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere}
+  .today-other-link{display:block;text-align:center;margin:18px 0 2px;padding:4px 0;font-size:12px;letter-spacing:.02em;color:rgba(233,226,211,.52);text-decoration:none}
+  .today-other-link:active{color:rgba(233,226,211,.88)}
+  /* 오늘의 운세 결과 상단 날짜 한 줄 */
+  .today-result-date{text-align:center;font-size:12px;letter-spacing:.09em;color:rgba(233,226,211,.68);margin:0 0 4px;line-height:1.5}
+</style>
+</head>
+<body>
+<canvas id="mist" aria-hidden="true"></canvas>
+<div class="app">
+  <header class="top">
+    <a class="back-home" id="back-home" href="../" aria-label="하니타로 홈으로 돌아가기"><span class="arr" aria-hidden="true">←</span>홈</a>
+    <div class="brand">
+      <img class="brand-mark" src="logo-mark.png" alt="" width="28" height="28" aria-hidden="true">
+      <span>HANITAROT</span>
+      <span class="tag">타로 심리 상담</span>
+    </div>
+  </header>
+  <div class="rule"></div>
+
+  <!-- 1. 시작 -->
+  <section class="screen active" id="s-intro">
+    <p class="lead">
+      <span id="lead-title">하니타로 체험판</span>
+      <small id="lead-note">마음을 물어봐요</small>
+    </p>
+    <p class="echo-line" id="echo-line">생각하는 질문을 속으로 되뇌이며 뽑아 봐요</p>
+    <div class="field" id="f-name">
+      <label>이름 <span>· 선택</span></label>
+      <input type="text" id="in-name" placeholder="이름 또는 닉네임" autocomplete="off" maxlength="24">
+    </div>
+    <div class="field" id="f-q">
+      <label>질문 <span>· 선택</span></label>
+      <textarea id="in-q" rows="2" placeholder="지금 마음에 있는 질문 (없으면 비워두세요)" maxlength="200"></textarea>
+    </div>
+    <div class="field" id="f-deck">
+      <label id="deck-label">덱</label>
+      <div class="chips deck" id="deckChips">
+        <button class="chip on" data-deck="hwaseon"><b>화선 오라클</b><span id="deck-hwaseon-sub">수묵 50장 · 1장 간단 해석</span></button>
+        <button class="chip" data-deck="tarot"><b>타로</b><span>시그니처 78장</span></button>
+      </div>
+    </div>
+    <div class="field" id="f-subject" hidden>
+      <label>질문 주제</label>
+      <div class="chips subject" id="subjectChips">
+        <button class="chip on" data-subject="contact"><b>연락운</b></button>
+        <button class="chip" data-subject="reunion"><b>재회</b></button>
+        <button class="chip" data-subject="mind"><b>속마음</b></button>
+        <button class="chip" data-subject="newlove"><b>새로운 연애</b></button>
+        <button class="chip" data-subject="couple"><b>연애 중</b></button>
+        <button class="chip" data-subject="money"><b>금전</b></button>
+        <button class="chip" data-subject="work"><b>직장/일</b></button>
+        <button class="chip" data-subject="today"><b>오늘의 운세</b></button>
+      </div>
+    </div>
+    <div class="field" id="f-spread">
+      <label>배열법</label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="btn-row"><button class="btn primary" id="btn-start">카드 뽑기 시작</button></div>
+  </section>
+
+  <!-- 2. 뽑기 -->
+  <section class="screen" id="s-draw">
+    <!-- 오늘의 운세 전용 머리 — ?subject=today 로 들어오면 이 제목·날짜만 보이고 질문·덱·주제는 숨긴다 -->
+    <div class="today-head" id="today-head">
+      <p class="today-title">오늘의 운세</p>
+      <p class="today-date" id="today-date">오늘 하루의 흐름</p>
+      <p class="today-lead">한 장을 골라 오늘 조심할 것과 흐름을 확인해 봐요</p>
+    </div>
+    <div class="draw-head">
+      <div class="greet" id="greet">마음이 가는 카드를 골라 주세요</div>
+      <div class="counter"><b id="c-now">0</b>/<span id="c-total">3</span></div>
+    </div>
+    <div class="draw-echo" id="draw-echo">생각하는 질문을 되뇌이며 뽑으세요</div>
+    <div class="question" id="q-line" hidden></div>
+    <div class="spread-outer">
+      <div class="spread-wrap" id="spreadWrap"><div class="spread" id="spread"></div></div>
+      <div class="spread-fade l" aria-hidden="true"></div>
+      <div class="spread-fade r" aria-hidden="true"></div>
+      <button class="edge edge-l" id="edgeL" type="button" aria-label="왼쪽 카드 보기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="edge edge-r" id="edgeR" type="button" aria-label="오른쪽 카드 보기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="spread-ind" id="spreadInd">
+      <span class="ind-num" id="indNum">1 / 78</span>
+      <div class="spread-bar" id="spreadBarBox"><i id="spreadBar"></i></div>
+    </div>
+    <p class="hint" id="hint"><span class="arw">&#8596;</span> 좌우로 밀어 카드를 고르세요</p>
+    <div class="tray" id="tray"></div>
+    <div class="btn-row">
+      <button class="btn ghost" id="btn-shuffle">셔플</button>
+      <button class="btn primary" id="btn-send" disabled>카드 전달하기</button>
+    </div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <section class="screen" id="s-result">
+    <p class="today-result-date" id="today-result-date" hidden></p>
+    <div class="done" id="done-title">전달 완료</div>
+    <p class="done-sub" id="done-sub">카드가 상담사에게 전달됐어요</p>
+    <p class="warn" id="warn" hidden></p>
+    <h2 class="reveal-title" id="base-title">내가 뽑은 카드</h2>
+    <div class="ask-box" id="ask-box" hidden>
+      <span class="ask-tag" id="ask-tag" hidden></span>
+      <p class="ask-q" id="ask-q" hidden></p>
+    </div>
+    <div class="revealed" id="revealed"></div>
+    <!-- 화선 오라클 간단 리딩 (체험판은 바로, 상담 링크는 상담사 콘솔에서) -->
+    <section class="hw-read" id="reading" hidden></section>
+    <!-- 오늘의 운세 전용 결과 — 흐름 한 줄 + 해야 할 것·조심할 것·연애운·금전운 -->
+    <section class="today-read" id="today-reading" hidden>
+      <p class="today-link" id="today-link" hidden></p>
+      <p class="today-flow" id="today-flow" hidden></p>
+      <div class="today-blocks" id="today-blocks"></div>
+    </section>
+    <!-- 첫 카드의 흐름이 안 정해지면 확인용 1장 추가 뽑기 -->
+    <div class="extra-box" id="extra-box" hidden>
+      <p class="extra-lead" id="extra-lead">흐름이 한쪽으로 정해지지 않아 한 장 더 뽑아 봐요</p>
+      <button class="btn accent extra-btn" id="btn-extra" type="button">한 장 더 뽑기</button>
+    </div>
+    <!-- 체험판 → 1:1 상담 유도 -->
+    <div id="consult-box" hidden>
+      <p class="consult-lead" id="consult-lead">이 리딩은 큰 방향만 보여준 거예요, 자세한 흐름은 실제 1:1 타로 상담에서 이어서 봐드려요</p>
+      <p class="consult-note" id="consult-note">카드 한 장의 의미와 실제 상담은 달라요</p>
+      <button class="btn ghost price-btn" id="btn-price" type="button">상담 가격표 보기</button>
+      <a class="btn accent consult-btn" id="btn-consult" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카카오톡 채널 상담하기</a>
+      <div class="sns-links">
+        <a href="https://www.instagram.com/lhan21_h/" target="_blank" rel="noopener noreferrer">인스타 · 개인</a><span class="dot" aria-hidden="true">·</span>
+        <a href="https://www.instagram.com/hanitaro_t_21/" target="_blank" rel="noopener noreferrer">인스타 · 타로후기</a><span class="dot" aria-hidden="true">·</span>
+        <a href="https://www.threads.com/@lhan21_h" target="_blank" rel="noopener noreferrer">스레드 · 개인</a><span class="dot" aria-hidden="true">·</span>
+        <a href="https://www.threads.com/@hanitaro_t_21" target="_blank" rel="noopener noreferrer">스레드 · 타로</a>
+      </div>
+      <div class="trial-notice" id="trial-notice">
+        <p>체험판일 뿐, 재미로 봐요</p>
+        <p>진짜 상담을 원하신다면 채널이나 디엠으로 연락 주세요</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost" id="btn-copy">결과 텍스트 복사</button>
+      <button class="btn primary" id="btn-next">다음 질문 뽑기</button>
+    </div>
+    <a class="today-other-link" id="today-other-link" href="index.html" hidden>다른 질문으로 체험하기</a>
+    <button class="btn primary" id="btn-retry" style="margin-top:10px" hidden>다시 전달하기</button>
+  </section>
+
+  <!-- 4. 체험판 잠금(당일 재방문 · 총 5일 소진) -->
+  <section class="screen" id="s-locked">
+    <div class="lock-card">
+      <p class="lock-eyebrow">체험판</p>
+      <h2 class="lock-title" id="lock-title">오늘 무료 체험을 이미 사용했어요</h2>
+      <p class="lock-body" id="lock-body">체험판은 하루 한 번, 총 5일까지 이용할 수 있어요</p>
+      <div class="lock-prev" id="lock-prev" hidden>
+        <span class="lock-prev-tag" id="lock-prev-tag">지난 체험</span>
+        <p class="lock-prev-q" id="lock-prev-q" hidden></p>
+        <p class="lock-prev-cards" id="lock-prev-cards" hidden></p>
+      </div>
+      <div class="lock-cta">
+        <p class="lock-free" id="lock-free">오늘의 운세는 횟수 제한 없이 무료로 볼 수 있어요</p>
+        <button class="btn primary lock-today" id="btn-today-free" type="button">오늘의 운세 무료로 보기</button>
+        <a class="btn accent consult-btn" id="btn-consult-lock" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카카오톡 채널 상담하기</a>
+        <button class="btn ghost price-btn lock-price" id="btn-price-lock" type="button">상담 가격표 보기</button>
+        <div class="sns-links">
+          <a href="https://www.instagram.com/lhan21_h/" target="_blank" rel="noopener noreferrer">인스타 · 개인</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://www.instagram.com/hanitaro_t_21/" target="_blank" rel="noopener noreferrer">인스타 · 타로후기</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://www.threads.com/@lhan21_h" target="_blank" rel="noopener noreferrer">스레드 · 개인</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://www.threads.com/@hanitaro_t_21" target="_blank" rel="noopener noreferrer">스레드 · 타로</a>
+        </div>
+      </div>
+      <p class="lock-notice" id="lock-notice">체험판일 뿐, 재미로 봐요 · 진짜 상담을 원하신다면 채널이나 디엠으로 연락 주세요</p>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- 상담 가격표(메뉴판) 팝업 -->
+<div class="menu-modal" id="menu-modal" hidden>
+  <div class="menu-back" id="menu-back"></div>
+  <div class="menu-card" role="dialog" aria-modal="true" aria-label="하니타로 상담 가격표">
+    <img src="../assets/menu.jpg" alt="하니타로 상담 가격표 — 간단 한질문 5분내 6,000원, 시간제 상담 15분 15,000원·30분 30,000원, 10분 추가시 +10,000원">
+    <button class="menu-close" id="btn-menu-close" type="button">닫기</button>
+  </div>
+</div>
+
+<script src="vendor/mqtt.min.js"></script>
+<script src="transport.js?v=20261218n"></script>
+<script src="visitlog.js?v=20261222d"></script>
+<script src="hwaseon.js?v=20261224h"></script>
+<script>
+(function(){
+  "use strict";
+
+  var params = new URLSearchParams(location.search);
+  function qs(k){ return params.get(k); }
+
+  /* ---------- 덱 ---------- */
+  /* 타로(78장) · 화선 오라클(50장). 링크의 deck= 파라미터로 열 덱을 고르고,
+     화면 위 덱 칸에서도 바꿀 수 있다(체험판·상담 링크 양쪽 동일). */
+  var DECKS = {
+    tarot: {
+      key:'tarot', name:'타로', full:'HANITAROT 시그니처 타로', back:'cards/back.jpg',
+      lead:'마음속 질문을 떠올려 주세요',
+      guestNote:'체험판 · 카드를 직접 뽑아볼 수 있어요',
+      askText:'3·6·10',
+      spreads:[{n:3,b:'3장',s:'3카드'},{n:6,b:'6장',s:'미니 켈틱'},{n:10,b:'10장',s:'켈틱 크로스'}]
+    },
+    hwaseon: {
+      key:'hwaseon', name:'화선 오라클', full:'화선(畫宣) 오라클 50장', back:'hwaseon/back.jpg',
+      lead:'화선 오라클에 마음을 물어봐요',
+      guestNote:'체험판 · 1장 간단 해석',
+      askText:'3',
+      /* 화선 오라클은 3장(일자 흐름)으로만 뽑는다 */
+      spreads:[{n:3,b:'3장',s:'일자 흐름'}]
+    }
+  };
+  var DECK_ALIAS = { tarot:'tarot', hwaseon:'hwaseon', hwa:'hwaseon', oracle:'hwaseon', hwaseon50:'hwaseon' };
+  /* 카드 뒷면 주소 — 캐시 버스터 포함. 오늘의 운세는 데이터가 오기 전에 뒷면부터 미리 받아 두고
+     디코딩이 끝난 뒤 카드를 그린다(iOS Safari에서 첫 페인트에 뒷면이 비는 것 방지) */
+  var BACK_VER = '?v=20261222c';
+  function backUrl(){ return ((DECKS[state.deck] || DECKS.tarot).back) + BACK_VER; }
+  var BACK_READY = {};
+  function preloadBack(){
+    var u = backUrl();
+    if(BACK_READY[u]) return BACK_READY[u];
+    var im = new Image();
+    im.src = u;
+    var p = (im.decode ? im.decode().catch(function(){}) : Promise.resolve());
+    BACK_READY[u] = Promise.race([p, new Promise(function(res){ setTimeout(res, 700); })]);
+    return BACK_READY[u];
+  }
+  function deckParam(){
+    var d = (qs('deck') || '').trim().toLowerCase();
+    if(DECK_ALIAS[d]) return DECK_ALIAS[d];
+    /* 체험판(상담 링크 ?t= 없음) 기본 덱은 화선 오라클 — 화면에서 타로로 바꿀 수 있다 */
+    return (qs('t') || '').trim() ? 'tarot' : 'hwaseon';
+  }
+
+  /* 화선 오라클 배열 — 체험판은 1장 맛보기, 상담 링크(?t=)·상담사 콘솔은 3장(근본·현재·결과) */
+  function spreadsOf(key){
+    if(key !== 'hwaseon') return DECKS.tarot.spreads;
+    return state.topic
+      ? [{n:3,b:'3장',s:'근본·현재·결과'}]
+      : [{n:1,b:'1장',s:'맛보기'}];
+  }
+
+  /* ---------- 배열법 ---------- */
+  /* 타로 total: 3(3카드) · 6(미니 켈틱) · 10(켈틱 크로스)
+     예전 8장(미니 켈틱 + 추가 2장) 링크는 6장(미니 켈틱)으로 연다
+     화선 오라클 total: 1(한 장) · 3(일자 흐름) · 5(중심 흐름) */
+  var BY_KEY = {
+    tarot: {
+      three:3, '3':3,
+      celtic:6, mini:6, '6':6,
+      celtic8:6, '8':6, celtic_plus:6, celticplus:6,
+      celtic10:10, '10':10, celtic_cross:10, celticcross:10, cross:10
+    },
+    hwaseon: {
+      one:3, '1':3, single:3,
+      three:3, '3':3, flow:3,
+      five:3, '5':3, center:3        /* 화선은 3장 고정 */
+    }
+  };
+  function allowedN(deck){
+    return deck === 'hwaseon' ? {1:1, 3:1} : {3:1, 6:1, 8:1, 10:1};
+  }
+
+  function resolveTotal(){
+    if(state.deck === 'hwaseon') return state.topic ? 3 : 1;   // 체험판 1장 · 상담 3장
+    var sp = (qs('spread') || '').trim().toLowerCase();
+    var map = BY_KEY[state.deck] || BY_KEY.tarot;
+    if(map[sp]) return map[sp];
+    var n = parseInt(qs('n'), 10);
+    if(state.deck !== 'hwaseon' && n === 8) return 6;      // 예전 8장 링크
+    return allowedN(state.deck)[n] ? n : 3;
+  }
+
+  function spreadKey(){
+    if(state.deck === 'hwaseon') return 'three';
+    return state.total === 10 ? 'celtic10'
+         : state.total === 6 ? 'celtic'
+         : 'three';
+  }
+
+  /* 링크의 subject 값 — 예전 love(연애/속마음) 링크는 새로운 연애로 연다.
+     체험판 주제 칩에서 종합(all)을 뺐으니, 값이 없거나 all이면 첫 주제(연락운)로 연다.
+     today(오늘의 운세)는 체험판 횟수와 관계없이 무제한 열려 있다 */
+  var SUBJ_DEFAULT = 'contact';
+  var SUBJ_KEYS = { contact:1, reunion:1, mind:1, newlove:1, couple:1, money:1, work:1, today:1 };
+  function subjParam(v){
+    v = (v || '').trim();
+    if(v === 'love') v = 'newlove';
+    return SUBJ_KEYS[v] ? v : SUBJ_DEFAULT;
+  }
+  function subjExplicit(v){
+    v = (v || '').trim();
+    if(v === 'love') v = 'newlove';
+    return !!SUBJ_KEYS[v];
+  }
+
+  /* 오늘의 운세 전용 모드 — ?subject=today(상담 링크 ?t= 없음)면 일반 체험판 화면 대신
+     제목·날짜·화선 오라클 1장 뽑기만 있는 심플 화면으로 연다.
+     잠금 해제 버튼(enterTodayFree)으로 들어와도 이 모드로 연다. */
+  var TODAY_MODE = ((qs('subject') || '').trim() === 'today') && !(qs('t') || '').trim();
+
+  var state = {
+    name: (qs('name') || '').trim().slice(0,24),
+    question: (qs('q') || '').trim().slice(0,200),
+    topic: (qs('t') || '').trim(),
+    deck: TODAY_MODE ? 'hwaseon' : deckParam(),   // 오늘의 운세 전용은 화선 오라클 고정 · 고른 덱 키(tarot · hwaseon)
+    subject: subjParam(qs('subject')),   // 질문 주제(화선 간단 리딩) — 속마음·새로운 연애·연애 중 분리
+    subjectManual: subjExplicit(qs('subject')),  // 칩을 직접 골랐는지 — 아니면 질문 키워드로 자동 맞춤
+    subjectChip: subjParam(qs('subject')),       // 직접 고른 칩 주제 — 질문 기준 전환 뒤 되돌아올 자리
+    subjectFromQ: false,                 // 질문 키워드로 칩 주제가 다른 축으로 바뀌었는지
+    total: 0,            // 아래 setDeck에서 링크 값으로 맞춘다
+    baseCount: 3,        // 뽑는 장수
+    sid: '',
+    pool: [],            // 지금 덱의 카드 전체
+    order: [],
+    picked: [],          // 지금 뽑기 화면에서 뽑은 카드
+    base: [],            // 확정된 카드
+    limit: 3,
+    minPick: 3,
+    last: null,
+    sent: false,         // 지금 뽑은 카드를 전달했는지
+    takenIdx: [],
+    extraUsed: false,    // 흐름이 안 정해져 확인용 1장을 더 뽑았는지(1회 한정)
+    extraOffer: false    // 결과 화면에 '1장 더 뽑기' 안내를 띄울지
+  };
+
+  var el = function(id){ return document.getElementById(id); };
+  var screens = { intro: el('s-intro'), draw: el('s-draw'), result: el('s-result'), locked: el('s-locked') };
+  function show(name){
+    Object.keys(screens).forEach(function(k){ screens[k].classList.toggle('active', k === name); });
+    window.scrollTo(0,0);
+  }
+  function toast(msg){
+    var t = el('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+  }
+  function randId(){
+    var s = '';
+    for(var i = 0; i < 10; i++) s += 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)];
+    return s;
+  }
+
+  /* ---------- 체험판 방문 잠금 ---------- */
+  /* 체험판(!state.topic)은 들어온 그 방문 동안 여러 번 뽑을 수 있고,
+     나갔다가 그날(KST) 다시 들어오면 당일 잠금 화면이 뜬다. 날짜가 바뀌면 다시 열린다.
+     다만 사용한 KST 날짜를 rec.days에 쌓아 총 5일을 채우면, 새 방문은 영구 잠금이다.
+     방문 구분은 sessionStorage의 랜덤 ID(탭을 닫으면 사라짐)로 하고,
+     사용 기록은 localStorage와 쿠키에 함께 남긴다(한쪽을 지워도 풀리지 않게).
+     타로·화선 구분 없이 한 키로 묶는다. ?unlock=hani는 비공개 해제용이다. */
+  var TRIAL_KEY = 'hani_trial_used_v1';
+  var TRIAL_SID_KEY = 'hani_trial_sid_v1';
+
+  function kstDate(){
+    try{
+      var v = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+      if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+    }catch(e){}
+    var d = new Date(Date.now() + 9 * 3600000);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function newSid(){
+    var s = '';
+    for(var i = 0; i < 12; i++) s += 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)];
+    return s + Date.now().toString(36);
+  }
+  var TRIAL_SID = '';
+  try{
+    TRIAL_SID = window.sessionStorage.getItem(TRIAL_SID_KEY) || '';
+    if(!TRIAL_SID){ TRIAL_SID = newSid(); window.sessionStorage.setItem(TRIAL_SID_KEY, TRIAL_SID); }
+  }catch(e){ TRIAL_SID = newSid(); }
+
+  function readTrialCookie(){
+    try{
+      var m = document.cookie ? document.cookie.match(/(?:^|;\s*)hani_trial_used_v1=([^;]*)/) : null;
+      return m ? decodeURIComponent(m[1]) : '';
+    }catch(e){ return ''; }
+  }
+  function writeTrialCookie(json){
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    try{ document.cookie = TRIAL_KEY + '=' + encodeURIComponent(json || '') + '; Max-Age=31536000; Path=/; SameSite=Lax' + secure; }catch(e){}
+  }
+  function parseTrial(raw){
+    if(!raw) return null;
+    if(raw === '1') return { v:1, date:'', sid:'' };
+    try{
+      var r = JSON.parse(raw);
+      if(r && typeof r === 'object') return r;
+    }catch(e){}
+    return { v:1, date:'', sid:'' };
+  }
+  function readTrial(){
+    var raw = '';
+    try{ raw = window.localStorage.getItem(TRIAL_KEY) || ''; }catch(e){}
+    if(!raw) raw = readTrialCookie();
+    return parseTrial(raw);
+  }
+  function writeTrial(rec){
+    var json = JSON.stringify(rec);
+    try{ window.localStorage.setItem(TRIAL_KEY, json); }catch(e){}
+    writeTrialCookie(json);
+  }
+  function clearTrial(){
+    try{ window.localStorage.removeItem(TRIAL_KEY); }catch(e){}
+    var secure = location.protocol === 'https:' ? '; Secure' : '';
+    try{
+      document.cookie = TRIAL_KEY + '=; Max-Age=0; Path=/; SameSite=Lax' + secure;
+      document.cookie = TRIAL_KEY + '=; Max-Age=0; Path=' + location.pathname.replace(/[^/]*$/, '') + '; SameSite=Lax' + secure;
+    }catch(e){}
+  }
+  /* 사용한 KST 날짜 목록 — 예전 기록에 days가 없고 date만 있으면 [rec.date]로 본다 */
+  function trialDays(rec){
+    if(!rec) return [];
+    var list = Array.isArray(rec.days) ? rec.days : (rec.date ? [rec.date] : []);
+    var out = [];
+    for(var i = 0; i < list.length; i++){
+      if(typeof list[i] === 'string' && list[i] && out.indexOf(list[i]) < 0) out.push(list[i]);
+    }
+    return out;
+  }
+  /* 잠금 사유 — 'limit'(총 5일 소진) · 'today'(당일 재방문) · ''(열림)
+     이 방문의 sid이면 같은 방문으로 보고 열어 둔다. 오늘의 운세 제외는 여기서 하지 않는다 */
+  function trialLockReason(){
+    if(state.topic) return '';
+    var rec = readTrial();
+    if(!rec) return '';
+    if(rec.sid === TRIAL_SID) return '';
+    if(trialDays(rec).length >= 5) return 'limit';
+    if(rec.date === kstDate()) return 'today';
+    return '';
+  }
+  /* 오늘의 운세는 체험 횟수와 관계없이 무제한 열리는 주제다(화선 주제일 때만) */
+  function todayFree(){ return state.deck === 'hwaseon' && state.subject === 'today'; }
+  /* 오늘의 운세 전용 화면 조건 — ?subject=today 전용 모드이거나, 소개 화면에서 '오늘의 운세' 칩을 골랐을 때 */
+  function todayView(){ return TODAY_MODE || todayFree(); }
+  function trialLockState(){
+    if(state.topic) return '';
+    if(todayFree()) return '';
+    return trialLockReason();
+  }
+  function trialLockedToday(){ return !!trialLockState(); }
+  function trialSummary(status){
+    var hw = state.deck === 'hwaseon';
+    var subj = '';
+    if(hw && window.HWASEON && HWASEON.resolveSubject){
+      try{
+        var eff = HWASEON.resolveSubject(HWASEON.subjectKey(state.subject), state.question);
+        if(eff && eff !== 'all') subj = subjectLabel(eff);
+      }catch(e){}
+    }
+    return {
+      v:1, date:kstDate(), sid:TRIAL_SID, status:status || 'draw',
+      deck:state.deck, deckName:hw ? '화선 오라클' : '타로',
+      subject:subj,
+      question:(state.question || '').trim().slice(0, 80),
+      cards:(state.base || []).map(function(c){ return c.name || ''; }).filter(Boolean),
+      ts:new Date().toISOString()
+    };
+  }
+  function markTrial(status){
+    if(state.topic) return;
+    if(todayFree()) return;          // 오늘의 운세는 체험 횟수를 차감하지 않는다
+    var rec = trialSummary(status);
+    var days = trialDays(readTrial());
+    if(days.indexOf(rec.date) < 0) days.push(rec.date);
+    rec.days = days;
+    writeTrial(rec);
+  }
+  function showLocked(){
+    var rec = readTrial();
+    var reason = trialLockReason();
+    var title = el('lock-title');
+    if(title) title.textContent = reason === 'limit' ? '무료 체험(총 5일)을 모두 사용했어요' : '오늘 무료 체험을 이미 사용했어요';
+    var body = el('lock-body') || document.querySelector('#s-locked .lock-body');
+    if(body) body.textContent = '체험판은 하루 한 번, 총 5일까지 이용할 수 있어요';
+    var prev = el('lock-prev');
+    if(prev){
+      var q = rec && rec.question ? rec.question : '';
+      var cards = rec && rec.cards ? rec.cards.filter(Boolean) : [];
+      var subj = rec && rec.subject ? rec.subject : '';
+      var hasPrev = !!(rec && (q || cards.length || subj || rec.deckName));
+      prev.hidden = !hasPrev;
+      if(hasPrev){
+        var tag = el('lock-prev-tag');
+        if(tag) tag.textContent = (reason === 'limit' ? '최근 체험' : '오늘 체험') + (rec.deckName ? ' · ' + rec.deckName : '');
+        var qe = el('lock-prev-q');
+        var bits = [];
+        if(q) bits.push('\u201C' + q + '\u201D');
+        if(subj) bits.push('주제 · ' + subj);
+        if(qe){ qe.hidden = !bits.length; qe.textContent = bits.join(' · '); }
+        var ce = el('lock-prev-cards');
+        if(ce){ ce.hidden = !cards.length; ce.textContent = cards.length ? '뽑은 카드 · ' + cards.join(', ') : ''; }
+      }
+    }
+    show('locked');
+  }
+
+  /* 잠금 화면의 '오늘의 운세 무료로 보기' — 주제를 오늘의 운세로 바꾸고 뽑기 화면으로 바로 들어간다 */
+  function enterTodayFree(){
+    TODAY_MODE = true;
+    if(state.deck !== 'hwaseon') setDeck('hwaseon');
+    state.subject = 'today';
+    state.subjectManual = true;
+    syncSubjectChips();
+    applyTodayUi();
+    if(!deckCards().length){ toast('카드를 불러오는 중이에요, 잠시 후 다시 눌러 주세요'); return; }
+    state.total = resolveTotal();
+    renderSpreadChips();
+    startSession();
+  }
+  if(el('btn-today-free')) el('btn-today-free').addEventListener('click', enterTodayFree);
+
+  var TRIAL_UNLOCK = (qs('unlock') || '').trim().toLowerCase() === 'hani';
+  if(TRIAL_UNLOCK){
+    clearTrial();
+    /* 해제 파라미터는 주소창에서 지운다 — 새로 들어온 방문처럼 열리고, 주소가 남아 헷갈리지 않게 */
+    try{
+      var usp = new URLSearchParams(location.search);
+      usp.delete('unlock');
+      var rest = usp.toString();
+      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    }catch(e){}
+  }
+  var LOCKED = trialLockState();
+
+  /* ---------- 카드 데이터 ---------- */
+  /* 덱마다 목록을 따로 불러온다 — 타로 cards.json · 화선 오라클 hwaseon.json */
+  var DECK_CARDS = { tarot:[], hwaseon:[] };
+  function deckCards(){ return DECK_CARDS[state.deck] || []; }
+
+  function loadDeck(key, url){
+    return fetch(url, {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(data){ DECK_CARDS[key] = (data.cards||[]).filter(function(c){ return c.available !== false && c.img; }); })
+      .catch(function(){ DECK_CARDS[key] = []; });
+  }
+
+  Promise.all([ loadDeck('tarot', 'cards.json?v=20261224a'), loadDeck('hwaseon', 'hwaseon.json?v=20261225a') ]).then(function(){
+    if(!DECK_CARDS.tarot.length && !TODAY_MODE) toast('카드 데이터를 불러오지 못했어요');
+    /* 오늘의 운세 전용 — 첫 화면부터 바로 화선 오라클 1장 뽑기(질문·덱·주제 없이) */
+    if(TODAY_MODE){
+      if(!DECK_CARDS.hwaseon.length){
+        document.body.classList.remove('today-mode');   // 카드 로드 실패 시 기본 화면이라도 보이게
+        toast('카드를 불러오지 못했어요');
+        return;
+      }
+      preloadBack().then(function(){ startSession(); });
+      return;
+    }
+    if(LOCKED) return;
+    /* 배열법(spread·n)까지 정해진 링크 → 바로 뽑기 / 이름만 있는 링크 → 배열법 선택 화면 */
+    var spRaw = (qs('spread') || '').trim();
+    var nRaw = parseInt(qs('n'), 10);
+    var hasSpread = !!spRaw || !!(nRaw && allowedN(state.deck)[nRaw]);
+    if(hasSpread) startSession();
+    else if(state.name) showPicker();
+    else if(qs('q')) startSession();
+  });
+
+  var rz = null;
+  window.addEventListener('resize', function(){
+    if(!screens.draw.classList.contains('active')) return;
+    clearTimeout(rz);
+    rz = setTimeout(function(){ if(screens.draw.classList.contains('active')) buildSpread(); }, 180);
+  });
+  /* 화면 페이드가 끝난 뒤와 bfcache 복귀(pageshow) 때 스프레드를 다시 그려 빈 화면을 없앤다 */
+  screens.draw.addEventListener('animationend', function(e){
+    if(e.target === screens.draw && screens.draw.classList.contains('active')) kickSpreadPaint();
+  });
+  window.addEventListener('pageshow', function(e){
+    if(e.persisted && screens.draw.classList.contains('active') && SP.cardW) buildSpread();
+  });
+
+  /* ---------- 시작 화면 ---------- */
+  var pickerMode = false;
+
+  function renderSpreadChips(){
+    var box = el('chips');
+    box.innerHTML = '';
+    spreadsOf(state.deck).forEach(function(s){
+      var b = document.createElement('button');
+      b.className = 'chip' + (s.n === state.total ? ' on' : '');
+      b.dataset.n = String(s.n);
+      var strong = document.createElement('b'); strong.textContent = s.b;
+      var span = document.createElement('span'); span.textContent = s.s;
+      b.appendChild(strong); b.appendChild(span);
+      box.appendChild(b);
+    });
+    el('btn-start').disabled = !state.total;
+  }
+  function syncChips(){
+    [].forEach.call(el('chips').children, function(c){
+      c.classList.toggle('on', parseInt(c.dataset.n,10) === state.total);
+    });
+  }
+  function syncDeckChips(){
+    [].forEach.call(el('deckChips').children, function(b){
+      b.classList.toggle('on', b.dataset.deck === state.deck);
+    });
+  }
+  el('chips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    state.total = parseInt(b.dataset.n,10);
+    syncChips();
+    el('btn-start').disabled = false;
+  });
+  el('subjectChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    var prev = state.subject;
+    state.subject = b.dataset.subject;
+    /* 잠긴 상태에서 다른 7개 주제를 고르려 하면 잠금 안내 — 오늘의 운세만 열려 있다 */
+    if(trialLockState()){
+      state.subject = prev;
+      syncSubjectChips();
+      showLocked();
+      return;
+    }
+    state.subjectManual = true;           // 직접 고른 주제가 질문 키워드보다 우선한다
+    state.subjectChip = b.dataset.subject;
+    state.subjectFromQ = false;
+    [].forEach.call(this.children, function(c){ c.classList.toggle('on', c === b); });
+  });
+  function syncSubjectChips(){
+    [].forEach.call(el('subjectChips').children, function(c){
+      c.classList.toggle('on', c.dataset.subject === state.subject);
+    });
+  }
+  /* 질문에 주제 키워드가 있으면 그 주제 칩으로 맞춰 준다 — 8개 주제 안에서만.
+     칩을 직접 골랐으면 입력 중에는 건드리지 않고(뽑기 시작 때 overrideSubjectFromQuestion이 판단),
+     걸리는 키워드가 없으면 지금 칩을 그대로 둔다.
+     잠긴 상태에서 오늘의 운세를 보고 있으면 키워드로 다른 주제에 넘기지 않는다 */
+  function matchSubjectFromQuestion(q){
+    if(state.subjectManual) return;
+    if(todayFree() && trialLockReason()) return;
+    if(!window.HWASEON || !HWASEON.inferSubject) return;
+    var inf = HWASEON.inferSubject(q || '');
+    if(inf === 'today' && !/운세/.test(q || '')) return;   // '오늘·하루'만으로는 오늘의 운세로 덮어쓰지 않는다
+    if(!inf || inf === 'all' || !SUBJ_KEYS[inf]) return;
+    if(state.subject === inf) return;
+    state.subject = inf;
+    syncSubjectChips();
+  }
+  if(el('in-q')) el('in-q').addEventListener('input', function(){ matchSubjectFromQuestion(this.value); });
+  /* 뽑기 시작 때 — 주제 칩을 직접 골랐어도 질문에서 다른 축이 뚜렷하게 잡히면
+     (예: '연애 중' 칩 + "이직할까?" → 직장/일) 질문 기준으로 그 축을 읽는다.
+     뚜렷한 키워드가 안 잡히면 직접 고른 칩 주제를 그대로 둔다. */
+  function overrideSubjectFromQuestion(q){
+    if(!state.subjectManual) return;          // 자동 맞춤은 입력할 때 matchSubjectFromQuestion이 처리
+    if(TODAY_MODE || state.topic) return;      // 오늘의 운세 전용 화면·상담 링크에는 쓰지 않는다
+    if(state.deck !== 'hwaseon') return;
+    if(todayFree() && trialLockReason()) return;
+    if(!window.HWASEON || !HWASEON.inferSubject) return;
+    q = String(q || '').trim();
+    var inf = q ? HWASEON.inferSubject(q) : null;
+    if(inf === 'today' && !/운세/.test(q)) inf = null;   // '오늘·하루'만으로는 오늘의 운세로 넘기지 않는다
+    if(inf && (inf === 'all' || !SUBJ_KEYS[inf])) inf = null;
+    if(!inf){
+      if(state.subjectFromQ){ state.subject = state.subjectChip; state.subjectFromQ = false; syncSubjectChips(); }
+      return;
+    }
+    if(inf === state.subjectChip){
+      if(state.subjectFromQ || state.subject !== state.subjectChip){ state.subject = state.subjectChip; state.subjectFromQ = false; syncSubjectChips(); }
+      return;
+    }
+    state.subject = inf;
+    state.subjectFromQ = true;
+    syncSubjectChips();
+  }
+
+  el('deckChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    if(b.dataset.deck === state.deck) return;
+    setDeck(b.dataset.deck);
+    updateLead();
+  });
+
+  /* 덱 바꾸기 — 지금 고른 배열이 그 덱에 없으면 그 덱 기본(3장)으로 */
+  function setDeck(key){
+    state.deck = DECKS[key] ? key : 'tarot';
+    var d = DECKS[state.deck];
+    document.body.classList.toggle('deck-hwaseon', state.deck === 'hwaseon');
+    preloadBack();
+    syncDeckChips();
+    var list = spreadsOf(state.deck);
+    var has = list.some(function(s){ return s.n === state.total; });
+    if(!has) state.total = list[0].n;
+    if(list.length === 1) state.total = list[0].n;   // 고를 배열이 하나뿐이면 그걸로 확정
+    if(el('f-spread')) el('f-spread').hidden = list.length === 1;   // 화선 오라클은 장수가 고정
+    if(el('f-subject')) el('f-subject').hidden = state.deck !== 'hwaseon';   // 질문 주제는 화선 간단 리딩용
+    if(pickerMode && list.length > 1) state.total = 0;    // 배열은 내담자가 다시 고른다
+    renderSpreadChips();
+  }
+
+  /* 안내 문구 — 모드(체험판·상담 링크)와 덱에 맞춰 */
+  function updateLead(){
+    var d = DECKS[state.deck];
+    var trial = !state.topic;
+    if(el('lead-title')){
+      el('lead-title').textContent = pickerMode
+        ? withNim(state.name) + (spreadsOf(state.deck).length > 1 ? ', 덱과 배열법을 골라 주세요' : ', 뽑을 덱을 골라 주세요')
+        : (trial ? '하니타로 체험판' : d.lead);
+    }
+    if(el('lead-note')){
+      el('lead-note').textContent = trial ? '마음을 물어봐요' : '뽑은 카드는 상담사에게 전달돼요';
+      el('lead-note').hidden = false;
+    }
+    /* 덱 라벨은 항상 '덱', '1장 간단 해석'은 체험판 화선 오라클 버튼 안에만 표기 */
+    if(el('deck-label')) el('deck-label').textContent = '덱';
+    if(el('deck-hwaseon-sub')){
+      el('deck-hwaseon-sub').textContent = trial ? '수묵 50장 · 1장 간단 해석' : '수묵 50장';
+    }
+  }
+
+  /* 이름 뒤에 '님'을 붙인다 — 이름이 이미 '님'으로 끝나면 그대로 */
+  function withNim(name){
+    if(!name) return '';
+    return name.slice(-1) === '님' ? name : name + '님';
+  }
+
+  /* ---------- 오늘의 운세 전용 화면 ---------- */
+  /* 오늘 날짜(KST) — '12월 22일' · 화면별 문구는 부른다 */
+  function todayMonthDay(){
+    var m = 0, d = 0;
+    try{
+      var parts = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Seoul', month:'numeric', day:'numeric'}).formatToParts(new Date());
+      for(var i = 0; i < parts.length; i++){
+        if(parts[i].type === 'month') m = parseInt(parts[i].value, 10);
+        if(parts[i].type === 'day') d = parseInt(parts[i].value, 10);
+      }
+    }catch(e){}
+    if(!m || !d){
+      var k = kstDate();
+      m = parseInt(k.slice(5, 7), 10); d = parseInt(k.slice(8, 10), 10);
+    }
+    return m + '월 ' + d + '일';
+  }
+  function todayDateLabel(){ return todayMonthDay() + ' · 오늘 하루의 흐름'; }
+  function todayResultLabel(){ return todayMonthDay() + ' · 오늘의 운세'; }
+  /* '다른 질문으로 체험하기' 링크 — 지금 주소에서 subject만 떼고 ref 등은 유지 */
+  function otherTrialHref(){
+    try{
+      var usp = new URLSearchParams(location.search);
+      usp.delete('subject');
+      var rest = usp.toString();
+      return 'index.html' + (rest ? '?' + rest : '');
+    }catch(e){ return 'index.html'; }
+  }
+  /* 오늘의 운세 전용 모드 화면 다듬기 — 제목·날짜·하단 링크·버튼 문구 */
+  function applyTodayUi(){
+    if(!todayView()) return;
+    document.body.classList.add('today-mode');
+    document.title = '오늘의 운세 · HANITAROT';
+    if(el('today-date')) el('today-date').textContent = todayDateLabel();
+    if(el('today-other-link')){
+      el('today-other-link').href = otherTrialHref();
+      el('today-other-link').hidden = false;
+    }
+    if(el('btn-next')) el('btn-next').textContent = '오늘의 운세 다시 뽑기';
+    if(el('lead-title')) el('lead-title').textContent = '오늘의 운세';
+    if(el('lead-note')) el('lead-note').textContent = '오늘 하루의 흐름';
+  }
+
+  /* 이름만 지정된 링크: 이름·질문 입력 칸은 숨기고 덱·배열법만 고르게 한다 */
+  function showPicker(){
+    pickerMode = true;
+    state.baseCount = 0;
+    if(el('f-name')) el('f-name').hidden = true;
+    if(el('f-q')) el('f-q').hidden = true;
+    var list = spreadsOf(state.deck);
+    state.total = list.length === 1 ? list[0].n : 0;   // 화선은 장수 고정
+    updateLead();
+    renderSpreadChips();
+  }
+
+  el('btn-start').addEventListener('click', function(){
+    if(!deckCards().length){ toast('카드를 불러오는 중이에요, 잠시 후 다시 눌러 주세요'); return; }
+    if(!state.total){ toast('배열법을 먼저 골라 주세요'); return; }
+    if(!pickerMode){                      // 입력 칸이 숨은 모드에서는 링크의 name·q를 그대로 둔다
+      if(el('in-name')) state.name = el('in-name').value.trim().slice(0,24);
+      if(el('in-q')) state.question = el('in-q').value.trim().slice(0,200);
+      matchSubjectFromQuestion(state.question);
+    }
+    startSession();
+  });
+
+  /* ---------- 세션 ---------- */
+  /* 구경 전용 모드 — 상담 링크(?t=) 없이 들어오면 상담사에게 아무것도 보내지 않는다 */
+  function guest(){ return !state.topic; }
+  function sendLabel(){ return guest() ? '결과 보기' : '카드 전달하기'; }
+  function pickDoneHint(){ return guest() ? '결과 보기를 눌러 주세요' : '카드 전달하기를 눌러 주세요'; }
+
+  function configure(){
+    if(state.deck === 'hwaseon'){
+      state.baseCount = state.total === 1 ? 1 : 3;
+      return;
+    }
+    state.baseCount = state.total >= 10 ? 10 : state.total >= 6 ? 6 : 3;
+  }
+
+  function startSession(){
+    if(trialLockedToday()){ showLocked(); return; }
+    if(!deckCards().length){ toast('카드를 불러오는 중이에요, 잠시 후 다시 눌러 주세요'); return; }
+    overrideSubjectFromQuestion(state.question);
+    /* 오늘의 운세 칩으로 들어온 경우에도 ?subject=today 전용 화면과 같은 머리·제목·버튼으로 맞춘다 */
+    if(todayView()) applyTodayUi();
+    configure();
+    state.sid = randId();
+    state.base = []; state.last = null;
+    beginBase();
+  }
+
+  function beginBase(){
+    state.picked = [];
+    state.takenIdx = [];
+    state.limit = state.baseCount;
+    state.minPick = state.limit;
+    state.pool = deckCards().slice();
+    el('greet').textContent = (state.name ? withNim(state.name) + ', ' : '') +
+      (state.deck === 'hwaseon' ? '화선 오라클 카드를 골라 주세요' : '카드를 골라 주세요');
+    el('c-total').textContent = String(state.limit);
+    el('c-now').textContent = '0';
+    el('btn-shuffle').textContent = '셔플';
+    el('btn-send').textContent = sendLabel();
+    el('btn-send').disabled = true;
+    if(state.question){ el('q-line').hidden = false; el('q-line').textContent = '\u201C' + state.question + '\u201D'; }
+    else { el('q-line').hidden = true; }
+    el('hint').textContent = baseHint();
+    renderTray();
+    shuffleOrder();
+    show('draw');
+    buildSpread();
+  }
+
+  function baseHint(){
+    if(state.picked.length >= state.limit) return pickDoneHint();
+    if(!state.picked.length) return '\u2194 밀어서 카드를 고르세요';
+    return (state.limit - state.picked.length) + '장 더 고르세요';
+  }
+
+  function shuffleOrder(){
+    state.order = state.pool.map(function(_,i){ return i; });
+    for(var i = state.order.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = state.order[i]; state.order[i] = state.order[j]; state.order[j] = t;
+    }
+  }
+
+  function shuffleDeck(){
+    state.picked = [];
+    state.takenIdx = [];
+    el('c-now').textContent = '0';
+    el('btn-send').disabled = true;
+    el('hint').textContent = baseHint();
+    renderTray();
+    shuffleOrder();
+    buildSpread();
+  }
+
+  /* ---------- 가로 스와이프 스프레드 ---------- */
+  var spreadBox = el('spread'), wrap = el('spreadWrap');
+  var SP = { cardW:0, cardH:0, step:0, pad:0, drop:0, trackW:0, view:0 };
+
+  function liveCount(){ return Math.max(0, state.order.length - state.takenIdx.length); }
+  function isTaken(i){ return state.takenIdx.indexOf(i) >= 0; }
+  /* 남은 카드 중 rank번째(0부터)의 슬롯 — 뽑혀 빠진 자리는 건너뛴다 */
+  function liveSlot(rank){
+    var kids = spreadBox.children, k = 0;
+    for(var i = 0; i < kids.length; i++){
+      if(isTaken(i)) continue;
+      if(k === rank) return kids[i];
+      k++;
+    }
+    return null;
+  }
+
+  function buildSpread(){
+    stopSnapAnim();
+    interruptedSnap = false;
+    clearTimeout(snapTimer);
+    spreadBox.innerHTML = '';
+    spreadBox.classList.remove('reflowing');
+    var n = state.order.length;
+    if(!n){ spreadBox.style.width = '100%'; spreadBox.style.height = '0px'; return; }
+
+    var view = wrap.clientWidth || 360;
+    var cardW = Math.round(Math.max(120, Math.min(136, view * 0.335)));
+    var cardH = Math.round(cardW * 1.62);
+    /* 화선 오라클은 겹 간격을 넓혀 좌우 문양과 가운데 문양 끝이 살짝씩 보이게 한다 */
+    var hwa = state.deck === 'hwaseon';
+    var step = Math.round(hwa
+      ? Math.max(38, Math.min(46, cardW * 0.34))
+      : Math.max(32, Math.min(38, cardW * 0.27)));
+    var pad = Math.max(18, (view - cardW) / 2);
+    var drop = Math.max(20, Math.min(36, cardW * 0.26));
+
+    SP = { cardW:cardW, cardH:cardH, step:step, pad:pad, drop:drop, trackW:0, view:view };
+    spreadBox.style.height = (cardH + drop + 6) + 'px';
+
+    for(var i = 0; i < n; i++){
+      var s = document.createElement('div');
+      s.className = 'slot';
+      s.dataset.i = i;
+      s.style.width = cardW + 'px';
+      s.style.height = cardH + 'px';
+      var back = document.createElement('div');
+      back.className = 'cardback';
+      var bimg = document.createElement('img');
+      bimg.src = backUrl();
+      bimg.alt = '';
+      bimg.draggable = false;
+      bimg.setAttribute('aria-hidden', 'true');
+      back.appendChild(bimg);
+      s.appendChild(back);
+      spreadBox.appendChild(s);
+    }
+
+    state.takenIdx.forEach(function(k){
+      var s = spreadBox.children[k];
+      if(s){ s.classList.add('taken'); s.style.visibility = 'hidden'; }
+    });
+
+    reflowSpread(null, true);
+    void wrap.scrollWidth;
+    /* 가운데 카드가 정확히 스냅 위치에 오도록 시작한다 — 첫 스크롤 이벤트는 사용자 스크롤로 치지 않는다 */
+    var mid = Math.max(0, Math.min(Math.max(0, liveCount() - 1), Math.floor((liveCount() - 1) / 2)));
+    progScroll = true;
+    wrap.scrollLeft = snapLeftFor(mid);
+    if(progEndTimer) clearTimeout(progEndTimer);
+    progEndTimer = setTimeout(function(){ progScroll = false; progEndTimer = null; }, 80);
+    lastCenter = 0;
+    syncSpread(true);
+    kickSpreadPaint();
+  }
+
+  /* iOS Safari는 display:none이던 가로 스크롤러가 막 드러나 scrollLeft를 바로 옮기면
+     내용이 안 그려지고 빈 채로 남을 수 있다(터치는 됨). 두 프레임 뒤와 페이드가 끝날 때
+     스크롤러를 한 번 깨워 다시 그리게 한다. */
+  var kickRaf1 = 0, kickRaf2 = 0;
+  function kickSpreadPaint(){
+    cancelAnimationFrame(kickRaf1); cancelAnimationFrame(kickRaf2);
+    function apply(){
+      if(!screens.draw.classList.contains('active') || !SP.cardW) return;
+      if(pressing || snapRaf) return;              // 손가락으로 끄는 중이거나 스냅 이동 중이면 건드리지 않는다
+      var max = Math.max(0, SP.trackW - SP.view);
+      var x = Math.max(0, Math.min(max, wrap.scrollLeft));
+      progScroll = true;
+      if(x > 0){ wrap.scrollLeft = x - 1; void wrap.offsetWidth; }
+      wrap.scrollLeft = x;
+      if(progEndTimer) clearTimeout(progEndTimer);
+      progEndTimer = setTimeout(function(){ progScroll = false; progEndTimer = null; }, 80);
+      syncSpread(true);
+    }
+    kickRaf1 = requestAnimationFrame(function(){ kickRaf2 = requestAnimationFrame(apply); });
+  }
+
+  /* 뽑힌 자리(.taken)를 빈 틈으로 남기지 않고 남은 카드를 step 간격으로 다시 세운다.
+     op = { rank:뽑은 자리의 순번, center:중앙 카드였는지 } 이면
+     스크롤도 같이 보정해 보고 있던 카드가 화면에서 밀리지 않게 한다. */
+  var reflowTimer = null, reflowUntil = 0, centerLiftPending = false;
+  function reflowSpread(op, silent){
+    if(!SP.step || !SP.cardW) return;
+    var n = state.order.length;
+    var m = liveCount();
+    var kids = spreadBox.children;
+    var shift = 0;
+    if(op && m > 0){
+      var mBefore = m + 1;             // 뽑기 전에는 한 장 더 있었다
+      var r0 = Math.round((wrap.scrollLeft + SP.view / 2 - SP.pad - SP.cardW / 2) / SP.step);
+      r0 = Math.max(0, Math.min(mBefore - 1, r0));
+      if(op.rank < r0) shift = -SP.step;        // 왼쪽 카드가 빠지면 중앙 카드도 왼쪽으로
+    }
+
+    if(op && !silent){
+      spreadBox.classList.add('reflowing');
+      clearTimeout(reflowTimer);
+      reflowTimer = setTimeout(function(){ spreadBox.classList.remove('reflowing'); }, 280);
+      reflowUntil = performance.now() + 250;
+      centerLiftPending = !!op.center;
+    }
+
+    var j = 0;
+    for(var i = 0; i < n; i++){
+      var s = kids[i];
+      if(!s || isTaken(i)) continue;
+      var tt = m > 1 ? (j - (m - 1) / 2) / ((m - 1) / 2) : 0;
+      s.style.left = (SP.pad + j * SP.step).toFixed(1) + 'px';
+      s.style.transform = 'translate(0,' + (SP.drop * tt * tt).toFixed(1) + 'px) rotate(' + (5.2 * tt).toFixed(2) + 'deg)';
+      s.style.zIndex = String(j + 1);
+      j++;
+    }
+
+    var live = Math.max(1, m);
+    SP.trackW = Math.round(SP.pad * 2 + SP.cardW + (live - 1) * SP.step);
+    spreadBox.style.width = SP.trackW + 'px';
+    var max = Math.max(0, SP.trackW - SP.view);
+    var target = Math.max(0, Math.min(max, wrap.scrollLeft + shift));
+
+    if(op && !silent && shift && Math.abs(target - wrap.scrollLeft) > 0.5){
+      animateScroll(target, 220);        // 카드가 닫히는 동안 화면도 같은 속도로 따라간다
+    }else{
+      if(wrap.scrollLeft > max) wrap.scrollLeft = max;
+      if(wrap.scrollLeft < 0) wrap.scrollLeft = 0;
+      syncSpread(true);
+      if(op && !silent && centerLiftPending){
+        centerLiftPending = false;
+        passLift(centerIndex() - 1);     // 중앙 카드를 뽑아 다음 카드가 그 자리로 들어오면 살짝 들리며 걸린다
+        tick(false);
+      }
+    }
+  }
+
+  function centerIndex(){
+    var m = liveCount();
+    if(!SP.step || !m) return 1;
+    var i = Math.round((wrap.scrollLeft + SP.view / 2 - SP.pad - SP.cardW / 2) / SP.step);
+    return Math.max(1, Math.min(m, i + 1));
+  }
+  /* 화면 가운데 카드의 원래 덱 순번(0부터) — 뽑아서 남은 카드가 줄어도 분모는 전체 장수(50/78) 그대로 둔다 */
+  function centerOrigIndex(){
+    var rank = centerIndex() - 1;
+    var kids = spreadBox.children, k = 0;
+    for(var i = 0; i < kids.length; i++){
+      if(isTaken(i)) continue;
+      if(k === rank) return i;
+      k++;
+    }
+    return -1;
+  }
+
+  var lastCenter = 0;
+
+  /* ---------- 드드득 — 한 장씩 걸리는 손맛 (짧은 종이 넘김 틱 + 중앙 카드 들림) ---------- */
+  var AC = null, audioArmed = false, lastTickAt = 0;
+  function initAudio(){
+    if(!audioArmed){
+      audioArmed = true;
+      try{
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if(Ctx) AC = new Ctx();
+      }catch(e){ AC = null; }
+    }
+    /* 아이폰은 첫 터치(사용자 제스처) 안에서 깨워야 소리가 난다 */
+    try{ if(AC && AC.state === 'suspended') AC.resume(); }catch(e){}
+  }
+  function tick(strong){
+    if(!AC || document.hidden) return;
+    var now = AC.currentTime;
+    if(now - lastTickAt < 0.045) return;
+    lastTickAt = now;
+    try{
+      var dur = 0.05;
+      var len = Math.ceil(AC.sampleRate * dur);
+      var buf = AC.createBuffer(1, len, AC.sampleRate);
+      var data = buf.getChannelData(0);
+      for(var i = 0; i < len; i++){
+        var t = i / len;
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.4) * 0.9;
+      }
+      var src = AC.createBufferSource(); src.buffer = buf;
+      var bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1750; bp.Q.value = 0.85;
+      var hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 800;
+      var g = AC.createGain();
+      g.gain.setValueAtTime(strong ? 0.10 : 0.065, now);
+      g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(AC.destination);
+      src.start(now); src.stop(now + dur + 0.02);
+    }catch(e){}
+  }
+
+  function passLift(idx){
+    var s = liveSlot(idx);
+    if(!s) return;
+    s.classList.add('pass');
+    clearTimeout(s._passT);
+    s._passT = setTimeout(function(){ s.classList.remove('pass'); }, 200);
+  }
+
+  function syncSpread(silent){
+    var max = Math.max(0, SP.trackW - SP.view);
+    var x = Math.max(0, Math.min(max, wrap.scrollLeft));
+    el('edgeL').classList.toggle('show', x > 10);
+    el('edgeR').classList.toggle('show', x < max - 10);
+    var bar = el('spreadBar');
+    if(max < 2){
+      el('spreadInd').style.opacity = '0';
+    }else{
+      el('spreadInd').style.opacity = '1';
+      bar.style.width = Math.max(7, (SP.view / SP.trackW) * 100).toFixed(2) + '%';
+      bar.style.left = ((x / SP.trackW) * 100).toFixed(2) + '%';
+    }
+    var cur = centerIndex();
+    if(cur !== lastCenter){
+      if(lastCenter && !silent){
+        try{ if(navigator.vibrate) navigator.vibrate(6); }catch(e){}
+        tick(false);
+        passLift(cur - 1);
+      }
+      lastCenter = cur;
+    }
+    var orig = centerOrigIndex();
+    var total = state.order.length || liveCount();
+    el('indNum').textContent = (orig >= 0 ? (orig + 1) : cur) + ' / ' + total;
+  }
+
+  /* 손을 뗀 자리에서 가까운 카드에 또렷이 멈추게 한다 —
+     CSS scroll-snap 없이 여기서 정한 목표로 짧게 감속해 멈춘다(스냅 충돌·관성 미끄러짐 없음) */
+  var snapRaf = 0, progScroll = false, progEndTimer = null, snapTimer = null, interruptedSnap = false;
+  var lastScrollAt = 0;
+  var SNAP_IDLE = 160;          // 휠·트랙패드처럼 스크롤이 멈춘 뒤 스냅까지 기다리는 시간
+  var SCROLL_TAP_GUARD = 140;   // 스크롤이 멈춘 직후 이 시간 안의 탭은 뽑지 않는다
+  function snapLeftFor(idx){
+    var max = Math.max(0, SP.trackW - SP.view);
+    return Math.max(0, Math.min(max, SP.pad + idx * SP.step + SP.cardW / 2 - SP.view / 2));
+  }
+  function stopSnapAnim(){
+    if(snapRaf){ cancelAnimationFrame(snapRaf); snapRaf = 0; interruptedSnap = true; lastScrollAt = performance.now(); }
+    if(progEndTimer){ clearTimeout(progEndTimer); progEndTimer = null; }
+    progScroll = false;
+  }
+  function animateScroll(target, dur){
+    if(snapRaf){ cancelAnimationFrame(snapRaf); snapRaf = 0; }
+    var from = wrap.scrollLeft, delta = target - from;
+    if(Math.abs(delta) < 0.5){
+      wrap.scrollLeft = target;
+      return;
+    }
+    if(!dur) dur = Math.max(130, Math.min(220, Math.abs(delta) * 0.65 + 95));
+    var t0 = performance.now();
+    progScroll = true;
+    function step(now){
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      wrap.scrollLeft = from + delta * e;
+      if(p < 1){ snapRaf = requestAnimationFrame(step); return; }
+      snapRaf = 0;
+      wrap.scrollLeft = target;
+      lastScrollAt = performance.now();
+      if(progEndTimer) clearTimeout(progEndTimer);
+      progEndTimer = setTimeout(function(){ progScroll = false; progEndTimer = null; }, 90);
+      syncSpread();
+    }
+    snapRaf = requestAnimationFrame(step);
+  }
+  function snapToNearest(){
+    if(!SP.step || !SP.cardW || drag.on || pressing || snapRaf) return;
+    var m = liveCount();
+    if(!m) return;
+    animateScroll(snapLeftFor(Math.max(0, Math.min(m - 1, centerIndex() - 1))));
+  }
+
+  function nudge(dir){
+    if(!SP.step) return;
+    initAudio();
+    var m = liveCount();
+    if(!m) return;
+    var cur = Math.max(0, centerIndex() - 1);
+    var to = Math.max(0, Math.min(m - 1, cur + dir));
+    animateScroll(snapLeftFor(to));
+  }
+  el('edgeL').addEventListener('click', function(e){ e.stopPropagation(); nudge(-1); });
+  el('edgeR').addEventListener('click', function(e){ e.stopPropagation(); nudge(1); });
+  el('spreadBarBox').addEventListener('pointerdown', function(e){
+    var max = Math.max(0, SP.trackW - SP.view);
+    if(max < 2) return;
+    var r = this.getBoundingClientRect();
+    var ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / (r.width || 1)));
+    stopSnapAnim();
+    interruptedSnap = false;
+    wrap.scrollLeft = ratio * max;
+    lastScrollAt = performance.now();
+    syncSpread();
+    snapToNearest();
+  });
+
+  wrap.addEventListener('scroll', function(){
+    syncSpread();
+    if(progScroll) return;                 // 스냅·되메우기 애니메이션은 사용자 스크롤로 치지 않는다
+    lastScrollAt = performance.now();
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(snapToNearest, SNAP_IDLE);
+  }, { passive:true });
+
+  /* 터치·마우스: 8px 넘게 움직이면 탭이 아니라 스크롤로 본다.
+     터치는 브라우저 네이티브 가로 스크롤(touch-action:pan-x pan-y)에 맡기고, 마우스만 1:1 드래그한다. */
+  var TAP_SLOP = 8;
+  var drag = { on:false, active:false, x:0, y:0, sl:0, id:null };
+  var pressing = false;          // 손가락이 닿아 있는 동안에는 보정 스냅을 멈춘다
+  var tap = { x:0, y:0, moved:false };
+
+  wrap.addEventListener('pointerdown', function(e){
+    initAudio();
+    stopSnapAnim();
+    pressing = true;
+    tap.x = e.clientX; tap.y = e.clientY; tap.moved = false;
+    if(e.pointerType === 'mouse' && e.button === 0){
+      drag.on = true; drag.active = false; drag.id = e.pointerId;
+      drag.x = e.clientX; drag.y = e.clientY; drag.sl = wrap.scrollLeft;
+    }
+  });
+  wrap.addEventListener('pointermove', function(e){
+    var dx = e.clientX - tap.x, dy = e.clientY - tap.y;
+    if(!tap.moved && (Math.abs(dx) > TAP_SLOP || Math.abs(dy) > TAP_SLOP)) tap.moved = true;
+    if(!drag.on || (drag.id !== null && e.pointerId !== drag.id)) return;
+    if(!drag.active){
+      var mx = e.clientX - drag.x, my = e.clientY - drag.y;
+      if(Math.abs(mx) > TAP_SLOP && Math.abs(mx) >= Math.abs(my)){
+        drag.active = true;
+        drag.x = e.clientX; drag.sl = wrap.scrollLeft;
+        wrap.classList.add('dragging');
+      }
+    }
+    if(drag.active){
+      wrap.scrollLeft = drag.sl - (e.clientX - drag.x);
+      if(e.cancelable) e.preventDefault();
+    }
+  }, { passive:false });
+  function endDrag(e){
+    if(drag.on && e && e.pointerId !== undefined && drag.id !== null && e.pointerId !== drag.id) return;
+    var wasActive = drag.active;
+    var wasInterrupted = interruptedSnap;
+    interruptedSnap = false;
+    pressing = false; drag.on = false; drag.active = false; drag.id = null;
+    wrap.classList.remove('dragging');
+    if(wasActive || wasInterrupted){
+      lastScrollAt = performance.now();
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(snapToNearest, SNAP_IDLE);
+    }
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', function(e){ tap.moved = true; endDrag(e); });
+
+  spreadBox.addEventListener('click', function(e){
+    if(tap.moved){ tap.moved = false; return; }
+    /* 스크롤·스냅·되메우기 직후의 탭은 뽑기로 보지 않는다 */
+    if(snapRaf) return;
+    if(performance.now() < reflowUntil) return;
+    if(performance.now() - lastScrollAt < SCROLL_TAP_GUARD) return;
+    var s = e.target.closest ? e.target.closest('.slot') : null;
+    if(!s) return;
+    pickCard(parseInt(s.dataset.i, 10));
+  });
+
+  function pickCard(i){
+    if(state.picked.length >= state.limit) return;
+    if(isTaken(i)) return;
+    var slot = spreadBox.children[i];
+    if(!slot) return;
+    var card = state.pool[state.order[i]];
+    if(!card) return;
+
+    /* 지금 배치에서 i 앞에 남아 있는 카드 수 = 뽑힌 자리의 순번 */
+    var rank = 0;
+    for(var k = 0; k < i; k++) if(!isTaken(k)) rank++;
+    var wasCenter = (rank === centerIndex() - 1);
+
+    state.picked.push(card);
+    state.takenIdx.push(i);
+    /* 체험판은 첫 카드를 뽑는 순간 오늘의 방문 기록을 남긴다(이 방문의 sid면 계속 허용) */
+    if(state.picked.length === 1) markTrial('draw');
+
+    flyToTray(slot);
+    slot.classList.add('taken');
+    clearTimeout(slot._hideT);
+    slot._hideT = setTimeout(function(){
+      if(slot.classList.contains('taken')) slot.style.visibility = 'hidden';
+    }, 360);
+
+    el('c-now').textContent = String(state.picked.length);
+    renderTray();
+    var enough = state.picked.length >= state.minPick;
+    el('btn-send').disabled = !enough;
+    el('hint').textContent = enough ? pickDoneHint() : '한 장 더 고르세요';
+    reflowSpread({ rank:rank, center:wasCenter });
+    if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
+  }
+
+  function flyToTray(slot){
+    var r = slot.getBoundingClientRect();
+    var tr = el('tray').getBoundingClientRect();
+    var f = document.createElement('div');
+    f.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height +
+      'px;z-index:80;border-radius:6px;pointer-events:none;background:#efe6d2 url("' + backUrl() + '") center/cover no-repeat;' +
+      'box-shadow:0 12px 26px -10px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4)';
+    document.body.appendChild(f);
+    var dx = (tr.left + tr.width / 2) - (r.left + r.width / 2);
+    var dy = (tr.top + tr.height / 2) - (r.top + r.height / 2);
+    try{
+      var a = f.animate([
+        { transform:'translate(0,0) scale(1) rotate(0deg)', opacity:1 },
+        { transform:'translate(' + (dx * 0.28) + 'px,' + (dy * 0.28 - 30) + 'px) scale(1.06) rotate(-4deg)', opacity:1, offset:0.34 },
+        { transform:'translate(' + dx + 'px,' + dy + 'px) scale(.34) rotate(0deg)', opacity:0 }
+      ], { duration:560, easing:'cubic-bezier(.25,.8,.3,1)', fill:'forwards' });
+      a.onfinish = function(){ if(f.parentNode) f.parentNode.removeChild(f); };
+    }catch(err){
+      if(f.parentNode) f.parentNode.removeChild(f);
+    }
+  }
+
+  function renderTray(){
+    var tray = el('tray');
+    if(!state.picked.length){ tray.innerHTML = ''; return; }
+    tray.innerHTML = '';
+    state.picked.forEach(function(_, i){
+      var d = document.createElement('div');
+      d.className = 'mini';
+      tray.appendChild(d);
+    });
+  }
+
+  el('btn-shuffle').addEventListener('click', function(){
+    if(state.picked.length && !confirm('뽑은 카드를 취소하고 다시 섞을까요?')) return;
+    shuffleDeck();
+    el('hint').textContent = '카드를 다시 섞었어요';
+  });
+
+  /* ---------- 전달 ---------- */
+  el('btn-send').addEventListener('click', sendBase);
+  el('btn-retry').addEventListener('click', function(){
+    if(!state.last) return;
+    transmit(state.last.data);
+  });
+
+  function entryOf(card, pos){
+    return {
+      id:card.id, name:card.name, name_en:card.name_en, pos:pos, extra:false,
+      num:card.num, verdict:card.verdict, keyword:card.keyword, img:card.img
+    };
+  }
+  function stamp(){
+    return { ts:new Date().toISOString(), tz:(Intl.DateTimeFormat().resolvedOptions().timeZone || '') };
+  }
+
+  function sendBase(){
+    state.base = state.picked.slice();
+    state.sent = true;
+    var cards = state.base.map(function(c,i){ return entryOf(c, i+1); });
+    var s = stamp();
+    var data = {
+      app:'hanitarot-pick', v:2, kind:'base', deck: state.deck, spread: spreadKey(), sid: state.sid,
+      name: state.name || '', question: state.question || '',
+      count: cards.length, cards: cards, ts: s.ts, tz: s.tz
+    };
+    state.last = { kind:'base', data:data };
+    /* 구글 시트 영구 로그 — 조용히 한 줄 남긴다(실패해도 화면은 그대로) */
+    if(window.HANILOG && HANILOG.draw){
+      try{
+        var lgSubj = '';
+        if(state.deck === 'hwaseon'){
+          var lgEff = state.subject;
+          if(window.HWASEON && HWASEON.resolveSubject){
+            lgEff = HWASEON.resolveSubject(HWASEON.subjectKey(state.subject), state.question);
+          }
+          if(!lgEff || lgEff === 'all') lgEff = state.subject;
+          lgSubj = subjectLabel(lgEff);
+        }
+        HANILOG.draw({
+          deck: state.deck === 'hwaseon' ? '화선' : '타로',
+          subject: lgSubj,
+          question: state.question || '',
+          cards: cards.map(function(c){ return c.name || ''; }).filter(Boolean).join(' / '),
+          sid: state.sid || ''
+        });
+      }catch(e){}
+    }
+    transmit(data);
+  }
+
+  /* 체험판(비밀 토픽 없는 공개 링크) — 뽑은 카드를 상담사 콘솔로 조용히 흘려보낸다.
+     내담자 화면에는 전송 중·완료 표시를 내지 않고, 실패해도 결과 화면은 그대로 뜨다. */
+  function publishTrialFeed(data){
+    if(!window.HANITRANSPORT || !HANITRANSPORT.publish) return;
+    var topic = HANITRANSPORT.TRIAL_TOPIC;
+    if(!topic) return;
+    var out = {
+      app:'hanitarot-pick', v:2, kind:'trial', trial:true,
+      deck: data.deck, spread: data.spread, sid: data.sid,
+      name: state.name || '', question: data.question || '',
+      subject: state.deck === 'hwaseon' ? state.subject : '', count: data.count, cards: data.cards,
+      reading: '', ts: data.ts, tz: data.tz
+    };
+    if(state.deck === 'hwaseon' && window.HWASEON && HWASEON.brief){
+      try{
+        var b = HWASEON.brief(state.base, { question: data.question, subject: state.subject });
+        if(b){
+          out.subject = b.subject || state.subject;
+          out.readingTitle = b.title || '';
+          out.reading = (b.lines || []).join(' / ');
+        }
+      }catch(e){}
+    }
+    try{ HANITRANSPORT.publish(topic, JSON.stringify(out)); }catch(e){}
+  }
+
+  /* 전달 — 공개 MQTT(WSS) 브로커로 JSON 한 건을 보낸다(transport.js) */
+  function transmit(data){
+    el('btn-send').disabled = true;
+    el('btn-retry').disabled = true;
+
+    if(!state.topic){ publishTrialFeed(data); finishSend(null); return; }
+    if(!window.HANITRANSPORT){ finishSend(false); return; }
+
+    HANITRANSPORT.publish(state.topic, JSON.stringify(data)).then(function(ok){
+      finishSend(!!ok);
+    }).catch(function(){ finishSend(false); });
+  }
+
+  function finishSend(ok){
+    renderResult();
+    setDone(ok);
+    state.extraOffer = canOfferExtra();
+    if(el('extra-box')) el('extra-box').hidden = !state.extraOffer;
+    if(el('consult-box')) el('consult-box').hidden = !guest();
+    /* 체험판은 결과가 확정될 때마다 오늘의 기록(카드 이름·질문)을 갱신한다 */
+    if(guest()) markTrial('done');
+    show('result');
+    if(ok === false){ el('btn-retry').hidden = false; el('btn-retry').disabled = false; }
+  }
+
+  /* 체험판 화선 1장에서 첫 카드의 흐름이 안 정해지면 확인용 1장을 더 뽑게 한다(최대 2장, 1회 한정)
+     오늘의 운세 전용 모드는 조건부여도 무조건 1장만 뽑고 끝낸다 */
+  function canOfferExtra(){
+    if(TODAY_MODE || todayFree()) return false;
+    return guest() && state.deck === 'hwaseon' && state.base.length === 1 &&
+      !!state.base[0] && state.base[0].verdict === '조건부' && !state.extraUsed;
+  }
+
+  /* 결과 화면의 '1장 더 뽑기' — 이미 뽑은 카드는 트레이에 두고 2장째만 고르게 한다 */
+  function beginExtra(){
+    if(TODAY_MODE || todayFree() || !state.extraOffer) return;
+    state.extraUsed = true;
+    state.extraOffer = false;
+    if(el('extra-box')) el('extra-box').hidden = true;
+    if(el('reading')){ el('reading').hidden = true; el('reading').innerHTML = ''; }
+    state.baseCount = 2;
+    state.limit = 2;
+    state.minPick = 2;
+    el('c-total').textContent = '2';
+    el('c-now').textContent = String(state.picked.length);
+    el('greet').textContent = (state.name ? withNim(state.name) + ', ' : '') + '한 장만 더 골라 주세요';
+    el('hint').textContent = '흐름이 아직 한쪽으로 안 정해졌어요 — 한 장만 더 골라 주세요';
+    el('btn-send').textContent = sendLabel();
+    el('btn-send').disabled = true;
+    renderTray();
+    show('draw');
+    buildSpread();
+    toast('한 장 더 골라 흐름을 이어 볼게요');
+  }
+  if(el('btn-extra')) el('btn-extra').addEventListener('click', beginExtra);
+
+  function setDone(ok){
+    if(ok === true){
+      el('done-title').textContent = '전달 완료';
+      el('done-sub').textContent = '카드가 상담사에게 전달됐어요';
+      el('warn').hidden = true; el('btn-retry').hidden = true;
+    }else if(ok === false){
+      el('done-title').textContent = '전달이 지연되고 있어요';
+      el('done-sub').textContent = '카드는 아래에 그대로 있어요';
+      el('warn').hidden = false;
+      el('warn').textContent = '아직 도착하지 않았어요, 잠시 후 다시 전달해 주세요';
+      el('btn-retry').hidden = false; el('btn-retry').disabled = false;
+    }else{
+      el('done-title').textContent = guest() ? '뽑은 카드' : '카드 준비 완료';
+      el('done-sub').textContent = guest() ? '결과를 확인해 봐요' : '이 화면을 상담사에게 보여주세요';
+      el('warn').hidden = true; el('btn-retry').hidden = true;
+    }
+  }
+
+  /* ---------- 결과 ---------- */
+  function imgFor(id){
+    var list = deckCards();
+    var found = list.filter(function(x){ return x.id === id; })[0];
+    return found ? found.img : '';
+  }
+
+  function colsFor(n){
+    if(n >= 9) return 5;
+    if(n >= 7) return 4;
+    return Math.max(1, Math.min(3, n));
+  }
+
+  /* 화선 오라클 카드 성격 표기 — YES / 조건부 / NO (등급이 있으면 함께) */
+  function dv(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+
+  function verdictClass(v){
+    return v === 'YES' ? 'yes' : v === 'NO' ? 'no' : 'cond';
+  }
+
+  function renderGroup(box, cards){
+    box.innerHTML = '';
+    var cols = colsFor(cards.length);
+    box.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
+    box.classList.toggle('dense', cols >= 4);
+    cards.forEach(function(c, i){
+      var d = document.createElement('div');
+      d.className = 'rcard';
+      d.style.animationDelay = (i*0.09) + 's';
+      var posName = (state.deck === 'hwaseon' && window.HWASEON && state.base.length === 3) ? (HWASEON.POS[i] || '') : '';
+      if(posName) d.appendChild(dv('div', 'pos', posName));
+      var shot = document.createElement('div');
+      shot.className = 'shot';
+      var img = document.createElement('img');
+      img.src = c.img || imgFor(c.id); img.alt = c.name || ''; img.loading = 'lazy';
+      var b = document.createElement('span');
+      b.className = 'badge';
+      b.textContent = String(i+1);
+      shot.appendChild(img); shot.appendChild(b);
+      var nm = document.createElement('div'); nm.className = 'nm';
+      nm.textContent = c.name || '';
+      d.appendChild(shot); d.appendChild(nm);
+      /* 체험판(guest)은 길흉·등급 배지와 키워드를 띄우지 않는다 — 담백한 흐름 한 줄로만 */
+      if(c.verdict && !guest()){
+        var vd = document.createElement('div');
+        vd.className = 'vd ' + verdictClass(c.verdict);
+        vd.textContent = c.verdict + (c.grade ? ' · ' + c.grade : '');
+        d.appendChild(vd);
+      }
+      if(c.keyword && !guest()){
+        var kw = document.createElement('div');
+        kw.className = 'kw';
+        kw.textContent = c.keyword;
+        d.appendChild(kw);
+      }
+      box.appendChild(d);
+    });
+  }
+
+  function renderResult(){
+    var tv = todayView();
+    if(el('today-result-date')){
+      el('today-result-date').hidden = !tv;
+      el('today-result-date').textContent = tv ? todayResultLabel() : '';
+    }
+    if(el('base-title')){
+      el('base-title').textContent = tv ? '오늘 뽑은 카드'
+        : (state.deck === 'hwaseon' ? '화선 오라클 · 뽑은 카드' : '내가 뽑은 카드');
+    }
+    renderAsk();
+    renderGroup(el('revealed'), state.base);
+    if(tv) renderTodayReading();
+    else renderReading();
+  }
+
+  /* ---------- 오늘의 운세 전용 결과 ---------- */
+  /* 카드 해설 데이터(hwaseon.json)의 오늘 문구를 읽는다.
+     새 구조(today_do·today_caution·today_love·today_money, 또는 trial.today의 do·caution·love·money)가
+     있으면 그대로 쓰고, 아직 기존 trial.today(say·yes/no/hold·caution)만 있으면 그 문장으로 채운다.
+     해설 문구 자체는 이 파일에서 만들지 않고 데이터에 있는 문장만 보여 준다. */
+  function todayAsText(v){
+    if(!v) return '';
+    if(typeof v === 'string') return v.replace(/[`*]/g, '').replace(/\s+/g, ' ').trim();
+    if(typeof v === 'object') return todayAsText(v.today_do || v.do || v.text || v.t || v.say || v.caution || v.love || v.money || '');
+    return '';
+  }
+  /* 기존 주의 문장 앞에 붙은 '카드명 — ' 말머리는 라벨 블록에서는 떼어 낸다 */
+  function todayStripName(s, name){
+    s = String(s || '');
+    if(name){
+      var heads = [name + ' — ', name + ' - ', name + ': ', name + ' · '];
+      for(var i = 0; i < heads.length; i++){
+        if(s.indexOf(heads[i]) === 0) return s.slice(heads[i].length).replace(/^\s+/, '');
+      }
+    }
+    return s;
+  }
+  function todayCardTexts(c){
+    var tt = (c && c.trial && c.trial.today) ? c.trial.today : null;
+    var tObj = (tt && typeof tt === 'object') ? tt : {};
+    var day = (c && c.today && typeof c.today === 'object') ? c.today : {};
+    var nm = c ? c.name : '';
+    /* 오늘 하루의 흐름 — 기존 trial.today.say */
+    var flow = todayAsText(c && (c.today_flow || c.today_say)) || todayAsText(day.flow || day.say) ||
+               (typeof tt === 'string' ? todayAsText(tt) : todayAsText(tObj.say || tObj.flow));
+    /* 오늘 해야 할 것 */
+    var doText = todayAsText(c && (c.today_do || c.today_action)) || todayAsText(day.do || day.today_do || day.action) ||
+                 todayAsText(tObj.today_do || tObj.do || tObj.action);
+    if(!doText && tt && typeof tt === 'object'){
+      var v = c ? c.verdict : '';
+      doText = todayAsText(v === 'YES' ? (tObj.yes || tObj.hold) : v === 'NO' ? tObj.no : (tObj.hold || tObj.yes || tObj.no));
+    }
+    if(!doText) doText = todayAsText(flow || (c && (c.guide || c.meaning)));
+    /* 오늘 조심할 것 */
+    var caution = todayAsText(c && (c.today_caution || c.today_watch)) || todayAsText(day.caution || day.today_caution || day.watch) ||
+                  todayAsText(tObj.today_caution || tObj.caution);
+    if(!caution) caution = todayAsText(c && (c.watch || c.shadow || c.warn));
+    caution = todayStripName(caution, nm);
+    /* 오늘의 연애운 — 새 필드가 없으면 기존 연애 축 문장으로 대신한다 */
+    var love = todayAsText(c && (c.today_love || c.today_romance)) || todayAsText(day.love || day.today_love) ||
+               todayAsText(tObj.today_love || tObj.love);
+    if(!love && c && c.trial){
+      love = todayAsText(c.trial.newlove && c.trial.newlove.say) ||
+             todayAsText(c.trial.couple && c.trial.couple.say) ||
+             todayAsText(c.trial.mind && c.trial.mind.say);
+    }
+    /* 오늘의 금전운 — 새 필드가 없으면 기존 금전 축 문장으로 대신한다 */
+    var money = todayAsText(c && (c.today_money || c.today_finance)) || todayAsText(day.money || day.today_money) ||
+                todayAsText(tObj.today_money || tObj.money);
+    if(!money && c && c.trial) money = todayAsText(c.trial.money && c.trial.money.say);
+    return { flow: flow, doText: doText, caution: caution, love: love, money: money };
+  }
+  function renderTodayReading(){
+    var box = el('today-reading'), blocks = el('today-blocks'), flowEl = el('today-flow');
+    if(el('reading')){ el('reading').hidden = true; el('reading').innerHTML = ''; }
+    if(!box) return;
+    var c = state.base && state.base[0];
+    if(!c){ box.hidden = true; return; }
+    var d = todayCardTexts(c);
+    box.hidden = false;
+    var linkEl = el('today-link');
+    if(linkEl){
+      var ttLink = (c && c.trial && c.trial.today) ? c.trial.today.link : '';
+      var lk = todayAsText(ttLink || (c && c.link));   // 오늘 전용 상징 문장이 있으면 그걸 먼저 쓴다
+      linkEl.hidden = !lk;
+      linkEl.textContent = lk || '';
+    }
+    if(flowEl){
+      flowEl.hidden = !d.flow;
+      flowEl.textContent = d.flow || '';
+    }
+    if(blocks){
+      blocks.innerHTML = '';
+      var rows = [
+        { k:'do', label:'오늘 해야 할 것', text:d.doText },
+        { k:'caution', label:'오늘 조심할 것', text:d.caution },
+        { k:'love', label:'오늘의 연애운', text:d.love },
+        { k:'money', label:'오늘의 금전운', text:d.money }
+      ];
+      rows.forEach(function(r){
+        if(!r.text) return;
+        var b = document.createElement('div');
+        b.className = 'today-block ' + r.k;
+        var l = document.createElement('span'); l.className = 'today-label'; l.textContent = r.label;
+        var p = document.createElement('p'); p.className = 'today-text'; p.textContent = r.text;
+        b.appendChild(l); b.appendChild(p);
+        blocks.appendChild(b);
+      });
+    }
+  }
+
+  /* 주제 키 → 한글 라벨 (화선 주제 칩 목록을 그대로 쓴다) */
+  function subjectLabel(key){
+    var k = key || SUBJ_DEFAULT;
+    var list = (window.HWASEON && HWASEON.SUBJECTS) || [];
+    for(var i = 0; i < list.length; i++){ if(list[i].k === k) return list[i].t; }
+    var map = { contact:'연락운', reunion:'재회', mind:'속마음', newlove:'새로운 연애', couple:'연애 중', money:'금전', work:'직장/일' };
+    return map[k] || '연락운';
+  }
+
+  /* 결과 화면 상단 — 내가 입력한 질문 원문(과 고른 주제)을 그대로 되살린다
+     질문 키워드로 주제가 맞춰졌으면 '(질문 맞춤)'으로 알린다.
+     사용자 입력은 textContent로만 넣는다 */
+  function renderAsk(){
+    var box = el('ask-box');
+    if(!box) return;
+    if(todayView()){ box.hidden = true; return; }   // 오늘의 운세 전용 — 질문·주제 상자 없이
+    var q = (state.question || '').trim();
+    var hw = state.deck === 'hwaseon';
+    var picked = hw && window.HWASEON ? HWASEON.subjectKey(state.subject) : (state.subject || SUBJ_DEFAULT);
+    var eff = picked;
+    if(hw && window.HWASEON && HWASEON.resolveSubject) eff = HWASEON.resolveSubject(picked, q);
+    var qHit = hw && !!q && eff !== 'all' &&
+      !!(window.HWASEON && HWASEON.inferSubject && HWASEON.inferSubject(q) === eff);
+    var auto = qHit && !state.subjectManual;   // 질문 키워드로 자동으로 붙은 주제
+    var forced = qHit && state.subjectManual && state.subjectFromQ;   // 직접 고른 칩을 질문 기준으로 바꾼 주제
+    var tag = el('ask-tag'), qe = el('ask-q');
+    var showTag = hw && eff !== 'all';
+    if(!q && !showTag){ box.hidden = true; return; }
+    box.hidden = false;
+    box.classList.toggle('solo', !q);
+    if(tag){
+      tag.hidden = !showTag;
+      tag.textContent = showTag ? '질문 주제 · ' + subjectLabel(eff) + (auto ? ' (질문 맞춤)' : (forced ? ' (질문 기준)' : '')) : '';
+    }
+    if(qe){
+      qe.hidden = !q;
+      qe.textContent = q ? '\u201C' + q + '\u201D' : '';
+    }
+  }
+
+  /* 간단 리딩 위에 붙는 한 줄 — 이 리딩이 무엇으로 읽힌 것인지 */
+  function askLine(){
+    var q = (state.question || '').trim();
+    if(state.deck !== 'hwaseon' || !window.HWASEON || !HWASEON.resolveSubject) return '';
+    var picked = HWASEON.subjectKey(state.subject);
+    var eff = HWASEON.resolveSubject(picked, q);
+    var qHit = !!q && eff !== 'all' && !!(HWASEON.inferSubject && HWASEON.inferSubject(q) === eff);
+    var fromQ = qHit && !state.subjectManual;
+    var forcedQ = qHit && state.subjectManual && state.subjectFromQ;   // 고른 칩과 다른 질문 축으로 바뀐 경우
+    if(eff && eff !== 'all'){
+      /* 실제로는 주제·키워드 축으로 읽었다는 걸 솔직하게 보여 준다 */
+      return (forcedQ ? '질문 기준으로 ' : (fromQ ? '질문에서 잡힌 ' : '')) + '\u2018' + subjectLabel(eff) + '\u2019 흐름으로 읽었어요';
+    }
+    return '\u2018' + subjectLabel(picked) + '\u2019 흐름으로 읽었어요';
+  }
+
+  /* 1:1 상담 유도 한 줄 — 지금 주제에 맞춰 '상담에서 뭘 더 짚어 주는지'를 구체적으로 */
+  function consultLead(){
+    var n = (state.base && state.base.length) || 1;
+    if(n >= 2) return '이 리딩은 ' + (n >= 3 ? n + '장' : '두 장') + '의 큰 흐름만 보여준 거예요, 자세한 흐름은 실제 1:1 타로 상담에서 이어서 봐드려요';
+    return '이 리딩은 큰 방향만 보여준 거예요, 자세한 흐름은 실제 1:1 타로 상담에서 이어서 봐드려요';
+  }
+  /* 하단 고정 문구 — 이미 뽑은 장수에 맞춰 '한 장' 문구를 바꾼다 */
+  function consultNote(){
+    var n = (state.base && state.base.length) || 1;
+    if(n >= 3) return '카드 세 장의 흐름과 실제 상담은 달라요';
+    if(n === 2) return '카드 두 장의 조합과 실제 상담은 달라요';
+    return '카드 한 장의 의미와 실제 상담은 달라요';
+  }
+
+  /* 시기 질문(언제쯤·몇 월·며칠·빨리…) 감지 — 질문에 시기 말이 들어가면 결과 맨 위에 카드의 시기 감각 한 줄을 띄운다 */
+  function isTimingQuestion(q){
+    q = String(q || '');
+    return /언제|언제쯤|몇\s*월|며칠|얼마나|시기|타이밍|빨리|늦게|곧|올해|내년|이번\s*달|다음\s*달|이번\s*주|다음\s*주|오늘\s*안|며칠\s*내|언제나/.test(q);
+  }
+
+  /* 시기 질문이면 결과 박스 맨 위 강조 한 줄 + 맨 아래 상담 안내 한 줄을 붙인다(1장 체험판만) */
+  function renderTimingNote(box, timing){
+    if(!box || !timing) return;
+    var tBox = document.createElement('div');
+    tBox.className = 'hw-timing';
+    var tLab = document.createElement('span');
+    tLab.className = 'hw-timing-label';
+    tLab.textContent = '시기 감각';
+    var tTxt = document.createElement('p');
+    tTxt.className = 'hw-timing-text';
+    tTxt.textContent = timing;
+    tBox.appendChild(tLab); tBox.appendChild(tTxt);
+    box.insertBefore(tBox, box.firstChild);
+    var tNote = document.createElement('p');
+    tNote.className = 'hw-timing-note';
+    tNote.textContent = '더 좁힌 날짜·월 단위 시기는 1:1 상담에서 3장 이상으로 봐요';
+    box.appendChild(tNote);
+  }
+
+  /* 상세 해석 — 체험판에서는 바로 보여주고, 상담 링크(?t=)에서는 내담자 화면에 띄우지 않는다
+     (?detail=1 을 붙이면 상담 링크에서도 보인다. 상담사 콘솔은 항상 전체 해석을 보여준다) */
+  function renderReading(){
+    var box = el('reading');
+    if(!box) return;
+    var detail = qs('detail') === '1';
+    var show = state.deck === 'hwaseon' && state.base.length && (guest() || detail);
+    if(el('consult-lead')){
+      el('consult-lead').textContent = consultLead();
+    }
+    if(el('consult-note')) el('consult-note').textContent = consultNote();
+    if(!show){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    if(window.HWASEON){
+      try{
+        HWASEON.render(box, state.base, {
+          question: state.question,
+          subject: state.subject,
+          compact: !(detail && !guest()),            // 체험판은 3~4줄 간단 리딩만
+          noVerdict: guest(),                        // 체험판은 YES/NO·등급 배지를 띄우지 않는다
+          title: guest() ? '체험판 간단 리딩' : '간단 리딩'
+        });
+      }catch(e){ box.textContent = ''; box.hidden = true; return; }
+      /* 리딩 제목 아래에 '무슨 질문·주제로 읽었는지' 한 줄 */
+      var line = askLine();
+      if(line){
+        var lp = document.createElement('p');
+        lp.className = 'hw-ask';
+        lp.textContent = line;
+        var top = box.querySelector('.hw-top');
+        if(top && top.nextSibling) box.insertBefore(lp, top.nextSibling);
+        else box.appendChild(lp);
+      }
+      /* 시기 질문(예: '새로운 연애 언제쯤?')이면 1장 체험판 결과 맨 위에 카드의 시기 감각 한 줄 + 맨 아래 상담 안내 */
+      if(guest() && state.base.length === 1){
+        var c0 = state.base[0];
+        if(c0 && c0.timing && isTimingQuestion(state.question)) renderTimingNote(box, c0.timing);
+      }
+    }
+  }
+
+  el('btn-copy').addEventListener('click', function(){
+    var hw = state.deck === 'hwaseon';
+    var lines = [hw ? '화선 오라클 50 · 카드 뽑기' : 'HANITAROT 카드 뽑기'];
+    if(state.name) lines.push('이름: ' + state.name);
+    if(state.question) lines.push('질문: ' + state.question);
+    state.base.forEach(function(c, i){
+      var s = (i+1) + '. ' + c.name;
+      if(c.verdict) s += ' — ' + c.verdict + (c.grade ? '(' + c.grade + ')' : '') + (c.keyword ? ' · ' + c.keyword : '');
+      lines.push(s);
+    });
+    var text = lines.join('\n');
+    var done = function(){ toast('결과를 복사했어요'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    }else{
+      fallbackCopy(text, done);
+    }
+  });
+
+  /* ---------- 다음 질문 뽑기 ---------- */
+  /* 횟수·쿨다운 제한 없이 결과 화면에서 새 질문으로 다시 뽑는다.
+     이름(name)과 토픽(t)은 링크 그대로 두고, 질문은 새로 받는다. */
+  function resetResult(){
+    state.picked = [];
+    state.takenIdx = [];
+    state.base = [];
+    state.last = null;
+    state.sent = false;
+    state.question = '';
+    if(el('in-q')) el('in-q').value = '';
+    if(!state.subjectManual){ state.subject = SUBJ_DEFAULT; syncSubjectChips(); }   // 자동 맞춤으로 바뀐 칩은 기본으로 되돌린다
+    if(state.subjectFromQ){ state.subject = state.subjectChip; state.subjectFromQ = false; syncSubjectChips(); }   // 질문 기준 전환은 다음 질문에서 고른 칩으로 되돌린다
+    el('warn').hidden = true;
+    el('warn').textContent = '';
+    el('revealed').innerHTML = '';
+    if(el('ask-box')) el('ask-box').hidden = true;
+    if(el('reading')){ el('reading').innerHTML = ''; el('reading').hidden = true; }
+    if(el('today-reading')){
+      el('today-reading').hidden = true;
+      if(el('today-blocks')) el('today-blocks').innerHTML = '';
+      if(el('today-link')){ el('today-link').hidden = true; el('today-link').textContent = ''; }
+      if(el('today-flow')){ el('today-flow').hidden = true; el('today-flow').textContent = ''; }
+    }
+    if(el('today-result-date')){ el('today-result-date').hidden = true; el('today-result-date').textContent = ''; }
+    el('btn-retry').hidden = true;
+    el('btn-retry').disabled = false;
+    el('btn-send').disabled = true;
+    el('btn-send').textContent = sendLabel();
+    el('c-now').textContent = '0';
+    el('tray').innerHTML = '';
+    el('q-line').hidden = true;
+    el('q-line').textContent = '';
+    el('done-title').textContent = guest() ? '뽑은 카드' : '전달 완료';
+    el('done-sub').textContent = guest() ? '결과를 확인해 봐요' : '카드가 상담사에게 전달됐어요';
+    state.extraUsed = false;
+    state.extraOffer = false;
+    if(el('extra-box')) el('extra-box').hidden = true;
+    if(el('consult-box')) el('consult-box').hidden = true;
+  }
+
+  function nextQuestion(){
+    resetResult();
+    /* 오늘의 운세 전용 — 질문 화면 없이 같은 오늘의 운세로 한 번 더 뽑는다 */
+    if(todayView()){
+      state.total = 1;
+      startSession();
+      return;
+    }
+    var spRaw = (qs('spread') || '').trim();
+    var nRaw = parseInt(qs('n'), 10);
+    var hasSpread = !!spRaw || !!(nRaw && allowedN(state.deck)[nRaw]);
+    if(hasSpread){
+      state.total = resolveTotal();
+      startSession();                       // 새 sid · 새 카드로 셔플 · 뽑기 화면
+      return;
+    }
+    /* 배열법이 정해지지 않은 링크 → 덱·배열법 선택 화면으로 */
+    if(pickerMode){
+      showPicker();                         // 이름만 있는 링크: 덱·배열법만 고르게
+    }else{
+      el('f-name').hidden = guest();        // 구경 전용 모드: 이름 칸은 계속 숨긴다
+      el('f-q').hidden = false;
+      if(el('in-name')) el('in-name').value = state.name || '';
+      if(el('in-q')) el('in-q').value = '';
+      if(!spreadsOf(state.deck).some(function(s){ return s.n === state.total; })) state.total = spreadsOf(state.deck)[0].n;
+      syncChips();
+      el('btn-start').disabled = false;
+      updateLead();
+    }
+    show('intro');
+  }
+
+  el('btn-next').addEventListener('click', nextQuestion);
+
+  /* ---------- 상담 가격표 팝업 ---------- */
+  function toggleMenu(open){
+    var m = el('menu-modal');
+    if(!m) return;
+    m.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if(open && el('btn-menu-close')) el('btn-menu-close').focus();
+  }
+  if(el('btn-price')) el('btn-price').addEventListener('click', function(){ toggleMenu(true); });
+  if(el('btn-price-lock')) el('btn-price-lock').addEventListener('click', function(){ toggleMenu(true); });
+  if(el('btn-menu-close')) el('btn-menu-close').addEventListener('click', function(){ toggleMenu(false); });
+  if(el('menu-back')) el('menu-back').addEventListener('click', function(){ toggleMenu(false); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') toggleMenu(false); });
+
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){ toast('복사가 되지 않았어요'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 시작 상태 — 링크의 deck·spread·n을 먼저 반영한다 */
+  matchSubjectFromQuestion(state.question);
+  syncSubjectChips();
+  setDeck(state.deck);
+  state.total = resolveTotal();
+  renderSpreadChips();
+  updateLead();
+  if(TODAY_MODE) applyTodayUi();
+  /* 상담 링크(?t=) 없이 들어온 경우: 구경 전용 — 이름 칸을 숨기고 체험판 안내·버튼 문구로 바꾼다 */
+  if(!state.topic){
+    if(el('f-name')) el('f-name').hidden = true;
+    if(el('btn-send')) el('btn-send').textContent = sendLabel();
+    if(LOCKED) showLocked();
+  }
+})();
+</script>
+
+<script>
+/* 수묵 그림자 안개 — 아주 느리게 흐르는 먹빛 안개와 그림자 입자 */
+(function(){
+  "use strict";
+  var c = document.getElementById('mist');
+  if(!c || !c.getContext) return;
+  var ctx = c.getContext('2d', { alpha:true });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, DPR = 1;
+  var blobs = [], motes = [], wisps = [], spriteBlob = null, spriteMote = null, spriteDrop = null;
+  var raf = null, last = 0, t0 = 0;
+
+  function sprite(size, stops){
+    var s = document.createElement('canvas');
+    s.width = s.height = size;
+    var g = s.getContext('2d');
+    var r = size/2;
+    var rg = g.createRadialGradient(r, r, r*0.02, r, r, r);
+    stops.forEach(function(st){ rg.addColorStop(st[0], st[1]); });
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(r, r, r, 0, Math.PI*2); g.fill();
+    return s;
+  }
+
+  function buildSprites(){
+    /* 부드러운 먹 안개 */
+    spriteBlob = sprite(256, [
+      [0,'rgba(233,226,211,.42)'],
+      [.28,'rgba(206,199,186,.24)'],
+      [.58,'rgba(150,146,138,.08)'],
+      [1,'rgba(120,118,112,0)']
+    ]);
+    /* 작은 그림자 입자 */
+    spriteMote = sprite(32, [
+      [0,'rgba(233,226,211,.85)'],
+      [.35,'rgba(220,213,199,.30)'],
+      [1,'rgba(200,195,185,0)']
+    ]);
+    /* 붉은 먹방울 */
+    spriteDrop = sprite(32, [
+      [0,'rgba(160,80,78,.8)'],
+      [.4,'rgba(138,63,63,.26)'],
+      [1,'rgba(120,50,50,0)']
+    ]);
+  }
+
+  function seed(){
+    blobs = [];
+    motes = [];
+    wisps = [];
+    var small = W < 480;
+    var nb = small ? 4 : 6;
+    for(var i = 0; i < nb; i++){
+      var big = i < 2;
+      blobs.push({
+        x: Math.random(),
+        y: 0.05 + Math.random()*0.9,
+        r: (big ? 0.42 : 0.26) * Math.min(W, H*0.9) * (0.8 + Math.random()*0.5),
+        sy: big ? 0.55 : 0.42,
+        a: big ? 0.40 : 0.22,
+        sp: 0.006 + Math.random()*0.008,
+        sp1: 0.05 + Math.random()*0.08,
+        amp: 0.03 + Math.random()*0.05,
+        ph: Math.random()*Math.PI*2
+      });
+    }
+    var nm = small ? 18 : 30;
+    for(var j = 0; j < nm; j++){
+      var isDrop = j % 6 === 0;
+      motes.push({
+        x: Math.random(),
+        y: Math.random(),
+        s: isDrop ? 2.2 + Math.random()*2.4 : 1 + Math.random()*2.2,
+        a: isDrop ? 0.16 + Math.random()*0.14 : 0.16 + Math.random()*0.3,
+        vx: (Math.random()*0.5 + 0.25) * (Math.random() < 0.5 ? -1 : 1),
+        vy: -(0.10 + Math.random()*0.32),
+        sway: 0.4 + Math.random()*1.2,
+        ph: Math.random()*Math.PI*2,
+        drop: isDrop
+      });
+    }
+    var nw = small ? 2 : 3;
+    for(var k = 0; k < nw; k++){
+      wisps.push({
+        x: Math.random(),
+        y: 0.1 + Math.random()*0.8,
+        w: 0.55 + Math.random()*0.45,
+        a: 0.10 + Math.random()*0.10,
+        sp: 0.005 + Math.random()*0.006,
+        ph: Math.random()*Math.PI*2
+      });
+    }
+  }
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W*DPR); c.height = Math.round(H*DPR);
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+    draw(0);
+  }
+
+  function draw(ms){
+    var tm = ms / 1000;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    for(var i = 0; i < blobs.length; i++){
+      var b = blobs[i];
+      var x = b.x*W + Math.sin(tm*b.sp + b.ph) * b.amp * W * 2.2;
+      var y = b.y*H + Math.cos(tm*b.sp*0.72 + b.ph) * b.amp * H * 1.4;
+      var rr = b.r * (1 + 0.05*Math.sin(tm*b.sp1 + b.ph));
+      ctx.globalAlpha = b.a * (0.72 + 0.28*Math.sin(tm*b.sp1*0.8 + b.ph));
+      ctx.drawImage(spriteBlob, x - rr, y - rr*b.sy, rr*2, rr*2*b.sy);
+    }
+
+    for(var w = 0; w < wisps.length; w++){
+      var wi = wisps[w];
+      var wx = wi.x*W + Math.sin(tm*wi.sp + wi.ph) * W * 0.07;
+      var wy = wi.y*H + Math.cos(tm*wi.sp*0.8 + wi.ph) * H * 0.05;
+      var ww = wi.w * W * (1 + 0.05*Math.sin(tm*wi.sp*1.3 + wi.ph));
+      ctx.globalAlpha = wi.a * (0.45 + 0.55*Math.sin(tm*wi.sp*1.6 + wi.ph));
+      ctx.drawImage(spriteDrop, wx - ww/2, wy - ww*0.07, ww, ww*0.15);
+    }
+
+    for(var j = 0; j < motes.length; j++){
+      var m = motes[j];
+      var mx = (m.x + tm*m.vx*0.006 + Math.sin(tm*0.25*m.sway + m.ph)*0.012) % 1.15;
+      if(mx < 0) mx += 1.15;
+      var my = (m.y + tm*m.vy*0.006) % 1.1;
+      if(my < 0) my += 1.1;
+      var px = mx*W, py = my*H;
+      var size = m.s * (1 + 0.12*Math.sin(tm*0.6 + m.ph));
+      ctx.globalAlpha = m.a * (0.55 + 0.45*Math.sin(tm*0.4 + m.ph));
+      ctx.drawImage(m.drop ? spriteDrop : spriteMote, px - size*2, py - size*2, size*4, size*4);
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function loop(ms){
+    if(document.hidden){ raf = null; return; }
+    if(ms - last > 34){ draw(ms - t0); last = ms; }
+    raf = requestAnimationFrame(loop);
+  }
+
+  buildSprites();
+  resize();
+  if(!reduce){
+    t0 = performance.now();
+    raf = requestAnimationFrame(loop);
+    var rt = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){ resize(); }, 220);
+    });
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && !raf){ t0 = performance.now(); last = 0; raf = requestAnimationFrame(loop); }
+    });
+  }
+})();
+</script>
+
+<!-- 방문 집계: 화면에는 아무것도 표시하지 않는다. 숫자는 상담사 콘솔(admin.html)에서만 보인다. -->
+<script>
+(function(){
+  "use strict";
+  /* 카운터: countapi.mileshilliard.com (무료·무인증·CORS). 키 하나가 카운터 하나다. */
+  var API = 'https://countapi.mileshilliard.com/api/v1/hit/';
+  var PREFIX = 'hanitarot-pick-';
+
+  /* 한국 시간(Asia/Seoul) 기준 오늘 날짜 YYYY-MM-DD */
+  function kstDay(){
+    try{
+      var v = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+      if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+    }catch(e){}
+    var d = new Date(Date.now() + 9 * 3600000);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+
+  function store(){
+    try{ var s = window.localStorage; s.getItem('__probe'); return s; }catch(e){ return null; }
+  }
+
+  function seen(s, key){
+    try{ return !!(s && s.getItem(key)); }catch(e){ return false; }
+  }
+
+  /* 센 뒤에 표시를 남긴다 — 전송이 실패하면 다음 접속에서 다시 시도한다 */
+  function mark(s, key, sweep){
+    if(!s) return;
+    try{
+      s.setItem(key, '1');
+      if(sweep){
+        for(var i = s.length - 1; i >= 0; i--){
+          var k = s.key(i);
+          if(k && k.indexOf('hv_day_') === 0 && k !== key){ s.removeItem(k); }
+        }
+      }
+    }catch(e){}
+  }
+
+  function hit(key, done){
+    var url = API + encodeURIComponent(key) + '?t=' + Date.now();
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 8000) : null;
+    function clear(){ if(timer){ clearTimeout(timer); timer = null; } }
+    try{
+      fetch(url, {mode:'cors', cache:'no-store', credentials:'omit', keepalive:true, signal: ctl ? ctl.signal : undefined})
+        .then(function(r){ clear(); if(r && r.ok) done(); }, function(){ clear(); });
+    }catch(e){ clear(); }
+  }
+
+  function count(key, k, sweep){
+    var s = store();
+    if(seen(s, k)) return;
+    hit(key, function(){ mark(s, k, sweep); });
+  }
+
+  try{
+    var day = kstDay();
+    count(PREFIX + 'day-' + day, 'hv_day_' + day, true);
+    count(PREFIX + 'all', 'hv_all_v1', false);
+  }catch(e){}
+})();
+</script>
+<script>
+/* 허브 PWA 서비스워커 — 루트(/hanitarot/)의 sw.js를 등록해 설치형 앱과 오프라인 폴백을 함께 쓰게 한다 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

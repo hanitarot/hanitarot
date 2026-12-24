@@ -1,0 +1,788 @@
+{
+  "_note": "available=false 카드는 뽑기 풀에서 제외됩니다. 현재 78장 전부 활성화되어 있습니다.",
+  "version": "2026-12-03a",
+  "total": 78,
+  "active": 78,
+  "cards": [
+    {
+      "id": "fool",
+      "name": "바보",
+      "name_en": "The Fool",
+      "num": "0",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/fool.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "magician",
+      "name": "마법사",
+      "name_en": "The Magician",
+      "num": "I",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/magician.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "high_priestess",
+      "name": "여사제",
+      "name_en": "The High Priestess",
+      "num": "II",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/high_priestess.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "empress",
+      "name": "여황제",
+      "name_en": "The Empress",
+      "num": "III",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/empress.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "emperor",
+      "name": "황제",
+      "name_en": "The Emperor",
+      "num": "IV",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/emperor.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "hierophant",
+      "name": "교황",
+      "name_en": "The Hierophant",
+      "num": "V",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/hierophant.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "lovers",
+      "name": "연인",
+      "name_en": "The Lovers",
+      "num": "VI",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/lovers.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "chariot",
+      "name": "전차",
+      "name_en": "The Chariot",
+      "num": "VII",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/chariot.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "strength",
+      "name": "힘",
+      "name_en": "Strength",
+      "num": "VIII",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/strength.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "hermit",
+      "name": "은둔자",
+      "name_en": "The Hermit",
+      "num": "IX",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/hermit.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wheel",
+      "name": "운명의 수레바퀴",
+      "name_en": "Wheel of Fortune",
+      "num": "X",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/wheel.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "justice",
+      "name": "정의",
+      "name_en": "Justice",
+      "num": "XI",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/justice.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "hanged_man",
+      "name": "매달린 남자",
+      "name_en": "The Hanged Man",
+      "num": "XII",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/hanged_man.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "death",
+      "name": "죽음",
+      "name_en": "Death",
+      "num": "XIII",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/death.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "temperance",
+      "name": "절제",
+      "name_en": "Temperance",
+      "num": "XIV",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/temperance.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "devil",
+      "name": "악마",
+      "name_en": "The Devil",
+      "num": "XV",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/devil.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "tower",
+      "name": "탑",
+      "name_en": "The Tower",
+      "num": "XVI",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/tower.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "star",
+      "name": "별",
+      "name_en": "The Star",
+      "num": "XVII",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/star.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "moon",
+      "name": "달",
+      "name_en": "The Moon",
+      "num": "XVIII",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/moon.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "sun",
+      "name": "태양",
+      "name_en": "The Sun",
+      "num": "XIX",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/sun.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "judgement",
+      "name": "심판",
+      "name_en": "Judgement",
+      "num": "XX",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/judgement.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "world",
+      "name": "세계",
+      "name_en": "The World",
+      "num": "XXI",
+      "arcana": "major",
+      "suit": null,
+      "img": "cards/world.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_02",
+      "name": "완드 2",
+      "name_en": "Two of Wands",
+      "num": "2",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/wands_02.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_03",
+      "name": "완드 3",
+      "name_en": "Three of Wands",
+      "num": "3",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/wands_03.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_04",
+      "name": "완드 4",
+      "name_en": "Four of Wands",
+      "num": "4",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/wands_04.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_05",
+      "name": "완드 5",
+      "name_en": "Five of Wands",
+      "num": "5",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/wands_05.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_06",
+      "name": "완드 6",
+      "name_en": "Six of Wands",
+      "num": "6",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/wands_06.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_07",
+      "name": "완드 7",
+      "name_en": "Seven of Wands",
+      "num": "7",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/wands_07.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_08",
+      "name": "완드 8",
+      "name_en": "Eight of Wands",
+      "num": "8",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/wands_08.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_09",
+      "name": "완드 9",
+      "name_en": "Nine of Wands",
+      "num": "9",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/wands_09.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_10",
+      "name": "완드 10",
+      "name_en": "Ten of Wands",
+      "num": "10",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/wands_10.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "cups_02",
+      "name": "컵 2",
+      "name_en": "Two of Cups",
+      "num": "2",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/cups_02.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "cups_03",
+      "name": "컵 3",
+      "name_en": "Three of Cups",
+      "num": "3",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/cups_03.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "cups_04",
+      "name": "컵 4",
+      "name_en": "Four of Cups",
+      "num": "4",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/cups_04.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "cups_05",
+      "name": "컵 5",
+      "name_en": "Five of Cups",
+      "num": "5",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/cups_05.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "cups_06",
+      "name": "컵 6",
+      "name_en": "Six of Cups",
+      "num": "6",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/cups_06.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "cups_07",
+      "name": "컵 7",
+      "name_en": "Seven of Cups",
+      "num": "7",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/cups_07.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "cups_08",
+      "name": "컵 8",
+      "name_en": "Eight of Cups",
+      "num": "8",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/cups_08.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "cups_09",
+      "name": "컵 9",
+      "name_en": "Nine of Cups",
+      "num": "9",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/cups_09.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "cups_10",
+      "name": "컵 10",
+      "name_en": "Ten of Cups",
+      "num": "10",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/cups_10.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "swords_02",
+      "name": "소드 2",
+      "name_en": "Two of Swords",
+      "num": "2",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/swords_02.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "swords_03",
+      "name": "소드 3",
+      "name_en": "Three of Swords",
+      "num": "3",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/swords_03.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "swords_04",
+      "name": "소드 4",
+      "name_en": "Four of Swords",
+      "num": "4",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/swords_04.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "swords_05",
+      "name": "소드 5",
+      "name_en": "Five of Swords",
+      "num": "5",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/swords_05.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "swords_06",
+      "name": "소드 6",
+      "name_en": "Six of Swords",
+      "num": "6",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/swords_06.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "swords_07",
+      "name": "소드 7",
+      "name_en": "Seven of Swords",
+      "num": "7",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/swords_07.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "swords_08",
+      "name": "소드 8",
+      "name_en": "Eight of Swords",
+      "num": "8",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/swords_08.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "swords_09",
+      "name": "소드 9",
+      "name_en": "Nine of Swords",
+      "num": "9",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/swords_09.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "swords_10",
+      "name": "소드 10",
+      "name_en": "Ten of Swords",
+      "num": "10",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/swords_10.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "pentacles_02",
+      "name": "펜타클 2",
+      "name_en": "Two of Pentacles",
+      "num": "2",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/pentacles_02.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "pentacles_03",
+      "name": "펜타클 3",
+      "name_en": "Three of Pentacles",
+      "num": "3",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/pentacles_03.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "pentacles_04",
+      "name": "펜타클 4",
+      "name_en": "Four of Pentacles",
+      "num": "4",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/pentacles_04.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "pentacles_05",
+      "name": "펜타클 5",
+      "name_en": "Five of Pentacles",
+      "num": "5",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/pentacles_05.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "pentacles_06",
+      "name": "펜타클 6",
+      "name_en": "Six of Pentacles",
+      "num": "6",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/pentacles_06.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "pentacles_07",
+      "name": "펜타클 7",
+      "name_en": "Seven of Pentacles",
+      "num": "7",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/pentacles_07.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "pentacles_08",
+      "name": "펜타클 8",
+      "name_en": "Eight of Pentacles",
+      "num": "8",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/pentacles_08.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "pentacles_09",
+      "name": "펜타클 9",
+      "name_en": "Nine of Pentacles",
+      "num": "9",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/pentacles_09.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "pentacles_10",
+      "name": "펜타클 10",
+      "name_en": "Ten of Pentacles",
+      "num": "10",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/pentacles_10.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_king",
+      "name": "완드 왕",
+      "name_en": "King of Wands",
+      "num": null,
+      "arcana": "court",
+      "suit": "wands",
+      "img": "cards/wands_king.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_page",
+      "name": "완드 시종",
+      "name_en": "Page of Wands",
+      "num": null,
+      "arcana": "court",
+      "suit": "wands",
+      "img": "cards/wands_page.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "wands_knight",
+      "name": "완드 기사",
+      "name_en": "Knight of Wands",
+      "num": null,
+      "arcana": "court",
+      "suit": "wands",
+      "img": "cards/wands_knight.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "wands_queen",
+      "name": "완드 여왕",
+      "name_en": "Queen of Wands",
+      "num": null,
+      "arcana": "court",
+      "suit": "wands",
+      "img": "cards/wands_queen.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "cups_king",
+      "name": "컵 왕",
+      "name_en": "King of Cups",
+      "num": null,
+      "arcana": "court",
+      "suit": "cups",
+      "img": "cards/cups_king.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "cups_page",
+      "name": "컵 시종",
+      "name_en": "Page of Cups",
+      "num": null,
+      "arcana": "court",
+      "suit": "cups",
+      "img": "cards/cups_page.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "cups_knight",
+      "name": "컵 기사",
+      "name_en": "Knight of Cups",
+      "num": null,
+      "arcana": "court",
+      "suit": "cups",
+      "img": "cards/cups_knight.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "cups_queen",
+      "name": "컵 여왕",
+      "name_en": "Queen of Cups",
+      "num": null,
+      "arcana": "court",
+      "suit": "cups",
+      "img": "cards/cups_queen.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "swords_king",
+      "name": "소드 왕",
+      "name_en": "King of Swords",
+      "num": null,
+      "arcana": "court",
+      "suit": "swords",
+      "img": "cards/swords_king.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "swords_page",
+      "name": "소드 시종",
+      "name_en": "Page of Swords",
+      "num": null,
+      "arcana": "court",
+      "suit": "swords",
+      "img": "cards/swords_page.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "swords_knight",
+      "name": "소드 기사",
+      "name_en": "Knight of Swords",
+      "num": null,
+      "arcana": "court",
+      "suit": "swords",
+      "img": "cards/swords_knight.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "swords_queen",
+      "name": "소드 여왕",
+      "name_en": "Queen of Swords",
+      "num": null,
+      "arcana": "court",
+      "suit": "swords",
+      "img": "cards/swords_queen.jpg?v=6",
+      "available": true
+    },
+    {
+      "id": "pentacles_king",
+      "name": "펜타클 왕",
+      "name_en": "King of Pentacles",
+      "num": null,
+      "arcana": "court",
+      "suit": "pentacles",
+      "img": "cards/pentacles_king.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "pentacles_page",
+      "name": "펜타클 시종",
+      "name_en": "Page of Pentacles",
+      "num": null,
+      "arcana": "court",
+      "suit": "pentacles",
+      "img": "cards/pentacles_page.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "pentacles_knight",
+      "name": "펜타클 기사",
+      "name_en": "Knight of Pentacles",
+      "num": null,
+      "arcana": "court",
+      "suit": "pentacles",
+      "img": "cards/pentacles_knight.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "pentacles_queen",
+      "name": "펜타클 여왕",
+      "name_en": "Queen of Pentacles",
+      "num": null,
+      "arcana": "court",
+      "suit": "pentacles",
+      "img": "cards/pentacles_queen.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "ace_wands",
+      "name": "완드 에이스",
+      "name_en": "Ace of Wands",
+      "num": "A",
+      "arcana": "minor",
+      "suit": "wands",
+      "img": "cards/ace_wands.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "ace_cups",
+      "name": "컵 에이스",
+      "name_en": "Ace of Cups",
+      "num": "A",
+      "arcana": "minor",
+      "suit": "cups",
+      "img": "cards/ace_cups.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "ace_swords",
+      "name": "소드 에이스",
+      "name_en": "Ace of Swords",
+      "num": "A",
+      "arcana": "minor",
+      "suit": "swords",
+      "img": "cards/ace_swords.jpg?v=5",
+      "available": true
+    },
+    {
+      "id": "ace_pentacles",
+      "name": "펜타클 에이스",
+      "name_en": "Ace of Pentacles",
+      "num": "A",
+      "arcana": "minor",
+      "suit": "pentacles",
+      "img": "cards/ace_pentacles.jpg?v=5",
+      "available": true
+    }
+  ]
+}
