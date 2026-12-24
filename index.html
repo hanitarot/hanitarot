@@ -369,13 +369,6 @@
 
     <section class="sec sec-deck-small" aria-labelledby="sec-deck">
       <div class="sec-head"><h2 id="sec-deck">자체 제작 덱</h2><span class="line" aria-hidden="true"></span></div>
-      <button class="btn" id="open-waite" type="button" data-deck="waite" aria-haspopup="dialog" aria-controls="deckbox">
-        <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.4" y="3.8" width="10.4" height="15.6" rx="1.8"/><path d="M5.4 7.4v9.2a2.6 2.6 0 0 0 2.6 2.6h6.4"/><path d="M13.7 8.1a2.9 2.9 0 1 0 2.7 2.9 2.2 2.2 0 0 1-2.7-2.9Z"/></svg>
-        </span>
-        <span class="bt"><b>시그니처 웨이트 78장</b><small>직접 만든 수묵 실루엣 타로 덱</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-      </button>
       <button class="btn" id="open-hwaseon" type="button" data-deck="hwaseon" aria-haspopup="dialog" aria-controls="deckbox">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3.8" width="12" height="16.4" rx="1.8"/><path d="M12 7.6c1.7 2.2 2.6 3.8 2.6 5.1a2.6 2.6 0 0 1-5.2 0c0-1.3.9-2.9 2.6-5.1Z"/><path d="M9.3 16.6h5.4"/></svg>
@@ -644,16 +637,6 @@
 
   /* ── 자체 제작 덱 소개 모달 ── */
   var DECKS = {
-    waite: {
-      title: '시그니처 웨이트 78장',
-      desc: ['직접 그린 수묵 실루엣 타로 덱 · 78장', '메이저 22장 · 마이너 56장'],
-      slides: [
-        { src: 'assets/decks/waite_moon.jpg', alt: '시그니처 웨이트 XVIII 달 카드', cap: 'XVIII · 달' },
-        { src: 'assets/decks/waite_lovers.jpg', alt: '시그니처 웨이트 VI 연인 카드', cap: 'VI · 연인' },
-        { src: 'assets/decks/waite_sun.jpg', alt: '시그니처 웨이트 XIX 태양 카드', cap: 'XIX · 태양' },
-        { src: 'assets/decks/waite_death.jpg', alt: '시그니처 웨이트 XIII 죽음 카드', cap: 'XIII · 죽음' }
-      ]
-    },
     hwaseon: {
       title: '화선 오라클 50장',
       desc: ['옛 물건과 풍경에 뜻을 담은 한국형 수묵 오라클 50장', 'YES 17 · 조건부 10 · NO 23 — 카드마다 판정이 있다'],
