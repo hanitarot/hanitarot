@@ -1,48 +1,234 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>유니 타로 3장 + 화선 1장 · 하니타로</title>
-<meta name="description" content="유니 타로 3장과 화선 오라클 1장으로 고민을 짚어 보는 무료 체험">
-<meta property="og:title" content="유니 타로 3장 + 화선 1장 · 하니타로">
-<meta property="og:description" content="브라우저에서 바로 보는 무료 체험 · 총 3회">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="고민 하나를 카드 4장으로 조금 더 자세히 짚어 보는 무료 체험">
+<meta property="og:title" content="타로카드 3 + 화선오라클 1장 · 하니타로">
+<meta property="og:description" content="조금 더 자세한 · 무료 총 3회">
+<title>타로카드 3 + 화선오라클 1장 · 하니타로</title>
+<link rel="icon" type="image/png" href="../logo-mark.png">
+<link rel="apple-touch-icon" href="../logo-mark.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#11100e;--panel:#1b1915;--ivory:#f2ead9;--muted:#c9bda6;--gold:#c8a96a;--red:#9b3d35;--line:rgba(200,169,106,.28)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -100px,#332b1e,var(--bg) 60%);color:var(--ivory);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;word-break:keep-all}
-main{max-width:720px;margin:auto;padding:28px 18px 56px}.brand{color:var(--gold);letter-spacing:.18em;font-size:12px;text-align:center}
-h1{font-family:Georgia,serif;font-weight:600;text-align:center;font-size:clamp(28px,7vw,42px);line-height:1.25;margin:14px 0 10px}
-.sub{text-align:center;color:var(--muted);line-height:1.65;margin:0 auto 22px;max-width:560px}
-.panel{background:rgba(27,25,21,.88);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.label{font-size:13px;color:var(--gold);margin:4px 0 10px}.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:#24211b;color:var(--ivory);border-radius:999px;padding:10px 14px;font-size:15px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--gold);color:#171410;border-color:var(--gold);font-weight:700}
-textarea{width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:#14120f;color:var(--ivory);padding:13px;font:inherit;line-height:1.5}
-.draw{width:100%;margin-top:18px;border:0;border-radius:16px;padding:16px;background:linear-gradient(135deg,#d8bd82,#b89352);color:#171410;font-size:17px;font-weight:800;cursor:pointer}
-.draw:disabled{opacity:.45;cursor:not-allowed}.remain{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 8px}.card{text-align:center}.card img{width:100%;aspect-ratio:7/12;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#efe6d2;display:block}
-.card b{display:block;margin-top:8px;font-size:14px}.card span{display:block;color:var(--gold);font-size:12px;margin-top:3px}
-.reading{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}.verdict{font-size:22px;font-weight:800;line-height:1.45;color:#fff}
-.reading p{line-height:1.75;color:#e8ddc9}.role{color:var(--gold);font-weight:700}.tail{border-left:3px solid var(--red);padding-left:12px}
-.actions{display:grid;gap:10px;margin-top:20px}.actions a{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:14px;font-weight:700}
-.kakao{background:#fee500;color:#191919}.ghost{border:1px solid var(--line);color:var(--ivory)}
-.note{color:var(--muted);font-size:13px;line-height:1.6;text-align:center;margin-top:16px}.error{color:#ffb4a8;line-height:1.6}
-@media(max-width:560px){.cards{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}}
-</style></head><body><main>
-<div class="brand">HANITAROT</div>
-<h1>유니 타로 3장<br>+ 화선 1장</h1>
-<p class="sub">가지고 계신 고민을 유니 3장과 화선 한 장으로 짚어 봐요<br>브라우저에서 바로 · 무료 총 3회</p>
-<section class="panel" aria-label="무료 체험">
-<div class="label">궁금한 주제를 골라요</div>
-<div class="chips" id="chips"></div>
-<div class="label" style="margin-top:18px">질문을 적어도 되고 비워도 돼요</div>
-<textarea id="question" maxlength="180" placeholder="예: 요즘 연락이 뜸해진 사람이 나한테 마음이 남았는지 궁금해요"></textarea>
-<button class="draw" id="draw" type="button">카드 뽑기</button>
-<p class="remain" id="remain"></p>
-<div id="result" aria-live="polite"></div>
-</section>
-<p class="note">내 상황에 맞춰 보는 1:1 상담은 훨씬 더 디테일해요</p>
-</main>
-<script>
+  :root{
+    --ink:#0b0c0e;
+    --ink-2:#131418;
+    --ivory:#e9e2d3;
+    --ivory-dim:rgba(233,226,211,.62);
+    --ivory-faint:rgba(233,226,211,.34);
+    --line:rgba(233,226,211,.16);
+    --wine:#8a3f3f;
+    --serif:"Pretendard Variable","Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif;
+    --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;min-height:100%;-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(120% 70% at 50% -10%, #1b1c21 0%, #101115 45%, #08090b 100%),
+      var(--ink);
+    color:var(--ivory);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  #mist{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 96px,rgba(0,0,0,.35) 200px,#000 280px);
+            mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 96px,rgba(0,0,0,.35) 200px,#000 280px)}
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(52% 40% at 86% 72%, rgba(138,63,63,.07), transparent 66%),
+      radial-gradient(70% 55% at 50% 108%, rgba(0,0,0,.55), transparent 70%);
+  }
+  .app{max-width:520px;margin:0 auto;padding:22px 20px calc(26px + env(safe-area-inset-bottom));min-height:100%;position:relative;z-index:1}
+  .top{display:flex;align-items:center;justify-content:center;padding:6px 0 2px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.26em;color:var(--ivory)}
+  .brand img{width:28px;height:28px;max-width:28px;max-height:28px;object-fit:contain;flex:0 0 28px}
+  .brand .tag{letter-spacing:.02em;font-family:var(--sans);font-weight:500;font-size:10.5px;color:var(--ivory-faint);border-left:1px solid var(--line);padding-left:9px;margin-left:2px}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:16px 0 24px}
+  .screen{display:none;animation:fade .45s ease both}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
+  .lead{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.75;color:var(--ivory);margin:6px 0 14px;text-align:center;letter-spacing:.005em}
+  .lead small{display:block;margin-top:10px;font-family:var(--sans);font-size:12px;color:var(--ivory-faint);letter-spacing:.02em}
+  .echo-line{font-family:var(--serif);font-size:13px;line-height:1.7;color:rgba(233,226,211,.72);text-align:center;letter-spacing:.02em;margin:0 0 24px}
+  .echo-line::before,.echo-line::after{content:"";display:inline-block;width:18px;height:1px;vertical-align:middle;background:rgba(203,186,141,.45);margin:0 9px}
+
+  .field{margin-bottom:18px}
+  .field > label{display:block;font-size:11.5px;font-weight:500;letter-spacing:.09em;color:var(--ivory-faint);margin-bottom:8px}
+  .field > label span{color:rgba(233,226,211,.25)}
+  textarea{
+    width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;
+    color:var(--ivory);font-family:var(--sans);font-size:16px;padding:13px 14px;outline:none;transition:border-color .2s;
+    resize:none;line-height:1.6;
+  }
+  textarea:focus{border-color:rgba(233,226,211,.42)}
+  textarea::placeholder{color:rgba(233,226,211,.24)}
+
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .chips.subject{grid-template-columns:repeat(4,1fr)}
+  .chips.subject .chip{padding:10px 0}
+  .chips.subject .chip b{font-size:12px;letter-spacing:0}
+  .chip{
+    flex:1;appearance:none;background:rgba(255,255,255,.02);border:1px solid var(--line);color:var(--ivory-dim);
+    border-radius:12px;padding:11px 0;display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-family:var(--sans);cursor:pointer;transition:.2s;
+  }
+  .chip b{font-family:var(--serif);font-size:15px;font-weight:500;letter-spacing:.005em;color:var(--ivory-dim)}
+  .chip.on{border-color:rgba(138,63,63,.85);background:rgba(138,63,63,.16)}
+  .chip.on b{color:var(--ivory)}
+
+  .btn{
+    appearance:none;border:1px solid transparent;border-radius:999px;padding:15px 20px;width:100%;
+    font-family:var(--sans);font-size:14.5px;font-weight:500;letter-spacing:.04em;cursor:pointer;transition:.2s;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+  }
+  .btn.primary{background:var(--ivory);color:#15161a;border-color:var(--ivory);font-weight:600}
+  .btn.primary:active{transform:scale(.985)}
+  .btn.primary[disabled]{background:rgba(233,226,211,.09);color:rgba(233,226,211,.3);border-color:rgba(233,226,211,.12);cursor:default}
+  .btn.accent{background:rgba(138,63,63,.22);border-color:rgba(138,63,63,.72);color:var(--ivory)}
+  .btn.accent:active{background:rgba(138,63,63,.32)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--ivory-dim)}
+  .btn.ghost:active{background:rgba(255,255,255,.04)}
+  .btn-row{display:flex;gap:10px;margin-top:16px}
+  .btn-row .btn{flex:1}
+
+  .remain{text-align:center;font-size:11.5px;letter-spacing:.03em;color:rgba(233,226,211,.4);margin:14px 0 0}
+  .error{text-align:center;font-size:12.5px;color:#d9a3a3;line-height:1.6;margin:12px 0 0}
+
+  /* 뽑기 화면 */
+  .draw-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .greet{font-family:var(--serif);font-size:15px;font-weight:500;line-height:1.6;color:var(--ivory-dim)}
+  .counter{font-family:var(--serif);font-size:15px;color:var(--ivory-faint);letter-spacing:.05em;white-space:nowrap}
+  .counter b{color:var(--ivory);font-weight:600;font-size:19px}
+  .question{
+    font-family:var(--serif);font-size:13px;line-height:1.7;color:rgba(233,226,211,.55);
+    border-left:1px solid rgba(138,63,63,.6);padding:2px 0 2px 12px;margin:12px 0 4px;
+  }
+  .pick-echo{font-family:var(--serif);font-size:11.5px;line-height:1.6;color:rgba(233,226,211,.6);letter-spacing:.04em;margin:0 0 14px}
+  .pick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .pick-grid.hw{grid-template-columns:repeat(3,1fr);gap:12px;max-width:340px;margin:0 auto}
+  .pslot{appearance:none;padding:0;border:0;background:none;cursor:pointer;border-radius:7px;transition:transform .2s ease,opacity .3s ease;display:block;width:100%}
+  .pslot .pback{display:block;border-radius:7px;overflow:hidden;line-height:0;
+    box-shadow:0 0 0 1px rgba(233,226,211,.45),0 10px 24px -12px rgba(0,0,0,.95)}
+  .pslot img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;filter:brightness(1.06) contrast(1.04)}
+  .pslot:active .pback{transform:translateY(-4px) scale(1.02)}
+  .pslot.taken{opacity:0;transform:translateY(-14px) scale(.86);pointer-events:none}
+  .hint{text-align:center;font-size:11.5px;letter-spacing:.05em;color:rgba(233,226,211,.42);margin:14px 0 0}
+  .tray{display:flex;justify-content:center;gap:10px;margin-top:20px;min-height:84px;align-items:center}
+  .slot-mini{width:56px;height:84px;border-radius:6px;border:1px dashed rgba(233,226,211,.22);
+    display:flex;align-items:center;justify-content:center;font-size:10.5px;letter-spacing:.06em;color:rgba(233,226,211,.32);
+    background:rgba(255,255,255,.015)}
+  .slot-mini.on{border-style:solid;border-color:rgba(233,226,211,.3);overflow:hidden;background:none;padding:0;line-height:0}
+  .slot-mini.on img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* 결과 화면 */
+  .reveal-title{
+    font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.12em;text-align:center;
+    color:var(--ivory-dim);margin:6px 0 18px;
+  }
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+  .card{text-align:center;min-width:0}
+  .card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:7px;background:#efe6d2;
+    box-shadow:0 0 0 1px rgba(233,226,211,.14),0 10px 24px -12px rgba(0,0,0,.95)}
+  .card b{display:block;margin-top:7px;font-family:var(--serif);font-size:12px;font-weight:500;line-height:1.32;letter-spacing:.005em;word-break:keep-all}
+  .card span{display:block;margin-top:3px;font-size:9.5px;letter-spacing:.08em;color:var(--ivory-faint)}
+
+  .ask-box{
+    margin:0 0 16px;padding:13px 15px 14px;text-align:center;
+    border:1px solid rgba(233,226,211,.13);border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012));
+  }
+  .ask-box.solo{padding:0;border:0;background:none;margin:0 0 12px}
+  .ask-tag{
+    display:inline-block;font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.1em;
+    color:rgba(233,226,211,.58);padding:3px 10px;border:1px solid rgba(233,226,211,.16);border-radius:999px;
+    background:rgba(255,255,255,.02);
+  }
+  .ask-q{margin:10px 0 0;font-family:var(--sans);font-size:14px;font-weight:400;line-height:1.72;color:rgba(233,226,211,.92);letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere}
+
+  .verdict{
+    margin:18px 4px 16px;text-align:center;font-family:var(--serif);
+    font-size:21px;font-weight:600;line-height:1.5;letter-spacing:.005em;color:var(--ivory);word-break:keep-all;
+  }
+  .reading{margin-top:2px}
+  .sec{padding:15px 0 14px;border-top:1px solid rgba(233,226,211,.11)}
+  .sec h4{margin:0 0 8px;font-family:var(--serif);font-size:11.5px;font-weight:600;letter-spacing:.14em;color:rgba(233,226,211,.52)}
+  .sec p{margin:0 0 4px;font-size:14px;line-height:1.78;color:rgba(233,226,211,.92);letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere}
+  .sec p:last-child{margin-bottom:0}
+  .tail{
+    margin:16px 0 0;padding:2px 0 2px 12px;border-left:2px solid rgba(138,63,63,.7);
+    font-size:13.5px;line-height:1.72;color:rgba(233,226,211,.84);letter-spacing:.005em;word-break:keep-all;
+  }
+  .consult{
+    margin:22px 0 0;padding:18px 16px 16px;border:1px solid rgba(233,226,211,.13);border-radius:16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012));text-align:center;
+  }
+  .consult-line{margin:0 0 4px;font-size:13.5px;line-height:1.72;color:rgba(233,226,211,.88);letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere}
+  .consult-line.last{margin-bottom:16px}
+  .consult-btn{font-size:15.5px;font-weight:600;letter-spacing:.01em;padding:17px 20px;box-shadow:0 14px 34px -20px rgba(138,63,63,.95)}
+</style>
+</head>
+<body>
+<canvas id="mist" aria-hidden="true"></canvas>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <img src="../logo-mark.png" alt="" width="28" height="28" aria-hidden="true">
+      <span>하니타로</span>
+      <span class="tag">타로 심리 상담</span>
+    </div>
+  </header>
+  <div class="rule"></div>
+
+  <!-- 1. 시작 -->
+  <section class="screen active" id="s-intro">
+    <p class="lead">타로카드 3 + 화선오라클 1장<small>조금 더 자세한 · 무료 총 3회</small></p>
+    <p class="echo-line">주제를 고르고 질문을 적은 뒤 카드를 직접 뽑아요</p>
+    <div class="field">
+      <label>궁금한 주제</label>
+      <div class="chips subject" id="chips"></div>
+    </div>
+    <div class="field">
+      <label>질문 <span>· 비워도 돼요</span></label>
+      <textarea id="question" rows="2" maxlength="180" placeholder="지금 마음에 있는 질문 (없으면 비워두세요)"></textarea>
+    </div>
+    <div class="btn-row"><button class="btn primary" id="draw" type="button">카드 뽑기 시작</button></div>
+    <p class="remain" id="remain"></p>
+    <p class="error" id="err" hidden>카드를 불러오지 못했어요, 잠시 뒤 다시 눌러 주세요</p>
+  </section>
+
+  <!-- 2. 직접 뽑기 -->
+  <section class="screen" id="s-pick">
+    <div class="draw-head">
+      <div class="greet" id="greet">첫 번째 카드를 골라 주세요</div>
+      <div class="counter"><b id="c-now">0</b>/<span id="c-total">3</span></div>
+    </div>
+    <p class="pick-echo" id="pick-echo">유니 타로 · 원인 카드</p>
+    <p class="question" id="q-line" hidden></p>
+    <div class="pick-grid" id="pickGrid"></div>
+    <div class="tray" id="tray"></div>
+    <p class="hint" id="hint">뒷면 카드를 하나씩 탭해서 골라요</p>
+    <div class="btn-row"><button class="btn ghost" id="btn-quit" type="button">처음으로 돌아가기</button></div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <section class="screen" id="s-result">
+    <h2 class="reveal-title">내가 뽑은 카드</h2>
+    <div id="result"></div>
+  </section>
+</div>
+
+<script>
 const WAITE={"fool":{"dir":0,"psych":"익숙함","k":"새 시작·자유·방향 없음","u":"상대는 방향과 책임이 아직 안 잡힌 채 자유롭게 떠도는 자리에 있어요","d":"본인이 책임을 묻기 시작하면 상대는 미적대며 흘려보낼 수 있어요","su":"일은 새로 시작하는 문이 열렸지만 계획과 책임이 아직 붙지 않았어요","sd":"준비 없이 덥석 뛰어들면 초반만 뜨겁고 뒤는 흐지부지돼요"},"magician":{"dir":1,"psych":"인정욕구","k":"주도권·언변·조종","u":"상대는 말과 전략으로 판을 움직이는 사람이에요","d":"상대는 반응을 보며 필요한 말만 골라 꺼내서 말이 매끄러운 만큼 진심과 다를 수 있어요","su":"일은 말과 협상으로 판이 움직이고 제안과 설명이 실제로 통해요","sd":"말만 앞세우고 조건과 실행을 미루면 신뢰가 금방 빠져요"},"high_priestess":{"dir":0,"psych":"체면","k":"침묵·비밀·흑백 판단","u":"상대는 속을 안 보여주고 겉으로 조용히 지내는 사람이에요","d":"상대는 마음을 닫은 채 옳고 그름으로만 재단해서 왜 조용한지 알기 어려워요","su":"일은 드러난 조건보다 숨은 사정과 맥락을 봐야 풀려요","sd":"속을 안 열고 판단만 하면 같이 일하는 사람이 조건을 놓쳐요"},"empress":{"dir":1,"psych":"인정욕구","k":"받고 싶은 마음·풍요·의존","u":"상대는 받고 싶은 마음이 커서 매력으로 본인을 끌어당기는 사람이에요","d":"상대는 스스로 움직이기보다 받길 기대해서 표현이 없으면 마음이 식은 것처럼 보여요","su":"돈은 주고받는 몫이 넉넉하고 주변에서 기회가 들어와요","sd":"받기만 기다리며 손을 놓으면 들어온 기회도 흩어져요"},"emperor":{"dir":0,"psych":"통제","k":"안정·통제·불안","u":"상대는 지금 가진 것을 지키려는 사람이에요","d":"상대는 변화와 상실이 두려워 통제로 들어오고 안정 뒤에 불안이 같이 움직여요","su":"일은 지금 자리를 지키는 편이 유리하고 구조와 기준이 잡혀 있어요","sd":"바뀌는 걸 두려워 틀어쥐면 새 기회까지 닫혀요"},"hierophant":{"dir":0,"psych":"명분","k":"형식·체면·틀","u":"상대는 관계가 어떠해야 한다는 틀과 체면을 먼저 세워요","d":"상대는 맞는 말로 자기 틀을 짜서 본인을 그 안에 넣으려 들어요","su":"일은 절차와 형식이 먼저고 큰 조직과 규칙이 기준이 돼요","sd":"틀에 끼워 맞추려 들면 실제 조건보다 겉치레만 남아요"},"lovers":{"dir":1,"psych":"부담","k":"끌림·선택·책임","u":"상대는 끌림과 선택 사이에서 무엇을 고를지 재고 있어요","d":"상대는 실제 본인보다 자기 마음속에 그려 둔 모습을 보고 있을 수 있어요","su":"일은 고를 선택지가 둘 이상이에요","sd":"조건과 책임을 안 보고 끌리는 대로만 고르면 나중에 발목이 잡혀요"},"chariot":{"dir":1,"psych":"자존심","k":"강행·속도·기복","u":"상대는 목적을 향해 자기 생각대로 밀어붙이는 사람이에요","d":"상대는 속도가 붙으면 기복이 커지고 방향이 비뚤어질 수 있어요","su":"일은 속도가 붙어 밀어붙이면 성과가 나요","sd":"무리하게 속도만 밀면 중간에 방향이 틀어져요"},"strength":{"dir":1,"psych":"자존심","k":"참음·행동과 마음 반대","u":"상대는 화와 욕망을 억누르고 참는 자리에 있어요","d":"상대는 겉 행동과 속마음이 정반대라 조용한 만큼 안에 쌓인 게 있어요","su":"일은 버티는 힘이 있는 자리라 조급하게 굴지 않으면 풀려요","sd":"참기만 하다 터지면 그동안 쌓은 것도 한 번에 무너져요"},"hermit":{"dir":-1,"psych":"부담","k":"거리·자기 세상·회피","u":"상대는 혼자만의 자리로 들어가 거리를 두고 있어요","d":"상대는 신경은 쓰면서도 말해 봐야 달라질 게 없다며 숨는 태도를 보여요","su":"일은 혼자 정리하는 시간이 필요하고 조용히 물러나 점검하는 자리예요","sd":"혼자만 판단하고 말을 끊으면 주변과 조건이 끊겨요"},"wheel":{"dir":0,"psych":"손실회피","k":"전환·주변에 휘둘림","u":"상대는 자기 뜻과 무관하게 판이 돌아가는 시점을 지나고 있어요","d":"상대는 본인 뜻대로 되지 않아 흔들리기 쉬운 자리에요","su":"일은 시기가 크게 돌아가는 자리라 준비보다 타이밍이 먼저예요","sd":"흔들리는 시기에 성급히 결정하면 그대로 휩쓸려요"},"justice":{"dir":0,"psych":"명분","k":"내 기준·손익·공정한 척","u":"상대는 공정한 척하지만 자기 기준에 유리하게 재는 사람이에요","d":"상대는 선택과 포기가 동시에 걸려서 본인에게 손해가 되면 태도를 바꿔요","su":"일은 계약과 조건 비교가 먼저라 숫자로 따져야 유리해요","sd":"자기 기준만 내세우면 계약에서 손해를 봐요"},"hanged_man":{"dir":-1,"psych":"손실회피","k":"매달림·버팀·정지","u":"상대는 놓지 못하고 스스로 매달려 있는 자리에 있어요","d":"상대는 인내가 아니라 버팀이라 피해자 자세로 굳어 있을 수 있어요","su":"일은 멈춰 있는 자리라 지금은 버티는 게 일이에요","sd":"버티기만 하며 핑계를 대면 움직일 때를 놓쳐요"},"death":{"dir":-1,"psych":"손실회피","k":"종결·정리","u":"상대는 지난 한 판이 끝나고 정리로 넘어가는 자리에 있어요","d":"상대는 미련을 붙잡기보다 여기서 닫으려는 태도라 붙들수록 힘만 빠져요","su":"일은 한 단계가 끝나는 자리라 정리하고 다음으로 넘어가야 해요","sd":"끝난 일을 붙잡고 늘어지면 새 기회까지 놓쳐요"},"temperance":{"dir":1,"psych":"부담","k":"간보기·타이밍·답답함","u":"상대는 간을 보며 타이밍을 재고 있어요","d":"상대는 끊지도 확정짓지도 못해서 기다리는 사람은 답답함이 쌓여요","su":"일은 조율과 타이밍이 맞아야 풀리고 조급하게 당기면 어긋나요","sd":"결정을 미루기만 하면 기회가 식어요"},"devil":{"dir":-1,"psych":"익숙함","k":"집착·중독·반복","u":"상대는 벗어나기 힘든 본능적 끌림에 묶여 있어요","d":"상대는 끊고 다시 잇는 반복 구조로 굳어서 떠나도 돌아오게 돼요","su":"일은 빠져나가기 어려운 반복과 습관이 걸려 있어요","sd":"한 번 빠지면 끊기 어려워서 손절 시점을 놓치면 계속 새어요"},"tower":{"dir":-1,"psych":"자존심","k":"급변·붕괴·폭발","u":"상대는 한 번에 무너지는 사건을 겪은 자리에 있어요","d":"상대는 폭발 뒤에 잠수로 이어질 수 있고 본인이 어찌할 수 없는 게 터져요","su":"일은 예고 없이 크게 흔들리는 자리라 준비해 둔 것이 무너질 수 있어요","sd":"갑작스러운 변수에 휩쓸려 판단이 무너져요"},"star":{"dir":1,"psych":"익숙함","k":"희망·이상화·기억 속 모습","u":"상대는 다시 시작하고 싶은 마음이 남아 있어요","d":"상대는 실제 모습이 아니라 기억 속 좋았던 모습을 그리워하는 마음이 섞여 있어요","su":"일은 희망이 보이는 자리지만 기억과 실제 조건을 갈라 봐야 해요","sd":"지난 성공만 떠올리며 기대하면 현실 조건을 놓쳐요"},"moon":{"dir":-1,"psych":"손실회피","k":"불안·의심·겉속 다름","u":"상대는 겉으로 다 보이지 않아 의심과 오해가 커지는 자리에 있어요","d":"상대는 자기 마음도 자기가 모르는 채 불안이 판단을 흔들어요","su":"일은 겉으로 드러난 정보만 믿기 어렵고 애매한 부분이 있어요","sd":"확인하지 않은 추측이 커지면 판단이 흔들려요"},"sun":{"dir":1,"psych":"인정욕구","k":"드러남·성공·착각","u":"상대는 숨김없이 드러내고 잘 풀리는 자리에 있어요","d":"다만 상대 관심이 없는데 본인만 착각하는 자리로 뒤집힐 수도 있어요","su":"일은 결과가 겉으로 드러나 잘 풀리고 성과가 보여요","sd":"성과가 잘 보여도 혼자 과대평가하면 빈틈이 생겨요"},"judgement":{"dir":0,"psych":"명분","k":"수동·결산·주변에 맡김","u":"상대는 스스로 결정을 내리기보다 주변 사정에 맡겨 둔 자리에 있어요","d":"상대는 먼저 결론을 내리지 않고 남의 말과 분위기에 따라 정해져요","su":"일은 결산과 평가가 나오는 자리라 결과를 정리해 다음을 정해요","sd":"남의 판단만 기다리면 결정 시기를 놓쳐요"},"world":{"dir":1,"psych":"통제","k":"완성·자기세계·마침표","u":"상대는 한 사이클을 끝내며 완성된 자리에 있어요","d":"상대는 완벽주의와 자기세계에 갇혀 문을 닫을 수 있어요","su":"일은 한 단계의 마무리가 되는 자리라 결실이 완성돼요","sd":"완벽만 고집하면 다음 단계로 넘어가지 못해요"},"ace_wands":{"dir":1,"psych":"인정욕구","k":"행동 시작·열정·추진","u":"상대는 마음이 정해지면 망설임 없이 움직이는 시작 자리에 있어요","d":"상대는 본인 마음을 모른 채 행동부터 나갈 수 있어요","su":"일은 새로 시작하는 추진력이 붙는 자리예요","sd":"확인 없이 먼저 덤비면 일이 꼬여요"},"wands_02":{"dir":0,"psych":"인정욕구","k":"계획·비교·결정 보류","u":"상대는 다음 수를 그리며 계획을 세우는 자리에 있어요","d":"상대는 비교만 하다 결정을 미뤄서 머릿속 계산만 돌고 있어요","su":"일은 선택지를 비교하며 계획을 세우는 단계예요","sd":"결정을 미루기만 하면 좋은 때를 그냥 보내요"},"wands_03":{"dir":1,"psych":"인정욕구","k":"실행 뒤 반응·전망","u":"상대는 이미 행동을 내보내고 반응을 살피는 자리에 있어요","d":"상대는 기다리는 게 수동은 아니지만 성공이 보장된 것은 아니에요","su":"일은 이미 시작한 일의 반응과 다음 전개를 보는 자리예요","sd":"결과가 늦다고 포기하면 이어 갈 타이밍을 놓쳐요"},"wands_04":{"dir":1,"psych":"인정욕구","k":"안정·경사·변화 없음","u":"상대는 잠시 자리를 잡은 안정 속에 있어요","d":"상대는 편해지면 성장이 멈출 수 있어요","su":"일은 잠시 안정된 자리라 당장 큰 변화는 없어요","sd":"편한 곳에만 머물면 성장이 멈춰요"},"wands_05":{"dir":-1,"psych":"인정욕구","k":"경쟁·구설·소모","u":"상대는 여러 의견이 부딪히는 자리에서 힘을 빼고 있어요","d":"상대는 치명적이지는 않아도 다툼에 감정이 소모돼요","su":"일은 여러 사람의 의견이 부딪혀 힘만 빠지는 자리예요","sd":"경쟁에 휩쓸려 힘만 쓰다가 정작 성과는 사라져요"},"wands_06":{"dir":1,"psych":"인정욕구","k":"인정·이미지 방어","u":"상대는 고생 끝에 인정받는 자리에 서 있어요","d":"상대는 인정 욕구가 이미지 방어와 과장으로 흘러갈 수 있어요","su":"일은 성과를 인정받는 자리라 노력이 드러나요","sd":"겉만 좋아 보이게 꾸미면 실속 없는 자랑만 남아요"},"wands_07":{"dir":0,"psych":"인정욕구","k":"방어·각오·버팀","u":"상대는 유리한 자리에서 막아내고 있어요","d":"상대는 버티고 있다는 것 자체가 이미 힘든 상황이라는 뜻이에요","su":"일은 지금 자리를 지키면 버틸 수 있지만 만만치 않아요","sd":"버티는 데만 힘을 다 쓰면 돌파할 여력이 남지 않아요"},"wands_08":{"dir":1,"psych":"인정욕구","k":"속도·소식·급전개","u":"상대는 일이 빨리 움직여 결과가 곧 드러나는 자리에 있어요","d":"상대는 속도가 빠른 만큼 이유 없이 급하게 튀면 어긋나요","su":"일은 빠르게 진행돼서 결과가 곧 드러나요","sd":"급하게만 몰아붙이면 방향이 틀어져요"},"wands_09":{"dir":0,"psych":"인정욕구","k":"지침·경계·과거 상처","u":"상대는 지쳤는데도 편히 쉬지 못하고 경계하고 있어요","d":"상대는 과거 상처 때문에 의심이 먼저 올라와요","su":"일은 지쳤는데 마무리까지 경계를 늦추지 못하는 자리예요","sd":"지친 상태로 견디면 작은 것에도 부딪혀요"},"wands_10":{"dir":-1,"psych":"인정욕구","k":"과부하·책임·내려놓지 못함","u":"상대는 책임감에 한계 이상을 떠안고 있어요","d":"상대는 혼자 다 감당하려다 지쳐서 내려놓지를 못해요","su":"일은 맡은 책임이 한계를 넘어 지치는 자리예요","sd":"다 떠안으면 결국 아무것도 못 해요"},"wands_page":{"dir":1,"psych":"인정욕구","k":"호기심·충동·미숙","u":"상대는 호기심에 몸이 먼저 움직이는 사람이에요","d":"상대는 아직 미숙하고 자기중심적인 면이 있어요","su":"일은 호기심에 먼저 부딪혀 보는 자리라 경험이 쌓여요","sd":"충동으로 움직이면 준비가 빠져 자주 흔들려요"},"wands_knight":{"dir":1,"psych":"인정욕구","k":"열정·충동·용두사미","u":"상대는 꽂히면 계획 없이 질러버리는 사람이에요","d":"상대는 열정은 세지만 끝이 약해서 용두사미로 흐르기 쉬워요","su":"일은 추진력이 세게 붙는 자리지만 마무리가 약해요","sd":"계획 없이 질러 놓고 끝을 안 챙기면 일이 흐지부지돼요"},"wands_queen":{"dir":1,"psych":"인정욕구","k":"주도권·매력·내 중심","u":"상대는 행동이 앞서고 주도권이 강한 솔직한 매력형이에요","d":"상대는 본인을 자기 방식대로 해석하고 휘두르려 들 수 있어요","su":"일은 추진력과 주도권이 강해서 앞장서서 밀어붙여요","sd":"자기 방식만 고집하면 주변과 부딪혀요"},"wands_king":{"dir":1,"psych":"인정욕구","k":"권위·자존심·주도권","u":"상대는 내 말이 법이라고 믿는 권위적인 자리에 있어요","d":"상대는 책임감은 있지만 본인을 자기 기준에 맞춰 끌고 가려 해요","su":"일은 책임자 자리에서 밀어붙이는 힘이 강한 자리예요","sd":"자기 말만 옳다고 밀면 주변의 반대에 부딪혀요"},"ace_cups":{"dir":1,"psych":"익숙함","k":"새 감정·호감·제안","u":"상대는 마음이 새로 열리는 시작 자리에 있어요","d":"상대는 고백이나 제안으로 문을 두드릴 수 있지만 시작일 뿐 확정은 아니에요","su":"일은 새 제안이 들어오는 자리라 여는 태도가 먼저예요","sd":"좋은 제안만 믿고 조건을 안 보면 나중에 발목이 잡혀요"},"cups_02":{"dir":1,"psych":"익숙함","k":"소통·화해·결속","u":"상대는 본인과 마음을 주고받으며 서로를 이해하는 자리에 있어요","d":"상대는 좋은 사이라도 짝이 안 맞으면 균형이 깨진다고 봐요","su":"일은 서로 맞춰 가는 협업이 통하는 자리예요","sd":"역할과 몫을 안 정하면 한 사람만 고생해요"},"cups_03":{"dir":1,"psych":"익숙함","k":"화합·유희·스쳐 가는 자리","u":"상대는 편하게 어울리고 스쳐 가는 자리에 있어요","d":"상대는 깊게 들어오지 않고 주변에서 새 소식이 먼저 돌기도 해요","su":"일은 여럿이 편하게 어울려 풀리는 자리라 분위기가 무기가 돼요","sd":"분위기만 좋고 실속이 없으면 일이 흐지부지돼요"},"cups_04":{"dir":-1,"psych":"익숙함","k":"무기력·권태·마음 닫힘","u":"상대는 감정이 무뎌진 자리에 들어가 있어요","d":"상대는 좋은 제안이 들어와도 받을 마음이 닫혀 있을 수 있어요","su":"일은 지쳐서 의욕이 떨어진 자리라 좋은 제안도 눈에 안 들어와요","sd":"새 기회를 무관심으로 넘기면 더 정체돼요"},"cups_05":{"dir":-1,"psych":"익숙함","k":"상실·후회·미련","u":"상대는 잃은 것에만 시선이 가 있는 자리에 있어요","d":"상대는 남은 것을 못 봐서 손에 있는 것까지 놓쳐요","su":"일은 빠져나간 몫에 눈이 가서 지금 남은 기회를 놓치는 자리예요","sd":"이미 나간 것만 붙잡으면 남은 것도 놓쳐요"},"cups_06":{"dir":1,"psych":"익숙함","k":"과거 기억·정서적 유대","u":"상대는 과거의 기억이 지금까지 남아 있는 자리에 있어요","d":"상대는 기억에 남은 것과 돌아가려는 마음이 서로 달라서 그리움과 미련을 갈라서 봐야 해요","su":"일은 예전에 해 본 방식과 경험이 다시 나오는 자리예요","sd":"옛 방식만 고집하면 지금 조건과 안 맞아요"},"cups_07":{"dir":0,"psych":"익숙함","k":"상상·착각·선택지","u":"상대는 머릿속에 가능성만 맴돌고 실행은 없는 자리에 있어요","d":"상대는 본인이 좋아한다는 착각으로 굳어 있을 수 있어요","su":"일은 머릿속 구상만 많고 실행이 없는 자리예요","sd":"계획만 세우고 손을 안 대면 기회가 지나가요"},"cups_08":{"dir":-1,"psych":"익숙함","k":"이별·정리·도피","u":"상대는 마음은 조금 남았지만 희망이 안 보여 발을 떼는 자리에 있어요","d":"상대는 남은 마음과 떠나는 행동이 같이 가는 자리에 있어요","su":"일은 아쉬움은 남지만 더는 안 된다고 판단해 옮기는 자리예요","sd":"희망이 안 보인다고 성급히 떠나면 다른 길도 놓쳐요"},"cups_09":{"dir":1,"psych":"익숙함","k":"자기만족·과시·자기보호","u":"상대는 스스로 만족하며 우위에 서 있는 자리에 있어요","d":"상대는 진짜 만족이 아니라 자기보호일 수 있어요","su":"일은 성과에 만족하고 여유가 있는 자리예요","sd":"지금 만족에 머물면 성장이 멈춰요"},"cups_10":{"dir":1,"psych":"익숙함","k":"일상까지 이어진 완성도·이상과 현실","u":"상대는 본인과 일상과 주변까지 엮인 자리에 있어요","d":"상대는 기대했던 모습과 실제가 달라서 그 괴리가 걸림돌로 남을 수 있어요","su":"일은 일상과 주변이 함께 맞물려 완성되는 자리예요","sd":"겉으로 완성돼 보여도 실제 조건 차이를 안 보면 무너져요"},"cups_page":{"dir":1,"psych":"익숙함","k":"호감·감성·어설픔","u":"상대는 감성과 상상이 풍부한 사람이에요","d":"상대는 마음이 쉽게 흔들리고 아직 준비는 덜 돼 있어요","su":"일은 감각과 아이디어는 좋지만 준비가 덜 된 자리예요","sd":"기분 따라 움직이면 맡은 일이 흔들려요"},"cups_knight":{"dir":1,"psych":"익숙함","k":"제안·고백·현실감각 없음","u":"상대는 다정하게 제안과 고백을 들고 오는 사람이에요","d":"상대는 현실감각이 떨어지고 자기애와 질투심이 강해요","su":"일은 호의적인 제안이 오는 자리지만 현실 조건이 약해요","sd":"말만 다정하고 조건이 안 맞으면 나중에 흔들려요"},"cups_queen":{"dir":0,"psych":"익숙함","k":"미련·알아주기·속을 못 꺼냄","u":"상대는 속에 미련이 남아 있고 알아주길 바라는 마음이 커요","d":"상대는 상처받을까 봐 또는 그 감정에 매몰돼서 쉽게 속을 꺼내지 못해요","su":"일은 속에 남은 아쉬움이 커서 알아주길 바라는 자리예요","sd":"서운함을 말하지 않고 쌓아 두면 일이 굳어요"},"cups_king":{"dir":0,"psych":"익숙함","k":"좋은 사람 콤플렉스·눈치·책임 회피","u":"상대는 마음 써주는 척하고 분위기를 맞추는 사람이에요","d":"상대는 정작 책임질 자리에서는 빠지고 거절 못 해 돌려 말해요","su":"일은 분위기를 맞추는 말은 잘하지만 책임질 자리에서 빠지는 자리예요","sd":"좋은 사람인 척하다 책임을 회피하면 신뢰를 잃어요"},"ace_swords":{"dir":0,"psych":"자존심","k":"결심·단호·차단","u":"상대는 마음을 칼같이 정하고 행동하는 시작 자리에 있어요","d":"상대는 단호한 만큼 날이 서면 상처를 남겨요","su":"일은 결단을 내리고 정리하는 시작 자리예요","sd":"너무 날카롭게 자르면 같이 일할 사람이 상처를 받아요"},"swords_02":{"dir":-1,"psych":"자존심","k":"회피·잠수·결정 보류","u":"상대는 보기 싫어 눈을 감고 결정을 미루고 있어요","d":"상대는 두 생각이 다 맞아 보여서 어느 것도 못 정해요","su":"일은 결정을 미루고 눈을 감고 있는 자리예요","sd":"결정을 피하면 상황이 더 꼬여요"},"swords_03":{"dir":-1,"psych":"자존심","k":"상처·배신·이별","u":"상대는 말이나 사실에 마음이 찔린 자리에 있어요","d":"상대는 진실이어서 아픈 자리라 그 상처가 아직 남아 있어요","su":"일은 말이나 사실이 문제로 찔린 자리예요","sd":"상처받은 말을 그대로 되받으면 일이 더 꼬여요"},"swords_04":{"dir":-1,"psych":"자존심","k":"휴식·정체·잠수","u":"상대는 멈춰서 숨을 돌려야 하는 자리에 있어요","d":"상대는 쉬는 게 아니라 잠수로 흘러서 생각이 안 바뀌는 상태가 돼요","su":"일은 잠시 멈춰 쉬어야 하는 자리예요","sd":"쉬는 척하며 아무것도 안 하면 흐지부지돼요"},"swords_05":{"dir":-1,"psych":"자존심","k":"승패·감정다툼·대가","u":"상대는 승패를 다투는 자리에 서 있어요","d":"상대는 이겨도 잃는 싸움이라 다툼과 대가가 커요","su":"일은 다툼을 이겨도 대가가 큰 자리예요","sd":"이기려고만 들면 같은 편과도 다투게 돼요"},"swords_06":{"dir":-1,"psych":"자존심","k":"이동·회피·마지막 애씀","u":"상대는 힘든 자리를 벗어나 조용히 옮겨가는 자리에 있어요","d":"상대는 본인만 애쓰는 마지막 시도일 수 있어요","su":"일은 힘든 곳을 벗어나 옮겨 가는 자리예요","sd":"혼자만 애써 옮기면 새 자리에서도 같은 문제가 반복돼요"},"swords_07":{"dir":-1,"psych":"자존심","k":"숨김·욕심·정당화","u":"상대는 자기에게 유리하게 상황을 만들어 가는 자리에 있어요","d":"상대는 거짓과 속임수가 섞이고 들켜도 정당화로 넘겨요","su":"일은 조건을 자기에게 유리하게 돌리는 자리예요","sd":"숨기고 넘기다 들키면 신뢰가 한 번에 무너져요"},"swords_08":{"dir":-1,"psych":"자존심","k":"두려움·생각의 감옥","u":"상대는 스스로 만든 생각에 갇혀 움직이지 못하는 자리에 있어요","d":"상대는 본인 마음을 지레짐작해 오해가 깊어질 수 있어요","su":"일은 스스로 만든 생각에 갇혀 못 움직이는 자리예요","sd":"혼자 지레짐작하고 결정을 미루면 판이 굳어요"},"swords_09":{"dir":-1,"psych":"자존심","k":"불안·의심·상상이 무너뜨림","u":"상대는 현실보다 상상을 부풀려 불안해하는 자리에 있어요","d":"상대는 상상이 커져서 판단이 무너지는 자리에 있어요","su":"일은 근거 없는 걱정이 커져 판단을 흔드는 자리예요","sd":"확인하지 않은 걱정을 키우면 일이 무너져요"},"swords_10":{"dir":-1,"psych":"자존심","k":"끝·배신·바닥","u":"상대는 한 시기가 끝나 바닥까지 내려온 자리에 있어요","d":"상대는 더 잃을 것도 없을 만큼 생각이 현실이 돼 버렸어요","su":"일은 한 시기가 끝나 바닥을 찍은 자리예요","sd":"끝난 자리에서 더 붙잡으면 손실만 불어나요"},"swords_page":{"dir":0,"psych":"자존심","k":"확인·캐묻기·살피기","u":"상대는 이게 맞나 싶어 말과 행동을 살펴보며 확인하려는 자리에 있어요","d":"상대는 확인 욕구가 커져 캐묻거나 몰래 살피는 방식으로 흘러갈 수 있어요","su":"일은 이게 맞나 싶어 내용을 대조하고 확인해 보려는 자리예요","sd":"몰래 살피거나 캐묻는 식으로 나가면 신뢰를 잃어요"},"swords_knight":{"dir":0,"psych":"자존심","k":"돌진·직설·옳음 확신","u":"상대는 결심이 서면 목표로 직진하는 사람이에요","d":"상대는 성급하고 공격적이며 자기 옳음에 확신이 강해요","su":"일은 결심을 굳히고 목표로 달려가는 자리예요","sd":"성급하게 직진하면 주변과 부딪혀요"},"swords_queen":{"dir":-1,"psych":"자존심","k":"논리·냉정·먼저 베어냄","u":"상대는 논리적이고 결론을 먼저 내리는 냉정한 사람이에요","d":"상대는 자기 기준에 안 맞으면 칼같이 잘라내요","su":"일은 논리와 기준으로 냉정하게 정리하는 자리예요","sd":"기준에 안 맞는다고 다 잘라 버리면 같이 갈 사람이 남지 않아요"},"swords_king":{"dir":-1,"psych":"자존심","k":"기준·냉철·재단","u":"상대는 옳고 그름을 스스로 정해 본인을 재단하는 냉철한 자리에 있어요","d":"상대는 관계가 옳은지 본인이 적합한지를 계속 따져요","su":"일은 기준과 옳고 그름을 따지며 판단하는 자리예요","sd":"자기 기준으로만 재단하면 협업이 굳어요"},"ace_pentacles":{"dir":1,"psych":"손실회피","k":"현실 기회·돈·조건","u":"상대는 현실적인 기회의 새 씨앗을 받은 자리에 있어요","d":"상대는 잡아야 실물이 되는 자리라 손을 놓으면 사라져요","su":"일은 새 계약과 기회의 씨앗이 들어오는 자리라 잡아야 실물이 돼요","sd":"기회를 본 뒤 미루면 실물 없이 사라져요"},"pentacles_02":{"dir":0,"psych":"손실회피","k":"저울질·균형","u":"상대는 두 가지 사이에서 균형을 맞추느라 확신이 없는 자리에 있어요","d":"상대는 어느 것도 놓지 못해 결정이 늦어져요","su":"일은 두 선택지를 저울질하며 균형을 잡는 자리예요","sd":"둘 다 쥐려다 하나도 못 잡아요"},"pentacles_03":{"dir":1,"psych":"손실회피","k":"협력·역할·운영","u":"상대는 역할을 나눠 함께 움직이는 자리에 있어요","d":"상대는 마음만 있고 함께 움직이지 않으면 진전이 없다고 봐요","su":"일은 역할 분담과 협력이 성과를 만드는 자리예요","sd":"역할이 불분명하면 같이 일해도 성과가 안 나와요"},"pentacles_04":{"dir":0,"psych":"손실회피","k":"쥐고 놓지 못함·고집","u":"상대는 가진 것을 꽉 쥐고 놓지 못하는 자리에 있어요","d":"상대는 표현 없이 쥐고만 있어서 본인은 답답함을 느껴요","su":"일은 예산과 자원을 꽉 쥐고 놓지 않는 자리예요","sd":"아끼기만 하고 쓰질 않으면 기회도 같이 묶여요"},"pentacles_05":{"dir":-1,"psych":"손실회피","k":"소외감·고립·결핍","u":"상대는 소외감과 고립감이 깊어진 자리에 있어요","d":"상대는 여력도 없고 시야도 좁아져서 거절이 두려워 손을 못 대요","su":"일은 여력이 바닥나 고립된 자리라 혼자 감당하려다 시야가 좁아져요","sd":"도움을 청하지 못하고 혼자 버티면 더 깊이 가라앉아요"},"pentacles_06":{"dir":0,"psych":"손실회피","k":"베풂·거래·주고받음","u":"상대는 주고받음이 분명해지는 자리에 있어요","d":"상대는 조건 없는 호의인지 계산인지 가려서 봐요","su":"일은 주고받는 몫이 분명해지는 자리라 조건을 확인해요","sd":"주는 만큼 받지 못하면 계산이 틀어져요"},"pentacles_07":{"dir":0,"psych":"손실회피","k":"기다림·점검·시기상조","u":"상대는 심은 것을 살피며 기다리는 자리에 있어요","d":"상대는 계속 해도 달라질까 불안해하는 상태예요","su":"일은 심어 둔 것을 점검하며 기다리는 자리예요","sd":"결과가 늦다고 중간에 손을 떼면 그동안의 몫이 날아가요"},"pentacles_08":{"dir":1,"psych":"손실회피","k":"반복·숙련·꾸준함","u":"상대는 꾸준히 해 온 일이 빛을 보는 자리에 있어요","d":"상대는 본인과의 일을 과제처럼 여길 수 있어요","su":"일은 꾸준히 해 온 일이 빛을 보는 자리예요","sd":"반복에 지쳐 형식적으로만 하면 성과가 식어요"},"pentacles_09":{"dir":1,"psych":"손실회피","k":"자립·여유·혼자서도 잘 삶","u":"상대는 혼자서도 잘 사는 자리에 있어요","d":"상대는 자립 뒤에 채워지지 않는 아쉬움과 외로움이 같이 있어요","su":"일은 혼자서도 해내는 실력과 여유가 있는 자리예요","sd":"혼자 다 해내려다 같이 나눌 몫을 놓쳐요"},"pentacles_10":{"dir":1,"psych":"손실회피","k":"기반·구조·삶의 운영","u":"상대는 이미 형성된 기반과 구조로 관계를 운영하는 자리에 있어요","d":"상대는 감정보다 가족과 생활과 체면이 선택을 좌우한다고 봐요","su":"일은 단단한 기반과 구조가 받쳐 주는 자리예요","sd":"구조에만 기대고 현실을 안 보면 틀어져요"},"pentacles_page":{"dir":0,"psych":"손실회피","k":"신중·계획·실속","u":"상대는 현실과 가치를 먼저 보며 조심스레 재는 사람이에요","d":"상대는 표현이 서툴러 마음을 보여 주는 데 느려요","su":"일은 계획을 세워 실속을 챙기는 신중한 자리예요","sd":"재기만 하고 움직이지 않으면 기회를 놓쳐요"},"pentacles_knight":{"dir":1,"psych":"손실회피","k":"성실·루틴·안정","u":"상대는 천천히 굴러가는 신중하고 성실한 사람이에요","d":"상대는 신뢰는 높지만 느려서 답답할 수 있어요","su":"일은 천천히 꾸준히 굴러가는 성실한 자리예요","sd":"느려서 기회가 지나가도 잡지 못할 수 있어요"},"pentacles_queen":{"dir":1,"psych":"손실회피","k":"현실·챙김·지켜야 한다는 불안","u":"상대는 현실에 밝고 곁을 잘 챙기는 사람이에요","d":"상대는 잃을까 봐 불안해지면 집착과 통제가 커져요","su":"일은 현실을 챙기고 자원을 굴리는 자리예요","sd":"지키려는 고집이 커져 통제로 번지면 판이 좁아져요"},"pentacles_king":{"dir":1,"psych":"손실회피","k":"풍요·실속·주도권","u":"상대는 풍요와 실속을 쥔 현실주의자예요","d":"주도권은 상대에게 있고 보호한다는 명분으로 본인 일에 간섭해 올 수 있어요","su":"일은 자원과 실속을 쥔 주도권이 강한 자리예요","sd":"보호한다는 명분으로 끼어들면 주변이 따로 움직여요"}};
+const MONEY={"fool":["새 수입이 들어올 문은 열렸지만 계획과 책임이 아직 붙지 않았어요","준비 없이 덥석 뛰어들면 초반만 좋았다가 뒤는 흐지부지돼요"],"magician":["조건을 놓고 협상하면 판이 움직여요, 제안과 설명이 실제로 통해요","말만 앞세우고 입금 조건을 미루면 신뢰가 금방 빠져요"],"high_priestess":["드러난 숫자보다 숨은 사정과 맥락을 봐야 풀려요","속내를 안 열고 판단만 하면 함께 계산할 사람이 조건을 놓쳐요"],"empress":["주고받는 몫이 넉넉하고 주변에서 들어오는 기회가 있어요","받기만 기다리며 손을 놓으면 들어온 기회도 흩어져요"],"emperor":["지금 있는 자금을 지키는 편이 유리하고 기준이 잡혀 있어요","바뀌는 걸 두려워 틀어쥐면 새 수입까지 닫혀요"],"hierophant":["절차와 서류가 먼저고 은행과 규칙이 기준이 돼요","틀에 끼워 맞추려 들면 실제 조건보다 겉치레만 남아요"],"lovers":["돈을 둘 곳도, 고를 선택지도 둘 이상이에요","조건과 책임을 안 보고 끌리는 대로만 고르면 나중에 발목이 잡혀요"],"chariot":["속도를 붙여 밀어붙이면 수입이 따라와요","무리하게 속도만 밀면 중간에 방향이 틀어져요"],"strength":["버틸 힘이 있는 자리라 조급하게 굴지 않으면 풀려요","참기만 하다 터지면 그동안 모은 돈도 한 번에 무너져요"],"hermit":["지출을 혼자 정리하는 시간이 필요하고 조용히 물러나 점검할 자리예요","혼자만 판단하고 말을 끊으면 주변과 조건이 끊겨요"],"wheel":["돈의 시기가 크게 돌아가는 자리라 준비보다 타이밍이 먼저예요","흔들리는 시기에 성급히 결정하면 그대로 휩쓸려요"],"justice":["계약과 조건 비교가 먼저라 숫자로 따져야 유리해요","자기 기준만 내세우면 계약에서 손해를 봐요"],"hanged_man":["돈이 멈춰 있는 자리라 지금은 버티는 게 먼저예요","버티기만 하며 핑계를 대면 움직일 때를 놓쳐요"],"death":["한 단계가 끝나는 자리라 정리하고 다음으로 넘어가야 해요","끝난 거래를 붙잡고 늘어지면 새 기회까지 놓쳐요"],"temperance":["들어오는 돈과 나가는 돈의 균형이 맞아야 풀려요","조급하게 당기거나 미루기만 하면 기회가 식어요"],"devil":["빠져나가기 어려운 지출 습관이 걸려 있어요","한 번 빠지면 끊기 어려워서 손절 시점을 놓치면 계속 새어요"],"tower":["예고 없이 크게 흔들리는 자리라 모아 둔 것이 깎일 수 있어요","갑작스러운 변수에 휩쓸려 판단이 무너져요"],"star":["희망이 보이는 자리지만 기억과 실제 조건을 갈라 봐야 해요","지난 성공만 떠올리며 기대하면 현실 조건을 놓쳐요"],"moon":["겉으로 드러난 숫자만 믿기 어렵고 애매한 부분이 있어요","확인하지 않은 추측이 커지면 판단이 흔들려요"],"sun":["수입이 겉으로 드러나 잘 풀리고 결실이 보여요","잘 보여도 혼자 과대평가하면 빈틈이 생겨요"],"judgement":["결산과 정산이 나오는 자리라 결과를 정리해 다음을 정해요","남의 판단만 기다리면 결정 시기를 놓쳐요"],"world":["한 단계의 마무리가 되는 자리라 결실이 완성돼요","완벽만 고집하면 다음 단계로 넘어가지 못해요"],"ace_wands":["새 수입을 여는 추진력이 붙는 자리예요","확인 없이 먼저 덤비면 돈이 꼬여요"],"wands_02":["쓸 곳과 모을 곳을 비교하며 계획을 세우는 단계예요","결정을 미루기만 하면 좋은 때를 그냥 보내요"],"wands_03":["이미 넣은 돈의 반응과 다음 수입을 보는 자리예요","결과가 늦다고 포기하면 이어 갈 타이밍을 놓쳐요"],"wands_04":["잠시 안정된 자리라 당장 큰 변화는 없어요","편한 곳에만 머물면 수입도 제자리예요"],"wands_05":["여러 사람 의견이 부딪혀 돈만 새는 자리예요","경쟁에 휩쓸려 힘만 쓰다가 정작 남는 건 없어요"],"wands_06":["번 돈을 인정받는 자리라 노력이 드러나요","겉만 좋아 보이게 꾸미면 실속 없는 자랑만 남아요"],"wands_07":["지금 잡은 돈을 지키면 버틸 수 있지만 만만치 않아요","버티는 데만 힘을 다 쓰면 돌파할 여력이 남지 않아요"],"wands_08":["돈이 빠르게 움직여 결과가 곧 드러나요","급하게만 몰아붙이면 방향이 틀어져요"],"wands_09":["지출을 마무리하지 못해 경계를 늦추지 못하는 자리예요","지친 상태로 견디면 작은 것에도 부딪혀요"],"wands_10":["감당해야 할 돈이 한계를 넘어 지치는 자리예요","다 떠안으면 결국 아무것도 못 해요"],"wands_page":["호기심에 먼저 부딪혀 보는 자리라 경험이 쌓여요","충동으로 움직이면 준비가 빠져 자주 흔들려요"],"wands_knight":["돈을 굴리는 추진력이 세게 붙지만 마무리가 약해요","계획 없이 질러 놓고 끝을 안 챙기면 돈이 흐지부지돼요"],"wands_queen":["추진력과 주도권이 강해서 앞장서서 돈을 굴려요","자기 방식만 고집하면 주변과 부딪혀요"],"wands_king":["자금을 쥔 자리에서 밀어붙이는 힘이 강해요","자기 말만 옳다고 밀면 주변의 반대에 부딪혀요"],"ace_cups":["새로운 수입 제안이 들어오는 자리라 여는 태도가 먼저예요","좋은 제안만 믿고 조건을 안 보면 나중에 발목이 잡혀요"],"cups_02":["서로 몫을 맞춰 가는 거래가 통하는 자리예요","역할과 몫을 안 정하면 한 사람만 고생해요"],"cups_03":["여럿이 모인 자리에서 돈이 풀려요, 분위기가 무기가 돼요","분위기만 좋고 실속이 없으면 돈이 흐지부지돼요"],"cups_04":["지쳐서 의욕이 떨어진 자리라 좋은 제안도 눈에 안 들어와요","새 기회를 무관심으로 넘기면 더 정체돼요"],"cups_05":["이미 나간 돈에 눈이 가서 지금 남은 기회를 놓치는 자리예요","이미 나간 것만 붙잡으면 남은 것도 놓쳐요"],"cups_06":["예전에 해 본 방식과 경험이 다시 나오는 자리예요","옛 방식만 고집하면 지금 조건과 안 맞아요"],"cups_07":["머릿속 구상만 많고 실행이 없는 자리예요","계획만 세우고 손을 안 대면 기회가 지나가요"],"cups_08":["아쉬움은 남지만 더는 안 된다고 판단해 정리하는 자리예요","희망이 안 보인다고 성급히 떠나면 다른 길도 놓쳐요"],"cups_09":["수입에 만족하고 여유가 있는 자리예요","지금 만족에 머물면 늘어나는 게 없어요"],"cups_10":["생활과 주변이 함께 맞물려 완성되는 자리예요","겉으로 완성돼 보여도 실제 조건 차이를 안 보면 무너져요"],"cups_page":["감각과 아이디어는 좋지만 준비가 덜 된 자리예요","기분 따라 움직이면 돈이 흔들려요"],"cups_knight":["호의적인 제안이 오는 자리지만 현실 조건이 약해요","말만 다정하고 조건이 안 맞으면 나중에 흔들려요"],"cups_queen":["속에 남은 아쉬움이 커서 알아주길 바라는 자리예요","서운함을 말하지 않고 쌓아 두면 돈이 굳어요"],"cups_king":["분위기를 맞추는 말은 잘하지만 책임질 자리에서 빠지는 자리예요","좋은 사람인 척하다 책임을 회피하면 신뢰를 잃어요"],"ace_swords":["지출을 결단을 내리고 정리하는 시작 자리예요","너무 날카롭게 자르면 함께 갈 사람이 상처를 받아요"],"swords_02":["결제를 미루고 눈을 감고 있는 자리예요","결정을 피하면 상황이 더 꼬여요"],"swords_03":["돈 이야기가 문제로 찔린 자리예요","상처받은 말을 그대로 되받으면 일이 더 꼬여요"],"swords_04":["잠시 지출을 멈추고 쉬어야 하는 자리예요","쉬는 척하며 아무것도 안 하면 흐지부지돼요"],"swords_05":["다툼을 이겨도 대가가 큰 자리예요","이기려고만 들면 같은 편과도 다투게 돼요"],"swords_06":["새는 곳을 벗어나 옮겨 가는 자리예요","혼자만 애써 옮기면 새 자리에서도 같은 문제가 반복돼요"],"swords_07":["조건을 자기에게 유리하게 돌리는 자리예요","숨기고 넘기다 들키면 신뢰가 한 번에 무너져요"],"swords_08":["스스로 만든 생각에 갇혀 못 움직이는 자리예요","혼자 지레짐작하고 결정을 미루면 판이 굳어요"],"swords_09":["근거 없는 걱정이 커져 판단을 흔드는 자리예요","확인하지 않은 걱정을 키우면 돈이 무너져요"],"swords_10":["한 시기가 끝나 바닥을 찍은 자리예요","끝난 자리에서 더 붙잡으면 손실만 불어나요"],"swords_page":["이게 맞나 싶어 금액과 조건을 대조하고 확인해 보려는 자리예요","몰래 살피거나 캐묻는 식으로 나가면 신뢰를 잃어요"],"swords_knight":["결심을 굳히고 목표로 달려가는 자리예요","성급하게 직진하면 주변과 부딪혀요"],"swords_queen":["논리와 기준으로 냉정하게 지출을 정리하는 자리예요","기준에 안 맞는다고 다 잘라 버리면 같이 갈 사람이 남지 않아요"],"swords_king":["기준과 옳고 그름을 따지며 지출을 판단하는 자리예요","자기 기준으로만 재단하면 함께 갈 사람이 굳어요"],"ace_pentacles":["새 계약과 수입의 씨앗이 들어오는 자리라 잡아야 실물이 돼요","기회를 본 뒤 미루면 실물 없이 사라져요"],"pentacles_02":["두 선택지를 저울질하며 균형을 잡는 자리예요","둘 다 쥐려다 하나도 못 잡아요"],"pentacles_03":["역할 분담과 협력이 수입을 만드는 자리예요","역할이 불분명하면 같이 움직여도 성과가 안 나와요"],"pentacles_04":["예산을 꽉 쥐고 놓지 않는 자리예요","아끼기만 하고 쓰질 않으면 기회도 같이 묶여요"],"pentacles_05":["여력이 바닥나 고립된 자리라 혼자 감당하려다 시야가 좁아져요","도움을 청하지 못하고 혼자 버티면 더 깊이 가라앉아요"],"pentacles_06":["주고받는 몫이 분명해지는 자리라 조건을 확인해요","주는 만큼 받지 못하면 계산이 틀어져요"],"pentacles_07":["모아 둔 돈을 점검하며 기다리는 자리예요","결과가 늦다고 중간에 손을 떼면 그동안의 몫이 날아가요"],"pentacles_08":["꾸준히 모아 온 돈이 빛을 보는 자리예요","반복에 지쳐 형식적으로만 하면 성과가 식어요"],"pentacles_09":["혼자서도 해내는 실력과 여유가 있는 자리예요","혼자 다 해내려다 같이 나눌 몫을 놓쳐요"],"pentacles_10":["단단한 기반과 구조가 받쳐 주는 자리예요","구조에만 기대고 현실을 안 보면 틀어져요"],"pentacles_page":["계획을 세워 실속을 챙기는 신중한 자리예요","재기만 하고 움직이지 않으면 기회를 놓쳐요"],"pentacles_knight":["천천히 꾸준히 모으는 성실한 자리예요","느려서 기회가 지나가도 잡지 못할 수 있어요"],"pentacles_queen":["현실을 챙기고 자금을 굴리는 자리예요","지키려는 고집이 커져 통제로 번지면 판이 좁아져요"],"pentacles_king":["자금과 실속을 쥔 주도권이 강한 자리예요","보호한다는 명분으로 끼어들면 주변이 따로 움직여요"]};
 const TOPICS=[
  {id:'contact',name:'연락운',verdict:{yes:'연락은 와요',no:'연락은 안 와요',cond:'조건이 붙을 때만 연락이 와요'}},
  {id:'reunion',name:'재회',verdict:{yes:'재회는 돼요',no:'재회는 안 돼요',cond:'조건이 붙을 때만 재회가 돼요'}},
@@ -59,17 +245,53 @@ const TAIL={
  couple:{yes:'지금 온기를 오래 이어 갈 방법이 관건이에요',cond:'지금 바꿔야 할 한 가지가 무엇인지가 관건이에요',no:'붙잡을 것과 내려놓을 것을 가르는 선이 관건이에요'},
  money:{yes:'들어온 돈을 어디에 둘지가 관건이에요',cond:'어느 숫자와 날짜를 먼저 확인할지가 관건이에요',no:'새는 지출을 어디부터 막을지가 관건이에요'},
  work:{yes:'그 자리를 어떻게 잡을지가 관건이에요',cond:'무엇을 양보하고 무엇을 지킬지가 관건이에요',no:'버틸지 옮길지를 가르는 조건이 관건이에요'}};
-const CONTACT_FORM=['고삐','시치미','첩','칼부림','탈','보쌈','구설','밀정','상사화','부싯돌'];
-const CONDITION={'참회':'사과 행동이 실제로 붙을 때만','솟대':'먼저 청할 때만','실타래':'얽힌 걸 순서대로 풀 때만','씨앗':'작은 기다림이 붙을 때만','누에고치':'숙성 시간이 지날 때만','연서':'말이 실제로 닿을 때만','중매':'직접 확인하고 만날 때만','통성명':'얼굴 트는 첫 접점까지만','사주단자':'현실 조건이 숫자로 맞을 때만','삼거리':'하나를 고를 때만','씨름':'먼저 숙일 조건이 맞을 때만','불씨':'살릴 행동이 붙을 때만'};
-const HW_CORE={"1":"공식 확정과 승인","2":"여력이 바닥난 고갈","3":"실패와 거절의 공포","4":"조건과 감시로 묶는 통제","5":"주변 소문과 체면 의식","6":"남과 비교하는 위축","7":"씻기지 않는 과거의 상처","8":"예상 밖의 큰 수확","9":"혼자 정리하고 숙성하는 시간","10":"견제와 시기심","11":"움직이지 않는 고착","12":"일방적으로 빼앗는 갑을 구조","13":"분명한 거절","14":"속내를 캐는 계산","15":"빠른 접근과 반가운 소식","16":"의사와 속도를 무시한 강압","17":"풋풋한 초기 설렘","18":"끊긴 신뢰와 명분","19":"사소한 말에서 튀는 언쟁","20":"다시 움직일 작은 불씨","21":"다른 곳으로 옮겨간 관심","22":"현실 조건을 따지는 검증","23":"하나를 고르는 선택의 기로","24":"타이밍과 인연의 선이 어긋남","25":"먼저 청해야 붙는 응답","26":"모른 척하는 책임 회피","27":"막힌 말을 꺼내는 요구","28":"순서대로 풀어야 하는 얽힘","29":"오랜 탐색 끝의 결실","30":"주도권을 놓지 않는 힘겨루기","31":"물을 주면 자라는 초기 가능성","32":"없는 신호를 보는 착각","33":"쉽게 끊어지지 않는 깊은 연결","34":"전하지 못한 말과 속내","35":"편안함과 배려","36":"현실 자금이 받쳐 주는 안정","37":"예고 없는 기습 잠적","38":"경쟁을 통과한 최종 선택","39":"공식적인 지위와 자리매김","40":"소개로 놓이는 다리","41":"사과 행동이 붙는 뉘우침","42":"1순위가 아닌 숨겨진 자리","43":"깊은 끌림과 친밀감","44":"정면충돌과 격한 언쟁","45":"본모습을 숨긴 가식","46":"첫 인사로 트이는 문","47":"목표를 정해 먼저 던지기","48":"웃음과 즐거운 분위기","49":"생활 기반을 합치는 결합","50":"되돌릴 수 없는 종결"};
-let topic=TOPICS[0], decks=null, busy=false;
+const CONSULT={
+ contact:['연락이 닿을 수 있는 자리라도, 진짜 의미 있는 연락인지 어떻게 받아야 할지는 1:1 상담에서 자세히 봐요','상대가 먼저 움직일 사람인지, 내가 언제 기다림을 끊어야 하는지도 같이 짚어 봐요'],
+ reunion:['그 사람이 행동이 없는 진짜 이유와 속마음이 궁금하면 1:1 상담에서 이어서 봐요','다시 만났을 때 예전 문제가 또 반복될지도 같이 짚어 봐요'],
+ mind:['그 마음이 호감인지 의무감인지, 언제 행동으로 드러나는지는 1:1 상담에서 자세히 봐요','상대가 어디까지 마음을 열 수 있는지, 내가 어디서 멈춰야 할지도 같이 봐요'],
+ newlove:['새 인연이 들어올 문턱이 무엇인지, 지금 스치는 사람이 오래 갈 사람인지는 1:1 상담에서 이어서 봐요','지금 정리해야 할 자리가 있는지도 같이 짚어 봐요'],
+ couple:['두 사람 사이에서 꼭 바꿔야 할 한 가지와 오래 이어 갈 방법은 1:1 상담에서 자세히 봐요','내가 양보할 것과 끝까지 지켜야 할 선도 같이 정리해 봐요'],
+ money:['어느 숫자와 날짜를 먼저 확인해야 할지, 새는 지출을 어디부터 막아야 할지는 1:1 상담에서 자세히 봐요','들어온 돈을 어디에 둘지도 같이 짚어 봐요'],
+ work:['그 자리를 잡을 조건과 시기, 무엇을 양보하고 무엇을 지킬지는 1:1 상담에서 자세히 봐요','버틸지 옮길지 가르는 기준도 같이 세워 봐요']};
+
+/* 카드 문장 첫머리의 '상대는 ' 반복을 걷어 내고, 흐릿한 '본인'을 나/자기로 풀어 준다 */
+const FIX={
+ fool:{d:['본인이','내가']},
+ empress:{u:['본인을','나를']},
+ hierophant:{d:['본인을','나를']},
+ lovers:{d:['본인보다','나보다']},
+ wheel:{d:['본인 뜻대로','자기 뜻대로']},
+ justice:{d:['본인에게','내게']},
+ tower:{d:['본인이','자기가']},
+ sun:{d:['본인만','나만']},
+ ace_wands:{d:['본인 마음을','자기 마음을']},
+ wands_queen:{d:['본인을','자기 자신을']},
+ wands_king:{d:['본인을','나를']},
+ cups_02:{u:['본인과','나와']},
+ cups_07:{d:['본인이','자기가']},
+ cups_10:{u:['본인과','나와']},
+ swords_06:{d:['본인만','자기만']},
+ swords_08:{d:['본인 마음을','자기 마음을']},
+ swords_king:{u:['본인을','나를'],d:['본인이','내가']},
+ pentacles_04:{d:['본인은','나는']},
+ pentacles_08:{d:['본인과의','나와의']},
+ pentacles_king:{d:['본인 일에','내 일에']}
+};
+
+let topic=TOPICS[0], decks=null, busy=false, step=0;
+let poolUni=[], poolHw=[], pickedUni=[], pickedHw=[];
 const KEY='hani_uni3_used_v1', LIMIT=3;
 const unlock=new URLSearchParams(location.search).get('unlock')==='hani';
+function $(id){return document.getElementById(id)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='s-'+id));window.scrollTo(0,0)}
+
 function used(){try{return Math.min(LIMIT,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){const m=document.cookie.match(/(?:^|; )hani_uni3_used_v1=(\d+)/);return m?Math.min(LIMIT,+m[1]):0}}
 function saveUsed(n){try{localStorage.setItem(KEY,String(n))}catch(e){} document.cookie=KEY+'='+n+'; Max-Age=31536000; Path=/hanitarot/uni3/; SameSite=Lax'}
-function remainText(){const left=unlock?LIMIT:LIMIT-used();document.getElementById('remain').textContent=left>0?'무료 체험 '+left+'회 남았어요':'무료 체험 3회를 다 썼어요';document.getElementById('draw').disabled=left<=0||busy}
-const chips=document.getElementById('chips');
-TOPICS.forEach(t=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=t.name;b.setAttribute('aria-pressed',t===topic?'true':'false');b.onclick=()=>{topic=t;[...chips.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')};chips.appendChild(b)});
+function remainText(){const left=unlock?LIMIT:LIMIT-used();$('remain').textContent=left>0?'무료 체험 '+left+'회 남았어요':'무료 체험 3회를 다 썼어요';$('draw').disabled=left<=0||busy}
+
+const chips=$('chips');
+TOPICS.forEach(t=>{const b=document.createElement('button');b.className='chip'+(t===topic?' on':'');b.type='button';b.innerHTML='<b>'+esc(t.name)+'</b>';b.onclick=()=>{topic=t;[...chips.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};chips.appendChild(b)});
+
 async function load(){
  if(decks)return decks;
  const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261226a',{cache:'no-store'})]);
@@ -79,26 +301,16 @@ async function load(){
  if(decks.uni.length!==78||decks.hw.length!==50)throw new Error('data');
  return decks;
 }
-function pick(arr,n){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function cleanHw(s){
  return String(s||'')
   .replace(/치유와 편안함이/g,'편안함과 배려가').replace(/치유와 편안함을/g,'편안함과 배려를').replace(/치유와 편안함/g,'편안함과 배려').replace(/치유·편안/g,'편안함·배려').replace(/치유/g,'몸과 마음이 녹아내리는 편안함')
   .replace(/연락 횟수보다 실제로 대화할 수 있는 시간대가 겹치는지 서로의 일정표를 대조하세요/g,'연락 횟수보다 실제로 시간 맞출 수 있는지부터 보세요')
+  .replace(/연락 횟수보다 실제로 대화할 수 있는 시간대가 겹치는지 확인해 보세요/g,'연락 횟수보다 실제로 시간 맞출 수 있는지부터 보세요')
   .replace(/가볍게 물들/g,'슬슬 물들').replace(/가볍게 와요/g,'부담 없이 와요').replace(/가볍게 만나/g,'편하게 만나').replace(/가볍게 반응/g,'편하게 반응').replace(/가볍게 닿/g,'슬쩍 닿').replace(/가볍게 풀려/g,'수월하게 풀려').replace(/가볍게 시작/g,'부담 없이 시작').replace(/가볍게 올라/g,'들썩 올라').replace(/가볍게/g,'편하게')
   .replace(/지켜보세요/g,'확인해 보세요').replace(/읽지 말고/g,'단정하지 말고').replace(/쪽이 훨씬/g,'편이 훨씬').replace(/쪽이라면/g,'경우라면').replace(/쪽이면/g,'경우라면').replace(/한쪽으로/g,'한쪽에').replace(/한쪽의 시간과 노동만/g,'한 사람의 시간과 노동만').replace(/먼저 챙기는 쪽이/g,'먼저 챙기는 사람이').replace(/계속 한쪽에 쏠려요/g,'계속 기울어요').replace(/몫이 한쪽에 기울면/g,'몫이 기울면')
   .replace(/\uD750\uB984/g,'전개').replace(/\uAE30\uC6B4/g,'여력').replace(/에너지/g,'기력').replace(/\./g,'');
-}
-function strength(uni,hw){
- if(hw.name==='사약')return'no';
- if(hw.name==='옥새'&&WAITE[uni[2].id].dir<0)return'cond';
- const u=WAITE[uni[1].id].dir+WAITE[uni[2].id].dir;
- const h=hw.verdict==='YES'?1:hw.verdict==='NO'?-1:0;
- if(u>0&&h>0)return'yes'; if(u<0&&h<0)return'no'; return'cond';
-}
-function roleName(s,hw){
- if(CONTACT_FORM.includes(hw.name)&&(topic.id==='contact'||topic.id==='reunion'))return'형태';
- return s==='yes'?'더해 주는 힘':s==='no'?'방해':'이유·조건';
 }
 function hasBatchim(w){
  let s=String(w==null?'':w).replace(/[\s'"’”)\]]+$/,'');
@@ -125,75 +337,344 @@ function brk(s){
  out+=esc(t.slice(last));
  return out;
 }
-function hwCore(hw){return HW_CORE[hw.num]||String(hw.keyword||'').replace(/\s*,\s*/g,' · ')}
-function verdictLine(s,hw){
- const base=topic.verdict[s], core=hwCore(hw), q="'"+core+"'";
- if(s==='cond'){
-  if(hw.verdict==='NO')return esc(base+' — 화선 보조가 가리키는 걸림돌은 '+ieyo(q));
-  if(hw.verdict==='YES')return esc(base+' — 화선 보조의 '+q+josa(q,'이/가')+' 힘을 보태지만 현재와 결과가 아직 약해요');
-  const cond=CONDITION[hw.name];
-  if(cond)return esc(base+' — '+cond+' 달라져요')+'<br>'+esc('화선 보조가 가리키는 건 '+ieyo(q));
-  return esc(base+' — 화선 보조가 가리키는 건 '+ieyo(q));
+function strength(uni,hw){
+ if(hw.name==='사약')return'no';
+ const dC=WAITE[uni[1].id].dir, dR=WAITE[uni[2].id].dir;
+ const h=hw.verdict==='YES'?1:hw.verdict==='NO'?-1:0;
+ if(dR>0)return h>0?'yes':'cond';
+ if(dR<0)return h>0?'cond':'no';
+ if(h>0)return dC>0?'yes':'cond';
+ if(h<0)return dC<0?'no':'cond';
+ return'cond';
+}
+/* 관계 주제 — 주어 '상대는'을 덜어 내고 사람 말투로 */
+function relLine(card,field){
+ let s=String((WAITE[card.id]||{})[field]||'');
+ s=s.replace(/^상대는\s+/,'').replace(/^다만\s+/,'');
+ const fx=FIX[card.id]&&FIX[card.id][field];
+ if(fx)s=s.replace(fx[0],fx[1]);
+ return s;
+}
+/* 금전·직장 — su/sd 전용 문장, 주제에 맞는 주어로 */
+function sitLine(card,field){
+ if(topic.id==='money'){
+  const m=MONEY[card.id]||[];
+  return String(m[field==='su'?0:1]||'');
  }
- if(s==='yes')return esc(base+' — 화선 보조의 '+q+josa(q,'이/가')+' 힘을 보태요');
- return esc(base+' — 화선 보조의 '+q+josa(q,'이/가')+' 발목을 잡아요');
+ return String((WAITE[card.id]||{})[field]||'').replace(/^(일은|돈은)\s/,'');
 }
-function tailLine(s,hw,resName){
- const core=hwCore(hw), q="'"+core+"'";
- const rk=resName?("결과 카드 '"+resName+"'"):'결과 카드';
- const stem=(TAIL[topic.id]||TAIL.contact)[s]||(TAIL[topic.id]||TAIL.contact).cond;
- const nudge=s==='cond'?(rk+josa(rk,'이/가')+' 실제로 붙는지 그 이유까지 1:1 상담에서 이어서 짚어요'):s==='yes'?(rk+josa(rk,'이/가')+' 언제 붙는지 1:1 상담에서 이어서 짚어요'):(rk+josa(rk,'이/가')+' 왜 막혔는지 1:1 상담에서 이어서 짚어요');
- return stem+' — 화선 보조가 가리킨 '+q+josa(q,'이/가')+' 실제로 풀리는지가 기준이에요<br>'+nudge;
+function cardLines(card,isSit){
+ const a=isSit?sitLine(card,'su'):relLine(card,'u');
+ const b=isSit?sitLine(card,'sd'):relLine(card,'d');
+ return [a,b].filter(Boolean).map(brk);
 }
-function cardBlock(w,isSit){return esc(isSit?w.su:w.u)+'<br>'+esc(isSit?w.sd:w.d)}
-function hwBlock(s,hw,isSit){
+function hwLines(hw,isSit){
  const tv=hw.trial[topic.id]||hw.trial.all||{};
  let first='';
  if(isSit){first=cleanHw((hw.universal||{})[topic.id]||'')}
  else{const m=cleanHw(hw.meaning||'');first=m?ieyo(m):''}
  let second=cleanHw(String(tv.caution||'').replace(/^[^—]{1,14}—\s*/,''));
  if(!second)second=cleanHw(hw.guide||'');
- let out='';
- if(first)out+=brk(first);
- if(second)out+=(out?'<br>':'')+brk(second);
+ const out=[];
+ if(first)out.push(brk(first));
+ if(second)out.push(brk(second));
  return out;
 }
+function sec(title,lines){
+ if(!lines||!lines.length)return '';
+ return '<div class="sec"><h4>'+esc(title)+'</h4>'+lines.map(t=>'<p>'+t+'</p>').join('')+'</div>';
+}
+function adviceLines(s,hw){
+ const trial=hw.trial[topic.id]||hw.trial.all||{};
+ let raw=s==='yes'?(trial.yes||trial.hold||''):s==='no'?(trial.no||trial.hold||''):(trial.hold||trial.yes||trial.no||'');
+ if(!raw)raw=hw.guide||'';
+ return raw?[brk(cleanHw(raw))]:[];
+}
 function composeReading(uni,hw){
- const s=strength(uni,hw), role=roleName(s,hw), trial=hw.trial[topic.id]||hw.trial.all||{};
+ const s=strength(uni,hw);
  const isSit=(topic.id==='money'||topic.id==='work');
  const pos=['원인','현재','결과'];
- const cards=uni.map((c,i)=>'<div class="card"><img src="../trial/'+esc(c.img)+'" alt="'+esc(c.name)+'"><b>'+esc(c.name)+'</b><span>'+pos[i]+'</span></div>').join('')
-  +'<div class="card"><img src="../trial/'+esc(hw.img)+'" alt="'+esc(hw.name)+'"><b>'+esc(hw.name)+'</b><span>화선 보조 · '+role+'</span></div>';
- const cause=WAITE[uni[0].id], cur=WAITE[uni[1].id], res=WAITE[uni[2].id];
- let adviceRaw=s==='yes'?(trial.yes||trial.hold||''):s==='no'?(trial.no||trial.hold||''):(trial.hold||trial.yes||trial.no||'');
- if(!adviceRaw)adviceRaw=hw.guide||'';
- const advice=brk(cleanHw(adviceRaw));
- const q=document.getElementById('question').value.trim();
- return '<div class="cards">'+cards+'</div><div class="reading">'
-  +(q?'<p class="role">'+esc(topic.name)+' · '+esc(q)+'</p>':'<p class="role">'+esc(topic.name)+'</p>')
-  +'<p class="verdict">'+verdictLine(s,hw)+'</p>'
-  +'<p><span class="role">'+pos[0]+' · '+esc(uni[0].name)+'</span><br>'+cardBlock(cause,isSit)+'</p>'
-  +'<p><span class="role">'+pos[1]+' · '+esc(uni[1].name)+'</span><br>'+cardBlock(cur,isSit)+'</p>'
-  +'<p><span class="role">'+pos[2]+' · '+esc(uni[2].name)+'</span><br>'+cardBlock(res,isSit)+'</p>'
-  +'<p><span class="role">화선 보조 · '+esc(role)+'</span><br>'+hwBlock(s,hw,isSit)+'</p>'
-  +'<p><span class="role">행동 조언</span><br>'+advice+'</p>'
-  +'<p class="tail">'+tailLine(s,hw,uni[2].name)+'</p>'
-  +'<div class="actions"><a class="kakao" href="http://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카카오톡 채널 1:1 상담</a><a class="ghost" href="../">프로필 허브로 돌아가기</a></div></div>';
+ const cards=uni.map((c,i)=>'<div class="card"><img src="../trial/'+esc(c.img)+'" alt="'+esc(c.name)+'" loading="lazy"><b>'+esc(c.name)+'</b><span>'+pos[i]+'</span></div>').join('')
+  +'<div class="card hw"><img src="../trial/'+esc(hw.img)+'" alt="'+esc(hw.name)+'" loading="lazy"><b>'+esc(hw.name)+'</b><span>화선 한 장</span></div>';
+ const q=$('question').value.trim();
+ const cons=CONSULT[topic.id]||CONSULT.contact;
+ const tail=(TAIL[topic.id]||TAIL.contact)[s]||(TAIL[topic.id]||TAIL.contact).cond;
+ return '<div class="cards">'+cards+'</div>'
+  +'<div class="ask-box'+(q?'':' solo')+'"><span class="ask-tag">'+esc(topic.name)+'</span>'+(q?'<p class="ask-q">'+esc(q)+'</p>':'')+'</div>'
+  +'<p class="verdict">'+esc(topic.verdict[s])+'</p>'
+  +'<div class="reading">'
+   +sec('원인',cardLines(uni[0],isSit))
+   +sec('현재',cardLines(uni[1],isSit))
+   +sec('결과',cardLines(uni[2],isSit))
+   +sec('화선 한 장 · '+hw.name,hwLines(hw,isSit))
+   +sec('행동 조언',adviceLines(s,hw))
+  +'</div>'
+  +'<p class="tail">'+esc(tail)+'</p>'
+  +'<div class="consult">'
+   +'<p class="consult-line">'+esc(cons[0])+'</p>'
+   +'<p class="consult-line last">'+esc(cons[1])+'</p>'
+   +'<a class="btn accent consult-btn" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카카오톡 채널 1:1 상담</a>'
+  +'</div>'
+  +'<div class="btn-row"><button class="btn ghost" id="btn-again" type="button">다시 뽑기</button><a class="btn ghost" href="../">프로필 허브</a></div>';
 }
-function render(uni,hw){
- document.getElementById('result').innerHTML=composeReading(uni,hw);
+
+/* ---------- 직접 고르기 ---------- */
+const TRAY_LABELS=['원인','현재','결과','화선'];
+function resetTray(){
+ $('tray').innerHTML=TRAY_LABELS.map((l,i)=>'<div class="slot-mini'+(i===3?' hw':'')+'"><span>'+l+'</span></div>').join('');
 }
-document.getElementById('draw').onclick=async()=>{
+function fillTray(i,card){
+ const el=$('tray').children[i]; if(!el)return;
+ el.classList.add('on');
+ el.innerHTML='<img src="../trial/'+esc(card.img)+'" alt="'+esc(card.name)+'">';
+}
+function buildGrid(pool,backImg,stepNo){
+ const g=$('pickGrid');
+ g.className='pick-grid'+(stepNo===1?' hw':'');
+ g.innerHTML=pool.map((c,i)=>'<button class="pslot" type="button" data-i="'+i+'" aria-label="뒷면 카드 '+(i+1)+'"><span class="pback"><img src="'+backImg+'" alt="" draggable="false"></span></button>').join('');
+ [...g.children].forEach(b=>{b.onclick=()=>onPick(+b.dataset.i,b)});
+}
+function setStep(n){
+ step=n;
+ if(n===0){
+  $('c-total').textContent='3'; $('c-now').textContent='0';
+  $('greet').textContent='첫 번째 카드를 골라 주세요';
+  $('pick-echo').textContent='타로카드 · 원인 카드';
+  $('hint').textContent='뒷면 카드를 하나씩 탭해서 골라요';
+  buildGrid(poolUni,'../trial/cards/back.jpg',0);
+ }else{
+  $('c-total').textContent='1'; $('c-now').textContent='0';
+  $('greet').textContent='이제 화선 오라클 카드를 한 장 골라 주세요';
+  $('pick-echo').textContent='화선오라클 · 마지막 한 장';
+  $('hint').textContent='마음이 가는 카드 한 장을 탭해요';
+  buildGrid(poolHw,'../trial/hwaseon/back.jpg',1);
+ }
+ const q=$('question').value.trim();
+ $('q-line').hidden=!q; $('q-line').textContent=q?topic.name+' · '+q:'';
+ show('pick');
+}
+function onPick(i,btn){
+ if(btn.classList.contains('taken'))return;
+ if(step===0){
+  if(pickedUni.length>=3)return;
+  const c=poolUni[i]; if(!c)return;
+  btn.classList.add('taken');
+  pickedUni.push(c);
+  fillTray(pickedUni.length-1,c);
+  $('c-now').textContent=String(pickedUni.length);
+  if(pickedUni.length<3){
+   $('greet').textContent=['첫 번째 카드를 골라 주세요','두 번째 카드를 골라 주세요','세 번째 카드를 골라 주세요'][pickedUni.length];
+   $('pick-echo').textContent='타로카드 · '+['원인','현재','결과'][pickedUni.length]+' 카드';
+  }else{
+   $('greet').textContent='세 장 다 골랐어요';
+   $('hint').textContent='이어서 화선 오라클 카드를 골라요';
+   setTimeout(()=>setStep(1),480);
+  }
+ }else{
+  const c=poolHw[i]; if(!c)return;
+  btn.classList.add('taken');
+  pickedHw.push(c);
+  fillTray(3,c);
+  $('c-now').textContent='1';
+  $('greet').textContent='카드를 펼쳤어요';
+  setTimeout(finish,520);
+ }
+}
+function finish(){
+ const uni=pickedUni.slice(0,3), hw=pickedHw[0];
+ if(uni.length<3||!hw)return;
+ $('result').innerHTML=composeReading(uni,hw);
+ const ag=$('btn-again'); if(ag)ag.onclick=again;
+ if(!unlock)saveUsed(used()+1);
+ show('result');
+ remainText();
+}
+function again(){
+ $('result').innerHTML='';
+ show('intro');
+ remainText();
+}
+$('draw').onclick=async()=>{
  if(busy||(!unlock&&used()>=LIMIT))return;
- busy=true;remainText();
+ busy=true;remainText();$('err').hidden=true;
  try{
   const d=await load();
-  const uni=pick(d.uni,3), hw=pick(d.hw,1)[0];
-  render(uni,hw);
-  if(!unlock)saveUsed(used()+1);
+  poolUni=shuffle(d.uni).slice(0,12);
+  poolHw=shuffle(d.hw).slice(0,6);
+  pickedUni=[]; pickedHw=[];
+  resetTray();
+  setStep(0);
  }catch(e){
-  document.getElementById('result').innerHTML='<p class="error">카드를 불러오지 못했어요. 잠시 뒤 다시 눌러요</p>';
+  $('err').hidden=false;
  }finally{busy=false;remainText()}
 };
+$('btn-quit').onclick=again;
 remainText();
-</script></body></html>
+</script>
+<script>
+/* 수묵 그림자 안개 — 아주 느리게 흐르는 먹빛 안개와 그림자 입자 */
+(function(){
+  "use strict";
+  var c = document.getElementById('mist');
+  if(!c || !c.getContext) return;
+  var ctx = c.getContext('2d', { alpha:true });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, DPR = 1;
+  var blobs = [], motes = [], wisps = [], spriteBlob = null, spriteMote = null, spriteDrop = null;
+  var raf = null, last = 0, t0 = 0;
+
+  function sprite(size, stops){
+    var s = document.createElement('canvas');
+    s.width = s.height = size;
+    var g = s.getContext('2d');
+    var r = size/2;
+    var rg = g.createRadialGradient(r, r, r*0.02, r, r, r);
+    stops.forEach(function(st){ rg.addColorStop(st[0], st[1]); });
+    g.fillStyle = rg;
+    g.beginPath(); g.arc(r, r, r, 0, Math.PI*2); g.fill();
+    return s;
+  }
+
+  function buildSprites(){
+    /* 부드러운 먹 안개 */
+    spriteBlob = sprite(256, [
+      [0,'rgba(233,226,211,.42)'],
+      [.28,'rgba(206,199,186,.24)'],
+      [.58,'rgba(150,146,138,.08)'],
+      [1,'rgba(120,118,112,0)']
+    ]);
+    /* 작은 그림자 입자 */
+    spriteMote = sprite(32, [
+      [0,'rgba(233,226,211,.85)'],
+      [.35,'rgba(220,213,199,.30)'],
+      [1,'rgba(200,195,185,0)']
+    ]);
+    /* 붉은 먹방울 */
+    spriteDrop = sprite(32, [
+      [0,'rgba(160,80,78,.8)'],
+      [.4,'rgba(138,63,63,.26)'],
+      [1,'rgba(120,50,50,0)']
+    ]);
+  }
+
+  function seed(){
+    blobs = [];
+    motes = [];
+    wisps = [];
+    var small = W < 480;
+    var nb = small ? 4 : 6;
+    for(var i = 0; i < nb; i++){
+      var big = i < 2;
+      blobs.push({
+        x: Math.random(),
+        y: 0.05 + Math.random()*0.9,
+        r: (big ? 0.42 : 0.26) * Math.min(W, H*0.9) * (0.8 + Math.random()*0.5),
+        sy: big ? 0.55 : 0.42,
+        a: big ? 0.40 : 0.22,
+        sp: 0.006 + Math.random()*0.008,
+        sp1: 0.05 + Math.random()*0.08,
+        amp: 0.03 + Math.random()*0.05,
+        ph: Math.random()*Math.PI*2
+      });
+    }
+    var nm = small ? 18 : 30;
+    for(var j = 0; j < nm; j++){
+      var isDrop = j % 6 === 0;
+      motes.push({
+        x: Math.random(),
+        y: Math.random(),
+        s: isDrop ? 2.2 + Math.random()*2.4 : 1 + Math.random()*2.2,
+        a: isDrop ? 0.16 + Math.random()*0.14 : 0.16 + Math.random()*0.3,
+        vx: (Math.random()*0.5 + 0.25) * (Math.random() < 0.5 ? -1 : 1),
+        vy: -(0.10 + Math.random()*0.32),
+        sway: 0.4 + Math.random()*1.2,
+        ph: Math.random()*Math.PI*2,
+        drop: isDrop
+      });
+    }
+    var nw = small ? 2 : 3;
+    for(var k = 0; k < nw; k++){
+      wisps.push({
+        x: Math.random(),
+        y: 0.1 + Math.random()*0.8,
+        w: 0.55 + Math.random()*0.45,
+        a: 0.10 + Math.random()*0.10,
+        sp: 0.005 + Math.random()*0.006,
+        ph: Math.random()*Math.PI*2
+      });
+    }
+  }
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = Math.round(W*DPR); c.height = Math.round(H*DPR);
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+    draw(0);
+  }
+
+  function draw(ms){
+    var tm = ms / 1000;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+
+    for(var i = 0; i < blobs.length; i++){
+      var b = blobs[i];
+      var x = b.x*W + Math.sin(tm*b.sp + b.ph) * b.amp * W * 2.2;
+      var y = b.y*H + Math.cos(tm*b.sp*0.72 + b.ph) * b.amp * H * 1.4;
+      var rr = b.r * (1 + 0.05*Math.sin(tm*b.sp1 + b.ph));
+      ctx.globalAlpha = b.a * (0.72 + 0.28*Math.sin(tm*b.sp1*0.8 + b.ph));
+      ctx.drawImage(spriteBlob, x - rr, y - rr*b.sy, rr*2, rr*2*b.sy);
+    }
+
+    for(var w = 0; w < wisps.length; w++){
+      var wi = wisps[w];
+      var wx = wi.x*W + Math.sin(tm*wi.sp + wi.ph) * W * 0.07;
+      var wy = wi.y*H + Math.cos(tm*wi.sp*0.8 + wi.ph) * H * 0.05;
+      var ww = wi.w * W * (1 + 0.05*Math.sin(tm*wi.sp*1.3 + wi.ph));
+      ctx.globalAlpha = wi.a * (0.45 + 0.55*Math.sin(tm*wi.sp*1.6 + wi.ph));
+      ctx.drawImage(spriteDrop, wx - ww/2, wy - ww*0.07, ww, ww*0.15);
+    }
+
+    for(var j = 0; j < motes.length; j++){
+      var m = motes[j];
+      var mx = (m.x + tm*m.vx*0.006 + Math.sin(tm*0.25*m.sway + m.ph)*0.012) % 1.15;
+      if(mx < 0) mx += 1.15;
+      var my = (m.y + tm*m.vy*0.006) % 1.1;
+      if(my < 0) my += 1.1;
+      var px = mx*W, py = my*H;
+      var size = m.s * (1 + 0.12*Math.sin(tm*0.6 + m.ph));
+      ctx.globalAlpha = m.a * (0.55 + 0.45*Math.sin(tm*0.4 + m.ph));
+      ctx.drawImage(m.drop ? spriteDrop : spriteMote, px - size*2, py - size*2, size*4, size*4);
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function loop(ms){
+    if(document.hidden){ raf = null; return; }
+    if(ms - last > 34){ draw(ms - t0); last = ms; }
+    raf = requestAnimationFrame(loop);
+  }
+
+  buildSprites();
+  resize();
+  if(!reduce){
+    t0 = performance.now();
+    raf = requestAnimationFrame(loop);
+    var rt = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){ resize(); }, 220);
+    });
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && !raf){ t0 = performance.now(); last = 0; raf = requestAnimationFrame(loop); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
