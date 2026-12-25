@@ -300,7 +300,8 @@ const TOPICS=[
  {id:'newlove',name:'새로운 연애',verdict:{yes:'새 연애는 시작돼요',no:'새 연애는 지금 시작되지 않아요',cond:'조건이 붙을 때만 새 연애가 시작돼요'}},
  {id:'couple',name:'연애 중',verdict:{yes:'관계는 이어져요',no:'관계는 이대로 이어지기 어려워요',cond:'조건이 붙을 때만 관계가 이어져요'}},
  {id:'money',name:'금전',verdict:{yes:'돈은 들어와요',no:'돈은 지금 들어오지 않아요',cond:'조건이 붙을 때만 돈이 들어와요'}},
- {id:'work',name:'직장/일',verdict:{yes:'일은 풀려요',no:'일은 지금 풀리지 않아요',cond:'조건이 붙을 때만 일이 풀려요'}}];
+ {id:'work',name:'직장/일',verdict:{yes:'일은 풀려요',no:'일은 지금 풀리지 않아요',cond:'조건이 붙을 때만 일이 풀려요'}},
+ {id:'family',name:'인간관계',verdict:{yes:'관계가 풀려요',no:'지금은 거리를 두는 편이 나아요',cond:'조건이 맞을 때만 풀려요'}}];
 const TAIL={
  contact:{yes:'연락이 온 다음에 뭐라고 답할지가 관건이에요',cond:'누가 먼저 움직여야 하는지가 관건이에요',no:'기다림을 언제 끊을지가 관건이에요'},
  reunion:{yes:'다시 만난 뒤 예전 문제가 반복될지가 관건이에요',cond:'무엇부터 손대야 다시 만날 문이 열리는지가 관건이에요',no:'미련을 어디까지 접을지가 관건이에요'},
@@ -308,7 +309,8 @@ const TAIL={
  newlove:{yes:'그 사람이 오래 갈 사람인지가 관건이에요',cond:'새 인연이 들어올 문턱이 무엇인지가 관건이에요',no:'지금 자리를 어떻게 정리할지가 관건이에요'},
  couple:{yes:'지금 온기를 오래 이어 갈 방법이 관건이에요',cond:'지금 바꿔야 할 한 가지가 무엇인지가 관건이에요',no:'붙잡을 것과 내려놓을 것을 가르는 선이 관건이에요'},
  money:{yes:'들어온 돈을 어디에 둘지가 관건이에요',cond:'어느 숫자와 날짜를 먼저 확인할지가 관건이에요',no:'새는 지출을 어디부터 막을지가 관건이에요'},
- work:{yes:'그 자리를 어떻게 잡을지가 관건이에요',cond:'무엇을 양보하고 무엇을 지킬지가 관건이에요',no:'버틸지 옮길지를 가르는 조건이 관건이에요'}};
+ work:{yes:'그 자리를 어떻게 잡을지가 관건이에요',cond:'무엇을 양보하고 무엇을 지킬지가 관건이에요',no:'버틸지 옮길지를 가르는 조건이 관건이에요'},
+ family:{yes:'관계를 어떻게 이어 갈지가 관건이에요',cond:'무엇을 바꾸면 관계가 풀리는지가 관건이에요',no:'거리를 어디서부터 둘지가 관건이에요'}};
 const CONSULT={
  contact:['연락이 닿을 수 있는 자리라도, 진짜 의미 있는 연락인지 어떻게 받아야 할지는 1:1 상담에서 자세히 봐요','상대가 먼저 움직일 사람인지, 내가 언제 기다림을 끊어야 하는지도 같이 짚어 봐요'],
  reunion:['그 사람이 행동이 없는 진짜 이유와 속마음이 궁금하면 1:1 상담에서 이어서 봐요','다시 만났을 때 예전 문제가 또 반복될지도 같이 짚어 봐요'],
@@ -316,7 +318,8 @@ const CONSULT={
  newlove:['새 인연이 들어올 문턱이 무엇인지, 지금 스치는 사람이 오래 갈 사람인지는 1:1 상담에서 이어서 봐요','지금 정리해야 할 자리가 있는지도 같이 짚어 봐요'],
  couple:['두 사람 사이에서 꼭 바꿔야 할 한 가지와 오래 이어 갈 방법은 1:1 상담에서 자세히 봐요','내가 양보할 것과 끝까지 지켜야 할 선도 같이 정리해 봐요'],
  money:['어느 숫자와 날짜를 먼저 확인해야 할지, 새는 지출을 어디부터 막아야 할지는 1:1 상담에서 자세히 봐요','들어온 돈을 어디에 둘지도 같이 짚어 봐요'],
- work:['그 자리를 잡을 조건과 시기, 무엇을 양보하고 무엇을 지킬지는 1:1 상담에서 자세히 봐요','버틸지 옮길지 가르는 기준도 같이 세워 봐요']};
+ work:['그 자리를 잡을 조건과 시기, 무엇을 양보하고 무엇을 지킬지는 1:1 상담에서 자세히 봐요','버틸지 옮길지 가르는 기준도 같이 세워 봐요'],
+ family:['계속 볼 사이인지 거리를 둘 사이인지 헷갈린다면 1:1 상담에서 같이 짚어 봐요','상대가 왜 그런 태도를 보이는지, 내가 어디서 선을 그어야 하는지도 이어서 봐요']};
 
 /* 카드 문장 첫머리의 '상대는 ' 반복을 걷어 내고, 흐릿한 '본인'을 나/자기로 풀어 준다 */
 const FIX={
@@ -411,8 +414,19 @@ function strength(uni,hw){
  if(h<0)return dC<0?'no':'cond';
  return'cond';
 }
+/* 인간관계(친구·가족·지인) — 연애 냄새가 나는 카드 문장만 관계 문맥으로 바꿔 쓴다 */
+const HUMAN={
+ empress:{u:'주변의 관심을 받고 싶은 마음이 커서 시선을 자기에게로 끌어당기는 사람이에요'},
+ lovers:{u:'친구와 가족 사이에서 누구에게 더 맞출지 재고 있어요'},
+ devil:{u:'끊기 힘든 오래된 습관이나 인연에 묶여 있어요'},
+ wands_queen:{u:'행동이 앞서고 주도권이 강한 솔직한 사람이에요'},
+ ace_cups:{d:'먼저 연락하거나 도움을 청해 문을 두드릴 수 있지만, 그 한 번으로 관계가 정해지진 않아요'},
+ cups_02:{d:'친해도 주고받는 몫이 안 맞으면 균형이 깨진다고 봐요'},
+ cups_knight:{u:'다정한 말로 먼저 다가와 호의를 건네는 사람이에요',d:'현실감각이 떨어지고 자기중심적인 면과 질투심이 강해요'}
+};
 /* 관계 주제 — 주어 '상대는'을 덜어 내고 사람 말투로 */
 function relLine(card,field){
+ if(topic.id==='family'&&HUMAN[card.id]&&HUMAN[card.id][field])return HUMAN[card.id][field];
  let s=String((WAITE[card.id]||{})[field]||'');
  s=s.replace(/^상대는\s+/,'').replace(/^다만\s+/,'');
  const fx=FIX[card.id]&&FIX[card.id][field];
@@ -435,8 +449,9 @@ function cardLines(card,isSit){
 function hwLines(hw,isSit){
  const tv=hw.trial[topic.id]||hw.trial.all||{};
  let first='';
- if(isSit){first=cleanHw((hw.universal||{})[topic.id]||'')}
+ if(isSit||topic.id==='family'){first=cleanHw((hw.universal||{})[topic.id]||'')}
  else{const m=cleanHw(hw.meaning||'');first=m?ieyo(m):''}
+ if(!first&&!isSit){const m=cleanHw(hw.meaning||'');first=m?ieyo(m):''}
  let second=cleanHw(String(tv.caution||'').replace(/^[^—]{1,14}—\s*/,''));
  if(!second)second=cleanHw(hw.guide||'');
  const out=[];
