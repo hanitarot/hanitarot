@@ -487,7 +487,7 @@
     </div>
     <!-- 체험판 → 1:1 상담 유도 -->
     <div id="consult-box" hidden>
-      <p class="consult-lead" id="consult-lead">먼저 연락해도 될지, 마음을 움직일지 — 그건 1:1 상담에서 이어서 봐드려요</p>
+      <p class="consult-lead" id="consult-lead">직접 보는 거랑 달라요</p>
       <p class="consult-note" id="consult-note">카드 한 장의 의미와 실제 상담은 달라요</p>
       <button class="btn ghost price-btn" id="btn-price" type="button">상담 가격표 보기</button>
       <a class="btn accent consult-btn" id="btn-consult" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카카오톡 채널 상담하기</a>
@@ -498,7 +498,7 @@
         <a href="https://www.threads.com/@hanitaro_t_21" target="_blank" rel="noopener noreferrer">스레드 · 타로</a>
       </div>
       <div class="trial-notice" id="trial-notice">
-        <p id="trial-next-q">먼저 연락해도 될지, 마음을 움직일지</p>
+        <p id="trial-next-q">직접 보는 거랑 달라요</p>
         <p>진짜 상담을 원하신다면 채널이나 디엠으로 연락 주세요</p>
       </div>
     </div>
@@ -2019,7 +2019,7 @@
     if(hw && window.HWASEON && HWASEON.resolveSubject) eff = HWASEON.resolveSubject(picked, q);
     var qHit = hw && !!q && eff !== 'all' &&
       !!(window.HWASEON && HWASEON.inferSubject && HWASEON.inferSubject(q) === eff);
-    var auto = qHit && !state.subjectManual;   // 질문 키워드로 자동으로 붙은 주제
+    var auto = qHit && !state.subjectManual;   // 질문 키워드로  붙은 주제
     var forced = qHit && state.subjectManual && state.subjectFromQ;   // 직접 고른 칩을 질문 기준으로 바꾼 주제
     var tag = el('ask-tag'), qe = el('ask-q');
     var showTag = hw && eff !== 'all';
@@ -2053,17 +2053,9 @@
   }
 
   /* 1:1 상담 유도 한 줄 — 지금 주제에 맞춰 '상담에서 뭘 더 짚어 주는지'를 구체적으로 */
-  function consultLead(){
-    var q = {contact:'먼저 연락해도 될지, 마음을 움직일지', reunion:'다시 만나도 되는 사람일지, 연락이 행동으로 이어질지', mind:'그 마음이 행동으로 이어질지, 먼저 연락해도 될지', newlove:'이 인연을 잡아도 될지, 상대 마음은 어떤지', couple:'이 관계를 이어가도 될지, 상대 속마음은 어떤지', money:'돈이 실제로 들어올지, 어디서 새는지', work:'옮겨도 될지, 지금 자리에서 버텨도 될지', today:'오늘 조심할 것 말고 더 봐야 할 게 뭔지'};
-    return (q[state.subject] || '다음에 뭘 봐야 할지') + ' — 그건 1:1 상담에서 카드 앞뒤까지 이어서 봐드려요';
-  }
+  function consultLead(){ return '직접 보는 거랑 달라요'; }
   /* 하단 고정 문구 — 이미 뽑은 장수에 맞춰 '한 장' 문구를 바꾼다 */
-  function consultNote(){
-    var n = (state.base && state.base.length) || 1;
-    if(n >= 3) return '카드 세 장만으로는 앞뒤가 다 안 보여요';
-    if(n === 2) return '카드 두 장의 조합과 실제 상담은 달라요';
-    return '카드 한 장의 의미와 실제 상담은 달라요';
-  }
+  function consultNote(){ return ''; }
 
   /* 시기 질문(언제쯤·몇 월·며칠·빨리…) 감지 — 질문에 시기 말이 들어가면 결과 맨 위에 카드의 시기 감각 한 줄을 띄운다 */
   function isTimingQuestion(q){
