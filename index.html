@@ -72,50 +72,40 @@
     overflow:hidden;
   }
 
-  /* ───────── hero — 달 로고와 제목만 단정하게. 첫 화면에 포스터와 카톡 버튼까지 들어오도록 짧게 ───────── */
-  .hero{
-    position:relative;text-align:center;
-    display:flex;flex-direction:column;align-items:center;
-    margin:0 -20px;padding:calc(72px + env(safe-area-inset-top)) 20px 48px;
-    background:linear-gradient(180deg,#141416 0%,#111113 62%,#0c0c0e 100%);
+  /* ───────── 포스터 — 달 로고·워드마크를 배너 위 왼쪽에 얹고, 위아래 가장자리는 어두운 그라데이션으로 배경에 녹인다 ─────────
+     IMG_3399 원본 픽셀에서 연속값 매트(루미넌스 램프)로 실루엣을 그대로 추출해
+     투명 PNG(assets/profile-silhouette.png)로 만들고 — 앞머리 잔머리 가닥 사이로 빛이 스며들도록
+     윤곽 바로 뒤에 아이보리 달빛 백라이트(alpha 0.95)를 입혔다. 안개(assets/hero-mist.png)는
+     상·하·좌우 모두 알파 0으로 페이드되어 사각 경계가 없다. */
+  .poster{position:relative;height:460px;margin:0 calc(var(--pad) * -1);z-index:0;overflow:hidden;background:var(--bg)}
+  .mist{
+    position:absolute;left:0;right:0;top:-30px;height:460px;pointer-events:none;
+    background:url("assets/hero-mist.png") center top/100% 100% no-repeat;
   }
-  .hero-logo{
-    position:relative;display:block;width:154px;height:154px;margin:0 auto;
-    animation:rise .8s cubic-bezier(.2,.8,.25,1) both;
+  .profile-side{
+    position:absolute;top:0;right:0;width:262px;z-index:1;
+    pointer-events:none;user-select:none;-webkit-user-select:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 30px,#000 92px);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.45) 30px,#000 92px);
   }
-  .hero-logo img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.60)) drop-shadow(0 0 28px rgba(236,229,213,.10))}
-  .hero-title{
-    margin:26px 0 0;font-size:20px;font-weight:600;letter-spacing:.48em;text-indent:.48em;
-    color:#f3efe6;font-family:var(--sans);
-    text-shadow:0 2px 14px rgba(0,0,0,.85);
-    animation:rise .8s .1s cubic-bezier(.2,.8,.25,1) both;
-  }
-  .hero-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:148px;margin:18px auto 0;animation:rise .8s .18s cubic-bezier(.2,.8,.25,1) both}
+  .profile-side img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+  .poster-fade{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
+  .poster-fade.top{top:0;height:118px;background:linear-gradient(180deg,#0c0c0e 0%,rgba(12,12,14,.86) 26%,rgba(12,12,14,.42) 62%,rgba(12,12,14,0) 100%)}
+  .poster-fade.bottom{bottom:0;height:140px;background:linear-gradient(180deg,rgba(12,12,14,0) 0%,rgba(12,12,14,.46) 46%,rgba(12,12,14,.9) 82%,#0c0c0e 100%)}
+  .poster-brand{position:absolute;z-index:4;left:calc(var(--pad) + 2px);top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:13px;pointer-events:none}
+  .pb-mark{display:block;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.60)) drop-shadow(0 0 28px rgba(236,229,213,.10))}
+  .pb-text{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+  .pb-name{margin:0;font-size:15.5px;font-weight:600;letter-spacing:.44em;line-height:1.2;color:#f3efe6;font-family:var(--sans);text-shadow:0 2px 14px rgba(0,0,0,.85);white-space:nowrap}
+  .hero-rule{display:flex;align-items:center;justify-content:center;gap:8px;width:86px;margin:0}
   .hero-rule span{flex:1;height:1px;background:linear-gradient(90deg,rgba(236,230,216,0),rgba(236,230,216,.30))}
   .hero-rule span:last-child{background:linear-gradient(90deg,rgba(236,230,216,.30),rgba(236,230,216,0))}
   .hero-rule i{display:block;width:4px;height:4px;background:rgba(236,230,216,.55);transform:rotate(45deg);border-radius:1px}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-  /* ───────── 포스터 — 짧은 먹번짐 안개 + 달빛 백라이트 옆선 실루엣 (첫 화면 한 프레임) ─────────
-     IMG_3399 원본 픽셀에서 연속값 매트(루미넌스 램프)로 실루엣을 그대로 추출해
-     투명 PNG(assets/profile-silhouette.png)로 만들고 — 앞머리 잔머리 가닥 사이로 빛이 스며들도록
-     윤곽 바로 뒤에 아이보리 달빛 백라이트(alpha 0.95)를 입혔다. 안개(assets/hero-mist.png)는
-     상·하·좌우 모두 알파 0으로 페이드되어 사각 경계가 없다. */
-  .poster{position:relative;height:376px;margin:0 calc(var(--pad) * -1);z-index:0}
-  .mist{
-    position:absolute;left:0;right:0;top:-15px;height:410px;pointer-events:none;
-    background:url("assets/hero-mist.png") center top/100% 100% no-repeat;
-  }
-  .poster-copy{position:absolute;left:calc(var(--pad) + 2px);top:148px;z-index:1;pointer-events:none;text-align:left}
-  .poster-hr{display:block;width:36px;height:1px;margin:0 0 14px;background:linear-gradient(90deg,rgba(236,230,216,.60),rgba(236,230,216,0))}
+  .poster-copy{position:absolute;left:calc(var(--pad) + 2px);top:240px;z-index:3;pointer-events:none;text-align:left}
+  .poster-hr{display:block;width:36px;height:1px;margin:0 0 12px;background:linear-gradient(90deg,rgba(236,230,216,.60),rgba(236,230,216,0))}
   .poster-main{margin:0;font-size:15.5px;font-weight:600;line-height:1.5;letter-spacing:.02em;color:#ebe6da;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.85)}
-  .poster-sub2{margin:9px 0 0;font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:.02em;color:#d5cfc2;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
-  .poster-s{margin:9px 0 0;font-size:12px;line-height:1.4;letter-spacing:.06em;color:#a8a296;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
-  .profile-side{
-    position:absolute;top:-59px;right:0;width:258px;z-index:1;
-    pointer-events:none;user-select:none;-webkit-user-select:none;
-  }
-  .profile-side img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+  .poster-sub2{margin:8px 0 0;font-size:12.5px;font-weight:500;line-height:1.4;letter-spacing:.02em;color:#d5cfc2;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
+  .poster-s{margin:8px 0 0;font-size:12px;line-height:1.4;letter-spacing:.06em;color:#a8a296;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.8)}
 
   /* ───────── sections ───────── */
   .hub{position:relative;z-index:1}
@@ -162,7 +152,7 @@
   .btn-cta .ico{background:rgba(254,229,0,.08);border-color:rgba(254,229,0,.24);color:#FEE500}
   .btn-cta .ico svg{width:26px;height:26px}
   .btn-cta .bt b{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.01em}
-  .btn-cta .bt small{font-size:13px;color:#9b9da5}
+  .btn-cta .bt small{font-size:13px;color:#9b9da5;line-height:1.5}
   .btn-cta .chev{color:rgba(255,255,255,.58)}
 
   /* 안내 · 가격표 미리보기 카드 */
@@ -247,8 +237,38 @@
   .sheet-ok:active{transform:scale(.985)}
   .sheet-close:focus-visible,.sheet-ok:focus-visible{outline:2px solid rgba(236,230,216,.65);outline-offset:2px}
 
+  /* 무료로 보기 — 앞 두 칸은 가로 2열, 세 번째 칸과 카톡 상담은 전체 폭 */
+  .fcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+  .fcards .fcard + .fcard{margin-top:0}
+  .fcard{flex-direction:column;align-items:stretch;justify-content:space-between;gap:9px;min-height:98px;padding:12px 13px 12px}
+  .fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .fcard .ico{flex:0 0 38px;width:38px;height:38px;border-radius:11px}
+  .fcard .ico svg{width:20px;height:20px}
+  .fcard .bt{gap:2px}
+  .fcard .bt b{font-size:14.5px;letter-spacing:-.01em}
+  .fcard .bt small{font-size:11.5px}
+  .btn-combo{margin-top:12px}
+  .cta-gap{margin-top:16px}
+  /* 접이식 하단 섹션 — 상담 안내·가격표 / 계정·SNS (기본 접힘) */
+  .acc{margin:0 0 11px}
+  .acc:last-of-type{margin-bottom:0}
+  .acc-head{list-style:none;display:flex;align-items:center;gap:11px;width:100%;min-height:56px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(236,230,216,.055),rgba(236,230,216,.025));cursor:pointer;user-select:none;-webkit-user-select:none;transition:border-color .16s ease,background .16s ease}
+  .acc-head::-webkit-details-marker{display:none}
+  .acc-head:hover{border-color:var(--line-2)}
+  .acc-head:focus-visible{outline:2px solid rgba(236,230,216,.65);outline-offset:2px}
+  .acc-dot{flex:0 0 5px;width:5px;height:5px;border-radius:1px;background:#cfc7b6;opacity:.85;transform:rotate(45deg)}
+  .acc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .acc-t b{display:block;font-size:13.5px;font-weight:600;letter-spacing:.15em;color:#cfc7b6}
+  .acc-t small{display:block;font-size:12px;color:var(--text-mute);letter-spacing:.01em}
+  .acc-chev{flex:0 0 auto;display:grid;place-items:center;color:var(--text-faint);transition:transform .22s ease}
+  .acc-chev svg{width:18px;height:18px;display:block}
+  .acc[open] .acc-head{border-color:var(--line-2)}
+  .acc[open] .acc-chev{transform:rotate(180deg)}
+  .acc-body{padding-top:11px;animation:accIn .24s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes accIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
   /* footer */
-  .foot{margin-top:28px;padding-top:20px;border-top:1px solid rgba(236,230,216,.07);text-align:center;font-size:11.5px;letter-spacing:.14em;color:#5b606a}
+  .foot{margin-top:28px;padding-top:20px;border-top:1px solid rgba(236,230,216,.07);text-align:center;font-size:11.5px;letter-spacing:.14em;color:#8d93a0}
 
   /* ───────── lightbox ───────── */
   .lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
@@ -300,13 +320,14 @@
   }
   @media (max-width:360px){
     .app{--pad:16px}
-    .hero{margin-left:-16px;margin-right:-16px;padding:calc(56px + env(safe-area-inset-top)) 16px 38px}
-    .hero-logo{width:140px;height:140px}
-    .hero-title{font-size:18px}
-    .poster{height:352px}
-    .profile-side{width:222px;top:-54px}
-    .poster-copy{top:124px}
+    .poster{height:450px}
+    .profile-side{width:232px}
+    .poster-brand{left:18px}
+    .pb-mark{width:78px;height:78px}
+    .pb-name{font-size:14.5px}
+    .poster-copy{top:232px;left:18px}
     .poster-main{font-size:14.5px}
+    #link-uni3 .bt b{font-size:14.5px;letter-spacing:-.02em}
     .btn-cta .bt small{font-size:12.4px}
     .sns-txt b{font-size:12px}
   }
@@ -315,100 +336,116 @@
 <body>
 <div class="app">
 
-  <header class="hero">
-    <div class="hero-logo"><img src="logo-mark.png" alt="하니타로 로고" width="512" height="512"></div>
-    <h1 class="hero-title">하니타로</h1>
-    <div class="hero-rule" aria-hidden="true"><span></span><i></i><span></span></div>
-  </header>
-
   <section class="poster" aria-label="달빛 안개 위 하니타로 실루엣">
     <div class="mist" aria-hidden="true"></div>
+    <div class="profile-side">
+      <img src="assets/profile-silhouette.png" alt="빛을 등진 하니타로 상담사의 옆선 실루엣" width="640" height="987" draggable="false">
+    </div>
+    <header class="poster-brand">
+      <img class="pb-mark" src="logo-mark.png" alt="하니타로 로고" width="512" height="512">
+      <div class="pb-text">
+        <h1 class="pb-name">하니타로</h1>
+        <div class="hero-rule" aria-hidden="true"><span></span><i></i><span></span></div>
+      </div>
+    </header>
     <div class="poster-copy">
       <span class="poster-hr" aria-hidden="true"></span>
       <p class="poster-main">말보다 숨겨진 성향과<br>심리를 봅니다</p>
       <p class="poster-sub2">위로보다 현실을 짚어 드려요</p>
       <p class="poster-s">24시간 문의</p>
     </div>
-    <div class="profile-side">
-      <img src="assets/profile-silhouette.png" alt="빛을 등진 하니타로 상담사의 옆선 실루엣" width="640" height="987" draggable="false">
-    </div>
+    <div class="poster-fade top" aria-hidden="true"></div>
+    <div class="poster-fade bottom" aria-hidden="true"></div>
   </section>
 
   <main class="hub">
 
     <section class="sec" aria-labelledby="sec-free">
       <div class="sec-head"><h2 id="sec-free">타로 · 화선 무료로 보기</h2><span class="line" aria-hidden="true"></span></div>
-      <a class="btn" id="link-today" href="./trial/?subject=today&amp;ref=linkhub">
-        <span class="ico" aria-hidden="true">
+      <div class="fcards">
+        <a class="btn fcard" id="link-today" href="./trial/?subject=today&amp;ref=linkhub">
+          <span class="fc-top">
+            <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 14.6A7.8 7.8 0 0 1 9.4 4.8a7.9 7.9 0 1 0 9.8 9.8Z"/><path d="M17.2 4.2v2.4M16 5.4h2.4"/></svg>
         </span>
-        <span class="bt"><b>오늘의 운세</b><small>오늘 하루 화선 확인</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-      </a>
-      <a class="btn" id="link-trial" href="./trial/?ref=linkhub">
-        <span class="ico" aria-hidden="true">
+          </span>
+          <span class="bt"><b>오늘의 운세</b><small>오늘 하루 화선 확인</small></span>
+        </a>
+        <a class="btn fcard" id="link-trial" href="./trial/?ref=linkhub">
+          <span class="fc-top">
+            <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.8h7.2L18.5 8.6v10.4a1.2 1.2 0 0 1-1.2 1.2H6.5a1.2 1.2 0 0 1-1.2-1.2V5a1.2 1.2 0 0 1 1.2-1.2Z"/><path d="M13.5 3.9v4.8h4.8"/><path d="M12 11.4v5.2M9.4 14h5.2"/></svg>
         </span>
-        <span class="bt"><b>화선 오라클 1장 무료 체험</b><small>고민 한 가지</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-      </a>
-      <a class="btn" id="link-uni3" href="./uni3/?ref=linkhub">
+          </span>
+          <span class="bt"><b>화선 오라클 1장</b><small>무료 체험 · 고민 한 가지</small></span>
+        </a>
+      </div>
+      <a class="btn btn-combo" id="link-uni3" href="./uni3/?ref=linkhub">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 3.6c.5 4.2 2.3 6 6.5 6.5-4.2.5-6 2.3-6.5 6.5-.5-4.2-2.3-6-6.5-6.5 4.2-.5 6-2.3 6.5-6.5Z"/><path d="M18.4 14.8c.22 1.5.85 2.13 2.35 2.35-1.5.22-2.13.85-2.35 2.35-.22-1.5-.85-2.13-2.35-2.35 1.5-.22 2.13-.85 2.35-2.35Z"/></svg>
         </span>
-        <span class="bt"><b>타로카드 3 + 화선오라클 1장</b><small>조금 더 자세한 · 무료 총 3회</small></span>
+        <span class="bt"><b>타로카드 3 + 화선 오라클 1장</b><small>조금 더 자세한 · 무료 총 3회</small></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </a>
-    </section>
-
-    <section class="sec" aria-labelledby="sec-consult">
-      <div class="sec-head"><h2 id="sec-consult">상담 문의</h2><span class="line" aria-hidden="true"></span></div>
-      <a class="btn btn-cta" id="link-kakao" href="http://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">
-        <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path fill="#FEE500" d="M12 3.3c-5.5 0-9.9 3.48-9.9 7.77 0 2.69 1.8 5.05 4.52 6.5l-1.05 3.6c-.09.32.27.58.56.42l4.23-2.6c.53.08 1.08.11 1.64.11 5.5 0 9.9-3.48 9.9-7.77S17.5 3.3 12 3.3Z"/><circle cx="7.85" cy="11.05" r="1.18" fill="#191919"/><circle cx="12" cy="11.05" r="1.18" fill="#191919"/><circle cx="16.15" cy="11.05" r="1.18" fill="#191919"/></svg>
-        </span>
-        <span class="bt"><b>카카오톡 채널 상담하기</b><small>카톡채널 “하니타로” 검색 · 24시간 접수</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-      </a>
-    </section>
-
-    <section class="sec" aria-labelledby="sec-guide">
-      <div class="sec-head"><h2 id="sec-guide">안내 · 가격표</h2><span class="line" aria-hidden="true"></span></div>
-      <div class="btn btn-guide">
-        <button class="guide-head" id="open-notice" type="button" aria-haspopup="dialog" aria-controls="lightbox">
-          <span class="bt"><b>상담 안내 · 자격 · 가격표</b><small>진행 방식 · 타로 수강 · 상담 비용 미리보기</small></span>
+      <div class="cta-gap">
+        <a class="btn btn-cta" id="link-kakao" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#FEE500" d="M12 3.3c-5.5 0-9.9 3.48-9.9 7.77 0 2.69 1.8 5.05 4.52 6.5l-1.05 3.6c-.09.32.27.58.56.42l4.23-2.6c.53.08 1.08.11 1.64.11 5.5 0 9.9-3.48 9.9-7.77S17.5 3.3 12 3.3Z"/><circle cx="7.85" cy="11.05" r="1.18" fill="#191919"/><circle cx="12" cy="11.05" r="1.18" fill="#191919"/><circle cx="16.15" cy="11.05" r="1.18" fill="#191919"/></svg>
+          </span>
+          <span class="bt"><b>카카오톡 채널 상담하기</b><small>카톡채널 “하니타로” 검색<br>24시간 접수</small></span>
           <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-        </button>
-        <div class="guide-thumbs">
-          <button class="guide-thumb" type="button" data-slide="0" aria-label="상담 안내 1장 크게 보기"><img src="assets/counseling-1.jpg" alt="" width="1254" height="1254" draggable="false"></button>
-          <button class="guide-thumb" type="button" data-slide="1" aria-label="상담 안내 2장 · 타로 수강 크게 보기"><img src="assets/counseling-2.jpg" alt="" width="1254" height="1254" draggable="false"></button>
-          <button class="guide-thumb" type="button" data-slide="2" aria-label="가격표 크게 보기"><img src="assets/menu.jpg" alt="" width="1254" height="1254" draggable="false"></button>
+        </a>
+      </div>
+    </section>
+
+    <details class="acc" id="acc-guide">
+      <summary class="acc-head">
+        <span class="acc-dot" aria-hidden="true"></span>
+        <span class="acc-t"><b id="sec-guide">상담 안내 · 가격표</b><small>비용 · 진행 방식</small></span>
+        <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="acc-body">
+        <div class="btn btn-guide">
+          <button class="guide-head" id="open-notice" type="button" aria-haspopup="dialog" aria-controls="lightbox">
+            <span class="bt"><b>상담 안내 · 자격 · 가격표</b><small>진행 방식 · 타로 수강 · 상담 비용 미리보기</small></span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+          </button>
+          <div class="guide-thumbs">
+            <button class="guide-thumb" type="button" data-slide="0" aria-label="상담 안내 1장 크게 보기"><img src="assets/counseling-1.jpg" alt="" width="1254" height="1254" draggable="false"></button>
+            <button class="guide-thumb" type="button" data-slide="1" aria-label="상담 안내 2장 · 타로 수강 크게 보기"><img src="assets/counseling-2.jpg" alt="" width="1254" height="1254" draggable="false"></button>
+            <button class="guide-thumb" type="button" data-slide="2" aria-label="가격표 크게 보기"><img src="assets/menu.jpg" alt="" width="1254" height="1254" draggable="false"></button>
+          </div>
         </div>
       </div>
-    </section>
+    </details>
 
-
-    <section class="sec" aria-labelledby="sec-sns">
-      <div class="sec-head"><h2 id="sec-sns">SNS · 후기</h2><span class="line" aria-hidden="true"></span></div>
-      <div class="sns-grid">
-        <a class="sns" href="https://www.instagram.com/lhan21_h/" target="_blank" rel="noopener noreferrer">
-          <span class="sns-ico sns-ico-ig" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig-grad-1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#ig-grad-1)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
-          <span class="sns-txt"><b>인스타 · 개인</b><small>@lhan21_h</small></span>
-        </a>
-        <a class="sns" href="https://www.instagram.com/hanitaro_t_21/" target="_blank" rel="noopener noreferrer">
-          <span class="sns-ico sns-ico-ig" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig-grad-2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#ig-grad-2)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
-          <span class="sns-txt"><b>인스타 · 타로후기</b><small>@hanitaro_t_21</small></span>
-        </a>
-        <a class="sns" href="https://www.threads.com/@lhan21_h" target="_blank" rel="noopener noreferrer">
-          <span class="sns-ico sns-ico-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></span>
-          <span class="sns-txt"><b>스레드 · 개인</b><small>@lhan21_h</small></span>
-        </a>
-        <a class="sns" href="https://www.threads.com/@hanitaro_t_21" target="_blank" rel="noopener noreferrer">
-          <span class="sns-ico sns-ico-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></span>
-          <span class="sns-txt"><b>스레드 · 타로</b><small>@hanitaro_t_21</small></span>
-        </a>
+    <details class="acc" id="acc-sns">
+      <summary class="acc-head">
+        <span class="acc-dot" aria-hidden="true"></span>
+        <span class="acc-t"><b id="sec-sns">계정 · SNS</b><small>인스타 · 스레드</small></span>
+        <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="acc-body">
+        <div class="sns-grid">
+          <a class="sns" href="https://www.instagram.com/lhan21_h/" target="_blank" rel="noopener noreferrer">
+            <span class="sns-ico sns-ico-ig" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig-grad-1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#ig-grad-1)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+            <span class="sns-txt"><b>인스타 · 개인</b><small>@lhan21_h</small></span>
+          </a>
+          <a class="sns" href="https://www.instagram.com/hanitaro_t_21/" target="_blank" rel="noopener noreferrer">
+            <span class="sns-ico sns-ico-ig" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig-grad-2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#ig-grad-2)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>
+            <span class="sns-txt"><b>인스타 · 타로후기</b><small>@hanitaro_t_21</small></span>
+          </a>
+          <a class="sns" href="https://www.threads.com/@lhan21_h" target="_blank" rel="noopener noreferrer">
+            <span class="sns-ico sns-ico-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></span>
+            <span class="sns-txt"><b>스레드 · 개인</b><small>@lhan21_h</small></span>
+          </a>
+          <a class="sns" href="https://www.threads.com/@hanitaro_t_21" target="_blank" rel="noopener noreferrer">
+            <span class="sns-ico sns-ico-th" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></span>
+            <span class="sns-txt"><b>스레드 · 타로</b><small>@hanitaro_t_21</small></span>
+          </a>
+        </div>
       </div>
-    </section>
+    </details>
 
     <section class="sec install-wrap" id="install-wrap" aria-label="앱 설치" hidden>
       <button class="install-row" id="btn-install" type="button" aria-haspopup="dialog">
