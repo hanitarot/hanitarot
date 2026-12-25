@@ -113,15 +113,69 @@
     border-left:1px solid rgba(138,63,63,.6);padding:2px 0 2px 12px;margin:12px 0 4px;
   }
   .pick-echo{font-family:var(--serif);font-size:11.5px;line-height:1.6;color:rgba(233,226,211,.6);letter-spacing:.04em;margin:0 0 14px}
-  .pick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .pick-grid.hw{grid-template-columns:repeat(3,1fr);gap:12px;max-width:340px;margin:0 auto}
-  .pslot{appearance:none;padding:0;border:0;background:none;cursor:pointer;border-radius:7px;transition:transform .2s ease,opacity .3s ease;display:block;width:100%}
-  .pslot .pback{display:block;border-radius:7px;overflow:hidden;line-height:0;
-    box-shadow:0 0 0 1px rgba(233,226,211,.45),0 10px 24px -12px rgba(0,0,0,.95)}
-  .pslot img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;filter:brightness(1.06) contrast(1.04)}
-  .pslot:active .pback{transform:translateY(-4px) scale(1.02)}
-  .pslot.taken{opacity:0;transform:translateY(-14px) scale(.86);pointer-events:none}
-  .hint{text-align:center;font-size:11.5px;letter-spacing:.05em;color:rgba(233,226,211,.42);margin:14px 0 0}
+  /* 가로 스와이프 카드 스프레드 — trial/index.html과 같은 겹침 슬라이드 */
+  .spread-outer{position:relative;margin:12px -20px 0}
+  .spread-wrap{
+    position:relative;padding:32px 0 16px;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+    touch-action:pan-x pan-y;
+    scrollbar-width:none;-ms-overflow-style:none;
+    cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  }
+  .spread-wrap::-webkit-scrollbar{display:none;width:0;height:0}
+  .spread-wrap.dragging{cursor:grabbing}
+  .spread-fade{position:absolute;top:0;bottom:0;width:26px;z-index:55;pointer-events:none}
+  .spread-fade.l{left:0;background:linear-gradient(90deg,#0a0b0d 0,rgba(10,11,13,.86) 8px,rgba(10,11,13,0) 100%)}
+  .spread-fade.r{right:0;background:linear-gradient(270deg,#0a0b0d 0,rgba(10,11,13,.86) 8px,rgba(10,11,13,0) 100%)}
+  .spread{position:relative;height:1px}
+  .spread.reflowing .slot{transition:left .22s cubic-bezier(.2,.8,.3,1), transform .22s cubic-bezier(.2,.8,.3,1)}
+  .slot{position:absolute;left:0;top:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cardback{
+    position:relative;width:100%;height:100%;border-radius:6.5%/4.4%;overflow:hidden;
+    background:#efe6d2;
+    box-shadow:0 0 0 1px rgba(233,226,211,.55), 0 0 16px -2px rgba(233,226,211,.28), 0 2px 5px rgba(0,0,0,.55), 0 14px 28px -12px rgba(0,0,0,.95);
+    transition:transform .22s cubic-bezier(.2,.8,.3,1), box-shadow .22s, opacity .3s;
+  }
+  .cardback::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.32), inset 0 0 12px rgba(255,255,255,.06);
+  }
+  .cardback img{
+    display:block;width:100%;height:100%;max-width:none;max-height:none;
+    object-fit:cover;object-position:center;border-radius:inherit;
+    filter:brightness(1.08) contrast(1.07) saturate(1.04);
+    pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+  }
+  .slot:hover{z-index:900 !important}
+  .slot:hover .cardback{
+    transform:translateY(-13px) scale(1.02);
+    box-shadow:0 0 0 1px rgba(233,226,211,.68), 0 0 18px -2px rgba(233,226,211,.32), 0 2px 4px rgba(0,0,0,.5), 0 22px 34px -16px rgba(0,0,0,.95);
+  }
+  @media (hover:none){
+    .slot:active .cardback{transform:translateY(-9px) scale(1.01);box-shadow:0 0 0 1px rgba(233,226,211,.55), 0 0 16px -2px rgba(233,226,211,.28), 0 2px 4px rgba(0,0,0,.5), 0 18px 30px -14px rgba(0,0,0,.95)}
+  }
+  .slot.taken{pointer-events:none}
+  .slot.taken .cardback{opacity:0;transform:translateY(-20px) scale(.86)}
+  .slot.pass .cardback{transform:translateY(-10px) scale(1.028);transition:transform .12s ease-out, box-shadow .12s ease-out;box-shadow:0 0 0 1px rgba(233,226,211,.6), 0 0 18px -2px rgba(233,226,211,.3), 0 2px 4px rgba(0,0,0,.5), 0 24px 34px -16px rgba(0,0,0,.98)}
+  .edge{
+    position:absolute;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;z-index:56;
+    display:flex;align-items:center;justify-content:center;padding:0;
+    border:1px solid rgba(233,226,211,.2);background:rgba(11,12,14,.62);color:rgba(233,226,211,.78);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;
+    opacity:0;transform:scale(.9);pointer-events:none;transition:opacity .25s,transform .25s;
+    box-shadow:0 6px 16px -8px rgba(0,0,0,.9);
+  }
+  .edge.show{opacity:1;transform:none;pointer-events:auto}
+  .edge svg{width:18px;height:18px;max-width:18px;max-height:18px}
+  .edge-l{left:6px}
+  .edge-r{right:6px}
+  .spread-ind{display:flex;align-items:center;gap:11px;margin:3px 24px 0;transition:opacity .3s}
+  .ind-num{font-family:var(--serif);font-size:10.5px;font-weight:500;letter-spacing:.06em;color:rgba(233,226,211,.4);white-space:nowrap;min-width:44px}
+  .spread-bar{position:relative;height:16px;flex:1;cursor:pointer;transition:opacity .3s}
+  .spread-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(233,226,211,.09)}
+  .spread-bar i{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;width:30%;border-radius:2px;background:rgba(233,226,211,.45)}
+  .hint{text-align:center;font-size:11.5px;letter-spacing:.05em;color:rgba(233,226,211,.46);margin:13px 0 0}
+  .hint .arw{color:rgba(180,110,110,.95);font-size:12.5px}
   .tray{display:flex;justify-content:center;gap:10px;margin-top:20px;min-height:84px;align-items:center}
   .slot-mini{width:56px;height:84px;border-radius:6px;border:1px dashed rgba(233,226,211,.22);
     display:flex;align-items:center;justify-content:center;font-size:10.5px;letter-spacing:.06em;color:rgba(233,226,211,.32);
@@ -211,11 +265,21 @@
       <div class="greet" id="greet">첫 번째 카드를 골라 주세요</div>
       <div class="counter"><b id="c-now">0</b>/<span id="c-total">3</span></div>
     </div>
-    <p class="pick-echo" id="pick-echo">유니 타로 · 원인 카드</p>
+    <p class="pick-echo" id="pick-echo">타로카드 · 원인 카드</p>
     <p class="question" id="q-line" hidden></p>
-    <div class="pick-grid" id="pickGrid"></div>
+    <div class="spread-outer">
+      <div class="spread-wrap" id="spreadWrap"><div class="spread" id="spread"></div></div>
+      <div class="spread-fade l" aria-hidden="true"></div>
+      <div class="spread-fade r" aria-hidden="true"></div>
+      <button class="edge edge-l" id="edgeL" type="button" aria-label="왼쪽 카드 보기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="edge edge-r" id="edgeR" type="button" aria-label="오른쪽 카드 보기"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="spread-ind" id="spreadInd">
+      <span class="ind-num" id="indNum">1 / 78</span>
+      <div class="spread-bar" id="spreadBarBox"><i id="spreadBar"></i></div>
+    </div>
+    <p class="hint" id="hint"><span class="arw">&#8596;</span> 좌우로 밀어 카드를 고르고, 고를 카드를 탭해요</p>
     <div class="tray" id="tray"></div>
-    <p class="hint" id="hint">뒷면 카드를 하나씩 탭해서 골라요</p>
     <div class="btn-row"><button class="btn ghost" id="btn-quit" type="button">처음으로 돌아가기</button></div>
   </section>
 
@@ -418,68 +482,347 @@ function composeReading(uni,hw){
   +'<div class="btn-row"><button class="btn ghost" id="btn-again" type="button">다시 뽑기</button><a class="btn ghost" href="../">프로필 허브</a></div>';
 }
 
-/* ---------- 직접 고르기 ---------- */
+/* ---------- 직접 고르기 (가로 스와이프 스프레드 · trial과 같은 손맛) ---------- */
 const TRAY_LABELS=['원인','현재','결과','화선'];
 function resetTray(){
- $('tray').innerHTML=TRAY_LABELS.map((l,i)=>'<div class="slot-mini'+(i===3?' hw':'')+'"><span>'+l+'</span></div>').join('');
+ $('tray').innerHTML=TRAY_LABELS.map((l,i)=>'<div class="slot-mini"><span>'+l+'</span></div>').join('');
 }
 function fillTray(i,card){
  const el=$('tray').children[i]; if(!el)return;
  el.classList.add('on');
  el.innerHTML='<img src="../trial/'+esc(card.img)+'" alt="'+esc(card.name)+'">';
 }
-function buildGrid(pool,backImg,stepNo){
- const g=$('pickGrid');
- g.className='pick-grid'+(stepNo===1?' hw':'');
- g.innerHTML=pool.map((c,i)=>'<button class="pslot" type="button" data-i="'+i+'" aria-label="뒷면 카드 '+(i+1)+'"><span class="pback"><img src="'+backImg+'" alt="" draggable="false"></span></button>').join('');
- [...g.children].forEach(b=>{b.onclick=()=>onPick(+b.dataset.i,b)});
+function renderTray(){
+ resetTray();
+ for(let i=0;i<pickedUni.length;i++)fillTray(i,pickedUni[i]);
+ if(pickedHw.length)fillTray(3,pickedHw[0]);
+}
+
+var spreadBox=$('spread'), wrap=$('spreadWrap');
+var SP={cardW:0,cardH:0,step:0,pad:0,drop:0,trackW:0,view:0};
+var PK={deck:'tarot',cards:[],taken:[]};
+function backUrl(){return PK.deck==='hwaseon'?'../trial/hwaseon/back.jpg':'../trial/cards/back.jpg'}
+function liveCount(){return Math.max(0,PK.cards.length-PK.taken.length)}
+function isTaken(i){return PK.taken.indexOf(i)>=0}
+function liveSlot(rank){
+ const kids=spreadBox.children; let k=0;
+ for(let i=0;i<kids.length;i++){ if(isTaken(i))continue; if(k===rank)return kids[i]; k++; }
+ return null;
+}
+function buildSpread(){
+ stopSnapAnim(); interruptedSnap=false; clearTimeout(snapTimer);
+ spreadBox.innerHTML=''; spreadBox.classList.remove('reflowing');
+ const n=PK.cards.length;
+ if(!n){spreadBox.style.width='100%';spreadBox.style.height='0px';return}
+ const view=wrap.clientWidth||360;
+ const cardW=Math.round(Math.max(120,Math.min(136,view*0.335)));
+ const cardH=Math.round(cardW*1.62);
+ const hwa=PK.deck==='hwaseon';
+ const step=Math.round(hwa?Math.max(38,Math.min(46,cardW*0.34)):Math.max(32,Math.min(38,cardW*0.27)));
+ const pad=Math.max(18,(view-cardW)/2);
+ const drop=Math.max(20,Math.min(36,cardW*0.26));
+ SP={cardW:cardW,cardH:cardH,step:step,pad:pad,drop:drop,trackW:0,view:view};
+ spreadBox.style.height=(cardH+drop+6)+'px';
+ for(let i=0;i<n;i++){
+  const s=document.createElement('div'); s.className='slot'; s.dataset.i=i;
+  s.style.width=cardW+'px'; s.style.height=cardH+'px';
+  const back=document.createElement('div'); back.className='cardback';
+  const bimg=document.createElement('img'); bimg.src=backUrl(); bimg.alt=''; bimg.draggable=false; bimg.setAttribute('aria-hidden','true');
+  back.appendChild(bimg); s.appendChild(back); spreadBox.appendChild(s);
+ }
+ PK.taken.forEach(function(k){const s=spreadBox.children[k]; if(s){s.classList.add('taken'); s.style.visibility='hidden';}});
+ reflowSpread(null,true);
+ void wrap.scrollWidth;
+ const mid=Math.max(0,Math.min(Math.max(0,liveCount()-1),Math.floor((liveCount()-1)/2)));
+ progScroll=true;
+ wrap.scrollLeft=snapLeftFor(mid);
+ if(progEndTimer)clearTimeout(progEndTimer);
+ progEndTimer=setTimeout(function(){progScroll=false;progEndTimer=null;},80);
+ lastCenter=0;
+ syncSpread(true);
+}
+var reflowTimer=null, reflowUntil=0, centerLiftPending=false;
+function reflowSpread(op,silent){
+ if(!SP.step||!SP.cardW)return;
+ const n=PK.cards.length;
+ const m=liveCount();
+ const kids=spreadBox.children;
+ let shift=0;
+ if(op&&m>0){
+  const mBefore=m+1;
+  let r0=Math.round((wrap.scrollLeft+SP.view/2-SP.pad-SP.cardW/2)/SP.step);
+  r0=Math.max(0,Math.min(mBefore-1,r0));
+  if(op.rank<r0)shift=-SP.step;
+ }
+ if(op&&!silent){
+  spreadBox.classList.add('reflowing');
+  clearTimeout(reflowTimer);
+  reflowTimer=setTimeout(function(){spreadBox.classList.remove('reflowing');},280);
+  reflowUntil=performance.now()+250;
+  centerLiftPending=!!op.center;
+ }
+ let j=0;
+ for(let i=0;i<n;i++){
+  const s=kids[i];
+  if(!s||isTaken(i))continue;
+  const tt=m>1?(j-(m-1)/2)/((m-1)/2):0;
+  s.style.left=(SP.pad+j*SP.step).toFixed(1)+'px';
+  s.style.transform='translate(0,'+(SP.drop*tt*tt).toFixed(1)+'px) rotate('+(5.2*tt).toFixed(2)+'deg)';
+  s.style.zIndex=String(j+1);
+  j++;
+ }
+ const live=Math.max(1,m);
+ SP.trackW=Math.round(SP.pad*2+SP.cardW+(live-1)*SP.step);
+ spreadBox.style.width=SP.trackW+'px';
+ const max=Math.max(0,SP.trackW-SP.view);
+ const target=Math.max(0,Math.min(max,wrap.scrollLeft+shift));
+ if(op&&!silent&&shift&&Math.abs(target-wrap.scrollLeft)>0.5){
+  animateScroll(target,220);
+ }else{
+  if(wrap.scrollLeft>max)wrap.scrollLeft=max;
+  if(wrap.scrollLeft<0)wrap.scrollLeft=0;
+  syncSpread(true);
+  if(op&&!silent&&centerLiftPending){
+   centerLiftPending=false;
+   passLift(centerIndex()-1);
+  }
+ }
+}
+function centerIndex(){
+ const m=liveCount();
+ if(!SP.step||!m)return 1;
+ const i=Math.round((wrap.scrollLeft+SP.view/2-SP.pad-SP.cardW/2)/SP.step);
+ return Math.max(1,Math.min(m,i+1));
+}
+function centerOrigIndex(){
+ const rank=centerIndex()-1;
+ const kids=spreadBox.children; let k=0;
+ for(let i=0;i<kids.length;i++){ if(isTaken(i))continue; if(k===rank)return i; k++; }
+ return -1;
+}
+var lastCenter=0;
+function passLift(idx){
+ const s=liveSlot(idx);
+ if(!s)return;
+ s.classList.add('pass');
+ clearTimeout(s._passT);
+ s._passT=setTimeout(function(){s.classList.remove('pass');},200);
+}
+function syncSpread(silent){
+ const max=Math.max(0,SP.trackW-SP.view);
+ const x=Math.max(0,Math.min(max,wrap.scrollLeft));
+ $('edgeL').classList.toggle('show',x>10);
+ $('edgeR').classList.toggle('show',x<max-10);
+ const bar=$('spreadBar');
+ if(max<2){ $('spreadInd').style.opacity='0'; }
+ else{
+  $('spreadInd').style.opacity='1';
+  bar.style.width=Math.max(7,(SP.view/SP.trackW)*100).toFixed(2)+'%';
+  bar.style.left=((x/SP.trackW)*100).toFixed(2)+'%';
+ }
+ const cur=centerIndex();
+ if(cur!==lastCenter){
+  if(lastCenter&&!silent){ try{ if(navigator.vibrate)navigator.vibrate(6); }catch(e){} passLift(cur-1); }
+  lastCenter=cur;
+ }
+ const orig=centerOrigIndex();
+ const total=PK.cards.length||liveCount();
+ $('indNum').textContent=(orig>=0?(orig+1):cur)+' / '+total;
+}
+var snapRaf=0, progScroll=false, progEndTimer=null, snapTimer=null, interruptedSnap=false;
+var lastScrollAt=0;
+var SNAP_IDLE=160, SCROLL_TAP_GUARD=140;
+function snapLeftFor(idx){
+ const max=Math.max(0,SP.trackW-SP.view);
+ return Math.max(0,Math.min(max,SP.pad+idx*SP.step+SP.cardW/2-SP.view/2));
+}
+function stopSnapAnim(){
+ if(snapRaf){ cancelAnimationFrame(snapRaf); snapRaf=0; interruptedSnap=true; lastScrollAt=performance.now(); }
+ if(progEndTimer){ clearTimeout(progEndTimer); progEndTimer=null; }
+ progScroll=false;
+}
+function animateScroll(target,dur){
+ if(snapRaf){ cancelAnimationFrame(snapRaf); snapRaf=0; }
+ const from=wrap.scrollLeft, delta=target-from;
+ if(Math.abs(delta)<0.5){ wrap.scrollLeft=target; return; }
+ if(!dur)dur=Math.max(130,Math.min(220,Math.abs(delta)*0.65+95));
+ const t0=performance.now();
+ progScroll=true;
+ function step(now){
+  const p=Math.min(1,(now-t0)/dur);
+  const e=1-Math.pow(1-p,3);
+  wrap.scrollLeft=from+delta*e;
+  if(p<1){ snapRaf=requestAnimationFrame(step); return; }
+  snapRaf=0;
+  wrap.scrollLeft=target;
+  lastScrollAt=performance.now();
+  if(progEndTimer)clearTimeout(progEndTimer);
+  progEndTimer=setTimeout(function(){progScroll=false;progEndTimer=null;},90);
+  syncSpread();
+ }
+ snapRaf=requestAnimationFrame(step);
+}
+function snapToNearest(){
+ if(!SP.step||!SP.cardW||drag.on||pressing||snapRaf)return;
+ const m=liveCount();
+ if(!m)return;
+ animateScroll(snapLeftFor(Math.max(0,Math.min(m-1,centerIndex()-1))));
+}
+function nudge(dir){
+ if(!SP.step)return;
+ const m=liveCount();
+ if(!m)return;
+ const cur=Math.max(0,centerIndex()-1);
+ const to=Math.max(0,Math.min(m-1,cur+dir));
+ animateScroll(snapLeftFor(to));
+}
+$('edgeL').addEventListener('click',function(e){ e.stopPropagation(); nudge(-1); });
+$('edgeR').addEventListener('click',function(e){ e.stopPropagation(); nudge(1); });
+$('spreadBarBox').addEventListener('pointerdown',function(e){
+ const max=Math.max(0,SP.trackW-SP.view);
+ if(max<2)return;
+ const r=this.getBoundingClientRect();
+ const ratio=Math.max(0,Math.min(1,(e.clientX-r.left)/(r.width||1)));
+ stopSnapAnim(); interruptedSnap=false;
+ wrap.scrollLeft=ratio*max;
+ lastScrollAt=performance.now();
+ syncSpread();
+ snapToNearest();
+});
+wrap.addEventListener('scroll',function(){
+ syncSpread();
+ if(progScroll)return;
+ lastScrollAt=performance.now();
+ clearTimeout(snapTimer);
+ snapTimer=setTimeout(snapToNearest,SNAP_IDLE);
+},{passive:true});
+var TAP_SLOP=8;
+var drag={on:false,active:false,x:0,y:0,sl:0,id:null};
+var pressing=false;
+var tap={x:0,y:0,moved:false};
+wrap.addEventListener('pointerdown',function(e){
+ stopSnapAnim(); pressing=true;
+ tap.x=e.clientX; tap.y=e.clientY; tap.moved=false;
+ if(e.pointerType==='mouse'&&e.button===0){
+  drag.on=true; drag.active=false; drag.id=e.pointerId;
+  drag.x=e.clientX; drag.y=e.clientY; drag.sl=wrap.scrollLeft;
+ }
+});
+wrap.addEventListener('pointermove',function(e){
+ const dx=e.clientX-tap.x, dy=e.clientY-tap.y;
+ if(!tap.moved&&(Math.abs(dx)>TAP_SLOP||Math.abs(dy)>TAP_SLOP))tap.moved=true;
+ if(!drag.on||(drag.id!==null&&e.pointerId!==drag.id))return;
+ if(!drag.active){
+  const mx=e.clientX-drag.x, my=e.clientY-drag.y;
+  if(Math.abs(mx)>TAP_SLOP&&Math.abs(mx)>=Math.abs(my)){
+   drag.active=true; drag.x=e.clientX; drag.sl=wrap.scrollLeft;
+   wrap.classList.add('dragging');
+  }
+ }
+ if(drag.active){
+  wrap.scrollLeft=drag.sl-(e.clientX-drag.x);
+  if(e.cancelable)e.preventDefault();
+ }
+},{passive:false});
+function endDrag(e){
+ if(drag.on&&e&&e.pointerId!==undefined&&drag.id!==null&&e.pointerId!==drag.id)return;
+ const wasActive=drag.active;
+ const wasInterrupted=interruptedSnap;
+ interruptedSnap=false;
+ pressing=false; drag.on=false; drag.active=false; drag.id=null;
+ wrap.classList.remove('dragging');
+ if(wasActive||wasInterrupted){
+  lastScrollAt=performance.now();
+  clearTimeout(snapTimer);
+  snapTimer=setTimeout(snapToNearest,SNAP_IDLE);
+ }
+}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',function(e){ tap.moved=true; endDrag(e); });
+spreadBox.addEventListener('click',function(e){
+ if(tap.moved){ tap.moved=false; return; }
+ if(snapRaf)return;
+ if(performance.now()<reflowUntil)return;
+ if(performance.now()-lastScrollAt<SCROLL_TAP_GUARD)return;
+ const s=e.target.closest?e.target.closest('.slot'):null;
+ if(!s)return;
+ pickCard(parseInt(s.dataset.i,10));
+});
+function pickCard(i){
+ if(isTaken(i))return;
+ const slot=spreadBox.children[i]; if(!slot)return;
+ const card=PK.cards[i]; if(!card)return;
+ let rank=0; for(let k=0;k<i;k++)if(!isTaken(k))rank++;
+ const wasCenter=(rank===centerIndex()-1);
+ PK.taken.push(i);
+ flyToTray(slot);
+ slot.classList.add('taken');
+ clearTimeout(slot._hideT);
+ slot._hideT=setTimeout(function(){ if(slot.classList.contains('taken'))slot.style.visibility='hidden'; },360);
+ try{ if(navigator.vibrate)navigator.vibrate(12); }catch(e){}
+ if(PK.deck==='tarot'){
+  pickedUni.push(card);
+  const n=pickedUni.length;
+  $('c-now').textContent=String(n);
+  renderTray();
+  if(n<3){
+   $('greet').textContent=['첫 번째 카드를 골라 주세요','두 번째 카드를 골라 주세요','세 번째 카드를 골라 주세요'][n];
+   $('pick-echo').textContent='타로카드 · '+['원인','현재','결과'][n]+' 카드';
+  }else{
+   $('greet').textContent='세 장 다 골랐어요';
+   $('hint').textContent='이어서 화선오라클 카드를 골라요';
+  }
+  reflowSpread({rank:rank,center:wasCenter});
+  if(n>=3)setTimeout(startHwaseonStep,600);
+ }else{
+  pickedHw.push(card);
+  $('c-now').textContent='1';
+  $('greet').textContent='카드를 펼쳤어요';
+  renderTray();
+  reflowSpread({rank:rank,center:wasCenter});
+  setTimeout(finish,620);
+ }
+}
+function flyToTray(slot){
+ const r=slot.getBoundingClientRect();
+ const tr=$('tray').getBoundingClientRect();
+ const f=document.createElement('div');
+ f.style.cssText='position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+
+  'px;z-index:80;border-radius:6px;pointer-events:none;background:#efe6d2 url("'+backUrl()+'") center/cover no-repeat;'+
+  'box-shadow:0 12px 26px -10px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4)';
+ document.body.appendChild(f);
+ const dx=(tr.left+tr.width/2)-(r.left+r.width/2);
+ const dy=(tr.top+tr.height/2)-(r.top+r.height/2);
+ try{
+  const a=f.animate([
+   {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
+   {transform:'translate('+(dx*0.28)+'px,'+(dy*0.28-30)+'px) scale(1.06) rotate(-4deg)',opacity:1,offset:0.34},
+   {transform:'translate('+dx+'px,'+dy+'px) scale(.34) rotate(0deg)',opacity:0}
+  ],{duration:560,easing:'cubic-bezier(.25,.8,.3,1)',fill:'forwards'});
+  a.onfinish=function(){ if(f.parentNode)f.parentNode.removeChild(f); };
+ }catch(err){ if(f.parentNode)f.parentNode.removeChild(f); }
 }
 function setStep(n){
  step=n;
- if(n===0){
-  $('c-total').textContent='3'; $('c-now').textContent='0';
-  $('greet').textContent='첫 번째 카드를 골라 주세요';
-  $('pick-echo').textContent='타로카드 · 원인 카드';
-  $('hint').textContent='뒷면 카드를 하나씩 탭해서 골라요';
-  buildGrid(poolUni,'../trial/cards/back.jpg',0);
- }else{
-  $('c-total').textContent='1'; $('c-now').textContent='0';
-  $('greet').textContent='이제 화선 오라클 카드를 한 장 골라 주세요';
-  $('pick-echo').textContent='화선오라클 · 마지막 한 장';
-  $('hint').textContent='마음이 가는 카드 한 장을 탭해요';
-  buildGrid(poolHw,'../trial/hwaseon/back.jpg',1);
- }
+ $('c-total').textContent='3'; $('c-now').textContent='0';
+ $('greet').textContent='첫 번째 카드를 골라 주세요';
+ $('pick-echo').textContent='타로카드 · 원인 카드';
+ $('hint').innerHTML='<span class="arw">&#8596;</span> 좌우로 밀어 카드를 고르고, 고를 카드를 탭해요';
+ PK.deck='tarot'; PK.cards=poolUni; PK.taken=[];
  const q=$('question').value.trim();
  $('q-line').hidden=!q; $('q-line').textContent=q?topic.name+' · '+q:'';
  show('pick');
+ buildSpread();
 }
-function onPick(i,btn){
- if(btn.classList.contains('taken'))return;
- if(step===0){
-  if(pickedUni.length>=3)return;
-  const c=poolUni[i]; if(!c)return;
-  btn.classList.add('taken');
-  pickedUni.push(c);
-  fillTray(pickedUni.length-1,c);
-  $('c-now').textContent=String(pickedUni.length);
-  if(pickedUni.length<3){
-   $('greet').textContent=['첫 번째 카드를 골라 주세요','두 번째 카드를 골라 주세요','세 번째 카드를 골라 주세요'][pickedUni.length];
-   $('pick-echo').textContent='타로카드 · '+['원인','현재','결과'][pickedUni.length]+' 카드';
-  }else{
-   $('greet').textContent='세 장 다 골랐어요';
-   $('hint').textContent='이어서 화선 오라클 카드를 골라요';
-   setTimeout(()=>setStep(1),480);
-  }
- }else{
-  const c=poolHw[i]; if(!c)return;
-  btn.classList.add('taken');
-  pickedHw.push(c);
-  fillTray(3,c);
-  $('c-now').textContent='1';
-  $('greet').textContent='카드를 펼쳤어요';
-  setTimeout(finish,520);
- }
+function startHwaseonStep(){
+ PK.deck='hwaseon'; PK.cards=poolHw; PK.taken=[];
+ $('c-total').textContent='1'; $('c-now').textContent='0';
+ $('greet').textContent='이제 화선오라클 카드를 한 장 골라 주세요';
+ $('pick-echo').textContent='화선오라클 · 마지막 한 장';
+ $('hint').innerHTML='<span class="arw">&#8596;</span> 좌우로 밀어 카드를 고르고, 고를 카드를 탭해요';
+ buildSpread();
 }
+window.addEventListener('resize',function(){ if($('s-pick').classList.contains('active'))buildSpread(); });
 function finish(){
  const uni=pickedUni.slice(0,3), hw=pickedHw[0];
  if(uni.length<3||!hw)return;
@@ -499,8 +842,8 @@ $('draw').onclick=async()=>{
  busy=true;remainText();$('err').hidden=true;
  try{
   const d=await load();
-  poolUni=shuffle(d.uni).slice(0,12);
-  poolHw=shuffle(d.hw).slice(0,6);
+  poolUni=shuffle(d.uni);
+  poolHw=shuffle(d.hw);
   pickedUni=[]; pickedHw=[];
   resetTray();
   setStep(0);
