@@ -387,7 +387,7 @@ TOPICS.forEach(t=>{const b=document.createElement('button');b.className='chip'+(
 
 async function load(){
  if(decks)return decks;
- const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261226n',{cache:'no-store'})]);
+ const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261226o',{cache:'no-store'})]);
  if(!a.ok||!b.ok)throw new Error('load');
  const cj=await a.json(),hj=await b.json();
  decks={uni:cj.cards.filter(c=>c.available!==false&&WAITE[c.id]),hw:hj.cards.filter(c=>c.available!==false)};
@@ -511,12 +511,18 @@ const COND_ADV={
  family:'관계가 풀릴 조건이 무엇인지부터 확인하고, 그 조건이 실제로 맞는지 천천히 봐요'
 };
 function adviceLines(s,hw){
+ if(topic.id==='contact'&&hw.name==='보쌈')return[brk('연락이 와도 바로 받아치지 마세요, 날선 말에 같이 날 세우면 싸움만 커져요, 할 말만 짧게 하고 끊으세요')];
  const trial=hw.trial[topic.id]||hw.trial.all||{};
  let raw='';
  if(s==='cond') raw=trial.hold||COND_ADV[topic.id]||'';
  else raw=s==='yes'?(trial.yes||trial.hold||''):(trial.no||trial.hold||'');
  if(!raw)raw=hw.guide||'';
  return raw?[brk(cleanHw(raw))]:[];
+}
+function verdictText(uni,hw,s){
+ if(topic.id==='contact'&&hw.name==='보쌈'&&WAITE[uni[2].id].dir>0)return'연락은 와요, 다만 날선 반응이고 일방적인 말일 수 있어요';
+ if(topic.id==='mind'&&hw.name==='구설')return'상대 마음보다 주변 말과 소문이 먼저 끼어 있어요';
+ return topic.verdict[s];
 }
 function composeReading(uni,hw){
  const s=strength(uni,hw);
@@ -529,7 +535,7 @@ function composeReading(uni,hw){
  const tail=(TAIL[topic.id]||TAIL.contact)[s]||(TAIL[topic.id]||TAIL.contact).cond;
  return '<div class="cards">'+cards+'</div>'
   +'<div class="ask-box'+(q?'':' solo')+'"><span class="ask-tag">'+esc(topic.name)+'</span>'+(q?'<p class="ask-q">'+esc(q)+'</p>':'')+'</div>'
-  +'<p class="verdict">'+esc(topic.verdict[s])+'</p>'
+  +'<p class="verdict">'+esc(verdictText(uni,hw,s))+'</p>'
   +'<div class="reading">'
    +sec('원인',cardLines(uni[0],isSit))
    +sec('현재',cardLines(uni[1],isSit))
