@@ -224,6 +224,9 @@
   }
   .consult-btn{font-size:15.5px;font-weight:600;letter-spacing:.01em;padding:17px 20px;box-shadow:0 14px 34px -20px rgba(138,63,63,.95)}
   .used-consult{margin-top:12px}
+  .consult-hook{font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.65;color:var(--ivory);margin:0 0 6px;word-break:keep-all}
+  .consult-remain{font-size:12px;line-height:1.7;color:rgba(233,226,211,.55);margin:12px 0 0;word-break:keep-all}
+  .consult-copy{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1279,7 +1282,22 @@ function composeReading(uni,hw){
  const strip=s=>String(s||'').replace(/^(다만|하지만) /,'');
  const seen={}; if(v.sub)seen[strip(v.sub)]=1;
  const storyLines=story(uni,hw,j).map(soften).filter(l=>{const k=strip(l);if(seen[k])return false;seen[k]=1;return true});
- return '<div class="cards">'+cards+'</div>'
+  const splitQ=Math.abs(j.score)<=2&&((j.s==='yes'&&hw.verdict==='NO')||(j.s==='no'&&hw.verdict==='YES'));
+  const hook=topic.id==='mind'
+   ?'마음의 방향은 나왔어요, 그 마음이 행동으로 드러나는 계기가 다음 질문이에요'
+   :splitQ?'한쪽으로 정해지지 않은 판이에요, 어느 쪽으로 기울게 만드는 한 가지가 다음 질문이에요'
+   :j.s==='yes'?'열리는 쪽으로 나왔어요, 언제 어떻게 움직여야 놓치지 않는지가 다음 질문이에요'
+   :'지금은 막힌 쪽으로 나왔어요, 왜 막혔고 무엇부터 풀어야 할지가 다음 질문이에요';
+  const leftAfter=unlock?LIMIT:Math.max(0,LIMIT-(used()+1));
+  const remainLine=leftAfter>0
+   ?'무료 '+leftAfter+'회 남았어요, 다른 질문은 다시 뽑기로 보고 이 질문을 이어가려면 채널로 오세요'
+   :'무료 3회를 다 썼어요, 이어지는 질문은 채널로 오세요 · 문의환영';
+  window.__summary='[하니타로 무료 체험 요약]\n주제: '+topic.name
+   +(q?'\n질문: '+q:'')
+   +'\n뽑은 카드: '+uni.map(c=>c.name).join(', ')+' + 화선 '+hw.name
+   +'\n결과: '+v.main+(v.sub?' '+v.sub:'')
+   +'\n이어서 묻고 싶은 것: '+question(uni,hw,j,v.kind);
+  return '<div class="cards">'+cards+'</div>'
   +'<div class="ask-box'+(q?'':' solo')+'"><span class="ask-tag">'+esc(topic.name)+'</span>'+(q?'<p class="ask-q">'+esc(q)+'</p>':'')+'</div>'
   +'<p class="verdict">'+esc(v.main)+(v.sub?'<span class="verdict-sub">'+esc(v.sub)+'</span>':'')+'</p>'
   +'<div class="reading">'
@@ -1288,9 +1306,14 @@ function composeReading(uni,hw){
    +sec('궁금증',[question(uni,hw,j,v.kind)])
   +'</div>'
   +'<div class="consult">'
-   +'<a class="btn accent consult-btn" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카카오톡 채널 1:1 상담</a>'
+   +'<p class="consult-hook">'+esc(hook)+'</p>'
+   +'<a class="btn accent consult-btn" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카카오톡 채널로 이어서 묻기</a>'
+   +'<button class="btn ghost consult-copy" id="btn-copy" type="button">상담용 요약 복사해서 채널에 붙여넣기</button>'
+   +'<p class="consult-remain">'+esc(remainLine)+'</p>'
   +'</div>'
-  +'<div class="btn-row"><button class="btn ghost" id="btn-again" type="button">다시 뽑기</button><a class="btn ghost" href="../">프로필 허브</a></div>';
+  +'<div class="btn-row">'
+   +(leftAfter>0?'<button class="btn ghost" id="btn-again" type="button">다른 질문 다시 뽑기</button>':'')
+   +'<a class="btn ghost" href="../">프로필 허브</a></div>';
 }
 
 /* ---------- 직접 고르기 (가로 스와이프 스프레드 · trial과 같은 손맛) ---------- */
@@ -1639,6 +1662,11 @@ function finish(){
  if(uni.length<3||!hw)return;
  $('result').innerHTML=composeReading(uni,hw);
  const ag=$('btn-again'); if(ag)ag.onclick=again;
+ const cp=$('btn-copy'); if(cp)cp.onclick=()=>{
+  const done=()=>{cp.textContent='복사했어요 · 채널에 붙여넣어 보내세요'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(window.__summary||'').then(done).catch(done);
+  else{const ta=document.createElement('textarea');ta.value=window.__summary||'';ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+ };
  if(!unlock)saveUsed(used()+1);
  show('result');
  remainText();
