@@ -609,12 +609,16 @@ function verdictLines(uni,hw,j){
   if(hw.verdict==='NO'&&hw.name!=='사약'&&!(topic.id==='contact'&&(hw.name==='보쌈'||hw.name==='칼부림'))){
    sub='하지만 '+hm.m;
   }else{
-   const bl=blocker(uni);
-   const tail={contact:' 때문에 먼저 연락하지 않아요',reunion:' 때문에 돌아오는 쪽으로 움직이지 않아요',
-    newlove:' 때문에 새 사람이 들어오기 어려워요',couple:' 때문에 이대로는 오래 가기 어려워요',
-    money:' 때문에 들어오는 몫이 막혀 있어요',work:' 때문에 일이 풀리지 않아요',
-    family:' 때문에 거리가 좁혀지지 않아요'};
-   sub='지금은 '+bl+(tail[topic.id]||' 때문에 움직이지 않아요');
+   const tail={contact:' 먼저 연락하지 않아요',reunion:' 돌아오는 쪽으로 움직이지 않아요',
+    newlove:' 새 사람이 들어오기 어려워요',couple:' 이대로는 오래 가기 어려워요',
+    money:' 들어오는 몫이 막혀 있어요',work:' 일이 풀리지 않아요',
+    family:' 거리가 좁혀지지 않아요'};
+   if(topic.id==='money'||topic.id==='work'){
+    sub='지금은 '+blocker(uni)+' 때문에'+(tail[topic.id]||' 움직이지 않아요');
+   }else{
+    const bc=uni.filter(c=>WAITE[c.id].dir<0&&BLOCK[c.id])[0]||uni[2];
+    sub='지금은 '+clause(bc).replace(/요$/,'서')+(tail[topic.id]||' 움직이지 않아요');
+   }
   }
  }
  return{main:main,sub:sub};
@@ -667,6 +671,38 @@ const ATT={
  pentacles_07:'심어 둔 것을 점검하는 기다림',pentacles_08:'꾸준히 반복해 쌓는 성실함',pentacles_09:'혼자서도 잘 사는 자립',
  pentacles_10:'기반과 구조로 운영하는 생활',pentacles_page:'실속을 재는 신중함',pentacles_knight:'천천히 굴러가는 루틴',
  pentacles_queen:'생활과 실속이 깨지는 쪽을 먼저 재는 계산',pentacles_king:'현실 목표에 맞춰 돈과 사람을 움직이는 계산'};
+
+/* 카드별 사람 말 — 장면은 명사 덩어리가 아니라 상담사가 말하듯 동사로 읽는다 */
+const CLAUSE={
+ fool:'책임이 붙으면 흘려보내려 해요',magician:'말로 판을 움직이려 해요',high_priestess:'속을 안 열고 조용히 있어요',
+ empress:'사랑받고 예쁨받길 바라요',emperor:'자기 기준과 주도권을 놓지 않으려 해요',hierophant:'틀과 체면을 먼저 세워요',
+ lovers:'끌리면서도 책임지는 선택은 미뤄요',chariot:'자기 생각대로 밀어붙여요',strength:'화와 욕망을 억누르고 참아요',
+ hermit:'혼자만의 세계로 들어가 거리를 둬요',wheel:'자기 뜻대로 안 되는 판에 휘둘려요',justice:'자기한테 유리하게 재요',
+ hanged_man:'놓지 못하고 매달려 버텨요',death:'지난 판을 닫고 정리하려 해요',temperance:'간을 보며 타이밍을 재요',
+ devil:'끊었다 다시 잇는 걸 반복해요',tower:'한 번에 무너진 충격이 남아 있어요',star:'기억 속 좋았던 모습만 바라봐요',
+ moon:'혼자 상상하다 의심만 키워요',sun:'감추지 않고 드러내요',judgement:'결론을 주변에 맡겨요',
+ world:'자기 세계 안에서 닫히려 해요',ace_wands:'망설이지 않고 움직이려 해요',
+ wands_02:'어떻게 닿아야 할지 고민하며 타이밍을 봐요',wands_03:'이미 내보낸 행동의 반응을 살피며 기다려요',
+ wands_04:'편한 안정을 지키려 해요',wands_05:'의견이 부딪혀 힘만 빼요',wands_06:'인정받고 이미지를 지키려 해요',
+ wands_07:'막아내며 버텨요',wands_08:'빠르게 움직여 결과가 바로 드러나요',wands_09:'지쳐도 경계를 늦추지 못해요',
+ wands_10:'한계 이상 떠안고 있어요',wands_page:'호기심에 몸이 먼저 움직여요',wands_knight:'꽂히면 계획 없이 질러요',
+ wands_queen:'주도권을 쥐고 자기 방식대로 끌려 해요',wands_king:'자기 말이 기준이라 먼저 숙이기 싫어해요',
+ ace_cups:'다시 열어볼 여지가 남아 있어요',cups_02:'서로 맞춰 주고받으려 해요',cups_03:'깊게 들어오지 않고 편하게 어울려요',
+ cups_04:'마음이 무뎌져 닫혀 있어요',cups_05:'잃은 것만 바라봐요',cups_06:'과거 기억이 아직 남아 있어요',
+ cups_07:'머릿속으로만 그림을 그려요',cups_08:'희망이 안 보여 발을 떼려 해요',cups_09:'스스로 만족하며 우위에 서려 해요',
+ cups_10:'주변 시선과 일상까지 신경 써요',cups_page:'감성이 먼저 흔들려요',cups_knight:'다정한 말로 다가와요',
+ cups_queen:'미련을 꺼내지 못하고 알아주길 바라요',cups_king:'분위기는 맞추되 책임에서는 빠져요',
+ ace_swords:'칼같이 정하고 끊으려 해요',swords_02:'눈을 감고 결정을 미뤄요',swords_03:'말에 찔린 상처가 남아 있어요',
+ swords_04:'지쳐서 거리를 두고 쉬고 있어요',swords_05:'이기려는 다툼으로 가요',swords_06:'힘든 쪽을 벗어나 옮겨가려 해요',
+ swords_07:'자기한테 유리하게 돌려요',swords_08:'스스로 만든 생각에 갇혀 있어요',swords_09:'상상을 부풀리며 불안해해요',
+ swords_10:'바닥까지 내려와 끝났다고 봐요',swords_page:'드러내지 않고 몰래 살펴요',swords_knight:'자기 옳음을 확신하고 직진해요',
+ swords_queen:'기준에 안 맞으면 잘라내요',swords_king:'감정을 빼고 재단해요',
+ ace_pentacles:'현실 조건을 잡으려 해요',pentacles_02:'둘 다 놓지 못하고 재요',pentacles_03:'역할을 나눠 함께 움직이려 해요',
+ pentacles_04:'쥐고 놓지 않으려 해요',pentacles_05:'소외감과 고립감이 커요',pentacles_06:'한쪽이 조건을 쥐고 다른 쪽이 맞춰줘요',
+ pentacles_07:'심어 둔 것을 점검하며 기다려요',pentacles_08:'꾸준히 반복해 쌓아요',pentacles_09:'혼자서도 잘 살아요',
+ pentacles_10:'기반과 구조를 먼저 봐요',pentacles_page:'실속을 재며 신중해요',pentacles_knight:'천천히 굴러가는 루틴대로 가요',
+ pentacles_queen:'생활과 실속이 깨지는 쪽을 먼저 재요',pentacles_king:'현실 목표에 맞춰 돈과 사람을 움직여요'};
+function clause(c){return CLAUSE[c.id]||'지금 그렇게 움직이고 있어요';}
 function att(c){if(c.id==='wands_02'&&(topic.id==='money'||topic.id==='work'))return '선택지를 놓고 방향을 정하려는 계획';return ATT[c.id]||'지금 태도';}
 function hashPick(arr,uni,hw,off){
  const key=uni.map(c=>c.id).join('')+hw.name+(off||0);
@@ -717,31 +753,26 @@ function sceneLines(uni,hw,isSit,j,kind){
  if(isSit){
   const line=c=>sitLine(c,'su').replace(/^(돈은|일은)\s+/,'');
   const flip=d[0]!==0&&d[1]!==0&&d[0]!==d[1];
-  out.push(brk((topic.id==='money'?'들어오는 쪽을 보면 ':'일하는 쪽을 보면 ')+line(uni[0])+'\n'+(flip?'그런데 지금은 ':'지금은 ')+line(uni[1])));
+  out.push(brk(line(uni[0])+'\n'+(flip?'그런데 지금은 ':'지금은 ')+line(uni[1])));
   out.push(brk(line(uni[2])));
  }else{
-  const a=uni.map(att);
-  const ig=x=>x+josa(x,'이/가');
-  const frames={
-   contact:[j&&j.s==='no'
-             ?'상대는 '+a[0]+' 때문에 생각이 실제보다 앞서고\n지금은 '+a[1]+'까지 겹쳐 먼저 움직이지 않아요'
-             :'상대는 '+a[0]+' 때문에 먼저 움직이려 하고\n지금은 '+a[1]+' 속에서도 닿으려는 쪽이에요',
-            ''],
-   reunion:['헤어진 바탕에는 '+ig(a[0])+' 있고\n지금은 '+ig(a[1])+' 그 빈틈을 대신하고 있어요',
-            d[2]<0?'돌아와도 '+ig(a[2])+' 그대로면 같은 모양이 반복돼요':(j&&j.s==='yes'?'돌아오는 쪽은 '+a[2]+'에 달려 있어요':'돌아오는 길은 '+a[2]+'에서 막혀 있어요')],
-   mind:['마음 바탕에는 '+ig(a[0])+' 있고\n지금 겉으로 드러나는 건 '+ieyo(a[1]),
-         '행동으로 옮길지는 '+ig(a[2])+' 정해요'],
-   newlove:['새 사람을 보기 전에 '+ig(a[0])+' 먼저 끼어들고\n지금은 '+ig(a[1])+' 앞에 있어요',
-            '인연이 붙는 모양은 '+a[2]+'에 달려 있어요'],
-   couple:['두 사람 사이에는 '+ig(a[0])+' 깔려 있고\n지금은 '+ig(a[1])+' 관계를 끌고 가요',
-           '오래 가는 모양은 '+a[2]+'에 달려 있어요'],
-   family:['가까운 사이라 '+ig(a[0])+' 더 크게 남았고\n지금은 '+ig(a[1])+' 거리를 정하고 있어요',
-           '앞으로의 거리는 '+a[2]+' 쪽으로 정해져요']
-  };
-  const f=frames[topic.id]||frames.contact;
+  const v=uni.map(clause);
   const ids=uni.map(c=>c.id);
-  out.push(brk(f[0]));
-  if(f[1]&&!(topic.id==='reunion'&&ids.indexOf('ace_cups')>=0&&ids.indexOf('pentacles_06')>=0))out.push(brk(f[1]));
+  const special=(topic.id==='reunion'&&ids.indexOf('ace_cups')>=0&&ids.indexOf('pentacles_06')>=0);
+  if(topic.id==='contact'){
+   out.push(brk('상대는 '+v[0]+'\n지금은 '+v[1]));
+  }else if(topic.id==='reunion'){
+   out.push(brk('헤어진 뒤 상대는 '+v[0]+'\n지금은 '+v[1]));
+  }else if(topic.id==='mind'){
+   out.push(brk('상대는 '+v[0]+'\n겉으로는 '+v[1]));
+   out.push(brk('그래서 '+v[2]));
+  }else if(topic.id==='newlove'){
+   out.push(brk('지금은 '+v[0]+'\n새 사람을 봐도 '+v[1]));
+   out.push(brk('그래서 '+v[2]));
+  }else{
+   out.push(brk('상대는 '+v[0]+'\n지금은 '+v[1]));
+   if(!special)out.push(brk('그래서 '+v[2]));
+  }
  }
  const combo=comboScene(uni,isSit);
  if(combo)out.push(brk(combo));
@@ -751,9 +782,8 @@ function sceneLines(uni,hw,isSit,j,kind){
 /* 심리 — 왜 그렇게 움직이는지 */
 function psychLines(uni,hw,isSit){
  if(isSit){
-  const a=uni.map(att);
-  if(topic.id==='money')return [brk('돈에서 재는 건 '+a[1]+'이고\n남는 쪽은 '+a[2]+'에 달려 있어요')];
-  return [brk('일에서 재는 건 '+a[1]+'이고\n끝에 남는 모양은 '+a[2]+' 쪽이에요')];
+  const sd=c=>sitLine(c,'sd');
+  return [brk(sd(uni[1])+'\n'+sd(uni[2]))];
  }
  const out=[];
  const line=c=>{
