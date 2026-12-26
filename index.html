@@ -91,14 +91,14 @@
   .poster-fade{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
   .poster-fade.top{top:0;height:118px;background:linear-gradient(180deg,#0c0c0e 0%,rgba(12,12,14,.86) 26%,rgba(12,12,14,.42) 62%,rgba(12,12,14,0) 100%)}
   .poster-fade.bottom{bottom:0;height:140px;background:linear-gradient(180deg,rgba(12,12,14,0) 0%,rgba(12,12,14,.46) 46%,rgba(12,12,14,.9) 82%,#0c0c0e 100%)}
-  .poster-brand{position:absolute;z-index:4;left:calc(var(--pad) + 2px);top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:13px;pointer-events:none}
-  .pb-mark{display:block;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.60)) drop-shadow(0 0 28px rgba(236,229,213,.10))}
-  .pb-text{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-  .pb-name{margin:0;font-size:15.5px;font-weight:600;letter-spacing:.44em;line-height:1.2;color:#f3efe6;font-family:var(--sans);text-shadow:0 2px 14px rgba(0,0,0,.85);white-space:nowrap}
-  .hero-rule{display:flex;align-items:center;justify-content:center;gap:8px;width:86px;margin:0}
+  .poster-brand{position:absolute;z-index:4;left:calc(var(--pad) + 2px);top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;pointer-events:none}
+  .pb-mark{display:block;width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.60)) drop-shadow(0 0 28px rgba(236,229,213,.10))}
+  .pb-text{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .pb-name{margin:0;font-size:17.5px;font-weight:600;letter-spacing:.38em;line-height:1.2;color:#f3efe6;font-family:var(--sans);text-shadow:0 2px 14px rgba(0,0,0,.85);white-space:nowrap}
+  .hero-rule{display:flex;align-items:center;justify-content:center;gap:9px;width:92px;margin:0}
   .hero-rule span{flex:1;height:1px;background:linear-gradient(90deg,rgba(236,230,216,0),rgba(236,230,216,.30))}
   .hero-rule span:last-child{background:linear-gradient(90deg,rgba(236,230,216,.30),rgba(236,230,216,0))}
-  .hero-rule i{display:block;width:4px;height:4px;background:rgba(236,230,216,.55);transform:rotate(45deg);border-radius:1px}
+  .hero-rule i{display:block;width:5px;height:5px;background:rgba(236,230,216,.55);transform:rotate(45deg);border-radius:1px}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
   .poster-copy{position:absolute;left:calc(var(--pad) + 2px);top:240px;z-index:3;pointer-events:none;text-align:left}
@@ -322,9 +322,11 @@
     .app{--pad:16px}
     .poster{height:450px}
     .profile-side{width:232px}
-    .poster-brand{left:18px}
-    .pb-mark{width:78px;height:78px}
-    .pb-name{font-size:14.5px}
+    .poster-brand{left:18px;gap:10px}
+    .pb-mark{width:96px;height:96px}
+    .pb-name{font-size:15.5px}
+    .hero-rule{width:78px}
+    .hero-rule i{width:4px;height:4px}
     .poster-copy{top:232px;left:18px}
     .poster-main{font-size:14.5px}
     #link-uni3 .bt b{font-size:14.5px;letter-spacing:-.02em}
