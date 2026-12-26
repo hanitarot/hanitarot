@@ -1006,14 +1006,14 @@ const HW_CAUTION_ALT={
  '합가':{contact:'연락이 잦아지기 전에 서로 지킬 선을 정하세요',reunion:'다시 합치기 전에 서로 지킬 규칙을 정하세요',newlove:'가까워지기 전에 각자 할 몫을 정하세요'},
  '사약':{money:'닫힌 돈길은 억지로 열려 하지 말고 한 발 빼세요',work:'닫힌 일은 억지로 밀지 말고 한 발 빼세요'}};
 const KIND_LINE={
- '호감':'상대 마음은 호감이에요','미련':'상대 마음은 호감보다 미련에 가까워요',
+ '호감':'상대 마음은 호감 쪽으로 보여요','미련':'상대 마음은 호감보다 미련에 가까워요',
  '익숙함':'상대 마음은 호감보다 익숙함에 가까워요','의무감':'상대 마음은 호감보다 의무감에 가까워요',
  '욕망':'상대 마음은 호감보다 욕망에 가까워요','호기심':'상대 마음은 호감보다 호기심에 가까워요',
  '무관심':'상대 마음은 무관심에 가까워요','자존심':'상대 마음은 호감보다 자존심이 먼저예요',
  '부담':'상대 마음은 호감보다 부담이 먼저예요','저울질':'상대 마음은 호감보다 저울질에 가까워요',
  '계산':'상대 마음은 호감보다 계산이 먼저예요','인정욕구':'상대 마음은 호감보다 인정받고 싶은 마음이 먼저예요',
  '비교':'상대 마음은 끌리면서도 비교하고 고르는 중이에요','망설임':'상대 마음은 호감보다 망설임이 먼저예요',
- '숨김':'상대 마음은 숨겨져 있어요','닫힘':'상대 마음은 닫혀 있어요'};
+ '숨김':'상대 마음은 숨겨져 있는 쪽으로 보여요','닫힘':'상대 마음은 닫혀 있는 쪽으로 보여요'};
 function card(id){return CARD[id]}
 /* 하지만/다만은 극성이 부딪힐 때만 쓴다. 판정이 낮고 화선도 막는 쪽이면
    하지만이 아니라 이유라서 접속사 없이 그대로 말한다 */
@@ -1023,6 +1023,77 @@ function hwStoryLine(hw,j,m){return (hwContrast(hw,j)?'다만 ':'')+m}
 function ids(uni){return uni.map(c=>c.id)}
 function has(uni,id){return ids(uni).indexOf(id)>=0}
 /* 판정: 가능성 한 줄 + 하지만 한 줄. 하지만은 화선이 아니라 조합의 핵심 모순에서 온다 */
+
+/* 질문 의도: 주제 판정만으로는 "지출을 줄이려면" 같은 질문에 수입 전망으로
+   답하게 된다. 질문에서 핵심을 읽어 판정 첫 줄·행동·궁금증을 그 핵심에 맞춘다.
+   의도가 안 잡히면 주제 기본 판정 그대로 간다. 속마음은 마음 종류만이라 제외. */
+let askIntent=null;
+const INTENTS=[
+ {topic:'money',re:/지출|줄이|아끼|절약|소비|낭비|쓸데없|새는 돈|돈이 새/,
+  main:{yes:'지출을 줄일 수 있는 쪽으로 보여요',no:'지출을 줄이기가 쉽지 않은 쪽으로 보여요',split:'지출이 줄지는 아직 갈려요'},
+  act:{yes:'고정비와 구독부터 적어 보고 안 쓰는 것 하나를 오늘 끊으세요',no:'한 달 지출을 적어 놓고 새는 곳 큰 것부터 막으세요',split:'줄일 지출과 못 줄일 지출을 숫자로 갈라 적어 두세요'},
+  q:'어느 지출부터 끊어야 돈이 남을지가 궁금해지는 지점이에요'},
+ {topic:'money',re:/모으|모을|저축|남기/,
+  main:{yes:'돈을 남길 수 있는 쪽으로 보여요',no:'돈을 남기기가 쉽지 않은 쪽으로 보여요',split:'돈이 남을지는 아직 갈려요'},
+  act:{yes:'들어오는 날 남길 몫부터 따로 떼어 두세요',no:'남기려 하기 전에 새는 곳부터 막으세요',split:'남길 몫을 먼저 정하고 나머지로 쓰세요'},
+  q:'남긴 돈을 어디에 두어야 안 새어 나갈지가 궁금해지는 지점이에요'},
+ {topic:'money',re:/빚|대출|갚|상환/,
+  main:{yes:'갚아 나갈 수 있는 쪽으로 보여요',no:'갚기가 버거운 쪽으로 보여요',split:'갚아 나갈 수 있을지는 아직 갈려요'},
+  act:{yes:'갚을 순서와 날짜를 숫자로 정해 두세요',no:'새로 빌리기 전에 갚을 몫부터 숫자로 적어 두세요',split:'갚을 몫과 미룰 몫을 갈라 적어 두세요'},
+  q:'어느 몫부터 갚아야 숨통이 트일지가 궁금해지는 지점이에요'},
+ {topic:'money',re:/투자|주식|코인|넣을까|사도 될/,
+  main:{yes:'넣기 전에 조건을 따져 볼 만한 쪽으로 보여요',no:'지금은 넣기보다 지키는 쪽이 나아 보여요',split:'넣을지 지킬지는 아직 갈려요'},
+  act:{yes:'잃어도 되는 몫만 정해 두고 그 안에서만 움직이세요',no:'지금은 새로 넣지 말고 있는 몫부터 지키세요',split:'넣을 몫과 지킬 몫을 먼저 가르세요'},
+  q:'잃으면 어디까지 버틸 수 있는지가 궁금해지는 지점이에요'},
+ {topic:'work',re:/이직|옮기|퇴사|그만둘|그만 둘|새 직장|나가야/,
+  main:{yes:'옮기는 쪽이 나을 수 있어요',no:'지금 옮기기보다 버티는 쪽이 나아 보여요',split:'옮길지 버틸지는 아직 갈려요'},
+  act:{yes:'옮길 곳 조건을 숫자와 날짜로 확인하고 정하세요',no:'옮기기 전에 지금 자리에서 바꿀 수 있는 것부터 보세요',split:'옮길 조건과 버틸 조건을 나란히 적어 보세요'},
+  q:'옮긴 뒤에 무엇이 달라져야 후회가 없을지가 궁금해지는 지점이에요'},
+ {topic:'work',re:/승진|인정|평가|올라갈/,
+  main:{yes:'인정받을 가능성은 높아 보여요',no:'인정받기까지는 아직 멀어 보여요',split:'인정받을지는 아직 갈려요'},
+  act:{yes:'한 일은 말로만 넘기지 말고 결과로 남겨 두세요',no:'인정받으려 애쓰기보다 맡은 몫을 끝내는 데 힘을 두세요',split:'보여 줄 결과 하나를 먼저 만들어 두세요'},
+  q:'누가 그 결과를 알아봐야 할지가 궁금해지는 지점이에요'},
+ {topic:'contact',re:/먼저 연락|연락할까|연락해도|보낼까|내가 연락/,
+  main:{yes:'먼저 연락해도 되는 쪽으로 보여요',no:'지금 먼저 연락하기보다 기다리는 쪽이 나아 보여요',split:'먼저 연락할지는 아직 갈려요'},
+  act:{yes:'보낼 말은 하나로 좁혀 짧게 보내세요',no:'지금은 보내지 말고 상대 신호가 오는지 보세요',split:'보내기 전에 할 말이 하나인지부터 정하세요'},
+  q:'보낸 뒤 답이 어떤 모양으로 올지가 궁금해지는 지점이에요'},
+ {topic:'contact',re:/언제/,
+  main:{yes:'연락이 닿는 때가 가까워 보여요',no:'연락이 닿는 때는 아직 멀어 보여요',split:'연락이 닿는 때는 아직 갈려요'},
+  act:{yes:'연락이 닿으면 길게 쏟아내기보다 전할 말 하나만 골라 답하세요',no:'때를 재며 기다리기보다 내 생활 리듬을 먼저 챙기세요',split:'먼저 재촉하는 말은 접어 두고 신호가 어느 쪽으로 기우는지 보세요'},
+  q:'그때가 오면 왜 하필 지금인지가 궁금해지는 지점이에요'},
+ {topic:'reunion',re:/다시 만날까|돌아갈까|잡을까|붙잡/,
+  main:{yes:'다시 만나 볼 수 있는 쪽으로 보여요',no:'지금 다시 만나기보다 거리를 두는 쪽이 나아 보여요',split:'다시 만날지는 아직 갈려요'},
+  act:{yes:'다시 얘기할 기회가 오면 기준 하나부터 정하세요',no:'붙잡는 말보다 내 생활이 안정되는 쪽에 힘을 두세요',split:'다시 닿을 기회가 오면 달라진 행동이 있는지 먼저 보세요'},
+  q:'다시 만나면 예전 문제가 같은 모양으로 반복될지가 궁금해지는 지점이에요'},
+ {topic:'newlove',re:/언제/,
+  main:{yes:'새 인연이 닿는 때가 가까워 보여요',no:'새 인연이 닿는 때는 아직 멀어 보여요',split:'새 인연이 닿는 때는 아직 갈려요'},
+  act:{yes:'호감이 생기면 숨기지 말고 편하게 티를 내세요',no:'새 사람을 서둘러 들이기보다 지난 기준이 지금도 맞는지부터 보세요',split:'새 사람이 다가오면 서둘러 정하지 말고 태도가 이어지는지 보세요'},
+  q:'그 사람이 오래 갈 사람인지가 궁금해지는 지점이에요'},
+ {topic:'couple',re:/헤어질|그만 만날|끝낼|끝나/,
+  main:{yes:'헤어지기보다 이어지는 쪽으로 보여요',no:'헤어지는 쪽으로 기울 수 있어요',split:'이어질지 끝날지는 아직 갈려요'},
+  act:{yes:'맞춰 줄 것 하나와 지킬 선 하나를 오늘 분명히 하세요',no:'붙잡으려 맞추기만 하지 말고 지킬 선을 오늘 정하세요',split:'풀릴지 아닐지 재기보다 지킬 선 하나를 먼저 분명히 하세요'},
+  q:'붙잡는 이유가 정인지 습관인지가 궁금해지는 지점이에요'}
+];
+function detectIntent(q){
+ if(!q||topic.id==='mind')return null;
+ for(const it of INTENTS)if(it.topic===topic.id&&it.re.test(q))return it;
+ return null;
+}
+function intentKey(j){
+ const split=Math.abs(j.score)<=2&&((j.s==='yes'&&j.hwVerdict==='NO')||(j.s==='no'&&j.hwVerdict==='YES'));
+ return split?'split':j.s;
+}
+/* 단정 문장 완화: 질문만으로 알 수 없는 지난 일·앞일을 사실처럼 못 박지 않는다.
+   과거형으로 끝나는 원인 문장과 미래 단정만 가능성으로 바꾼다. */
+function soften(line){
+ if(/않았어요$/.test(line))return line;
+ return String(line||'')
+  .replace(/적이 있어요$/,'적이 있을 수 있어요')
+  .replace(/(있었|했|졌|왔|갔|됐|겼|썼|렸|났|었|았|였)어요$/,'$1을 수 있어요')
+  .replace(/드러나요$/,'드러날 수 있어요')
+  .replace(/게 돼요$/,'게 될 수 있어요')
+  .replace(/신뢰가 부러졌어요/,'신뢰가 부러져 있을 수 있어요');
+}
 function verdict(uni,hw,j){
  const hm=hwMotive(hw);
  if(topic.id==='mind'){
@@ -1039,9 +1110,10 @@ function verdict(uni,hw,j){
   money:'돈이 들어올지는 아직 갈려요',work:'일이 풀릴지는 아직 갈려요',family:'관계가 풀릴지는 아직 갈려요'};
  const split=Math.abs(j.score)<=2&&((j.s==='yes'&&hw.verdict==='NO')||(j.s==='no'&&hw.verdict==='YES'));
  let main=split?MID[topic.id]:topic.verdict[j.s];
+ if(askIntent)main=askIntent.main[split?'split':j.s];
  if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')main='지금은 먼저 닿기보다 당신 소식을 살피는 쪽에 더 마음이 가 있어요';
  let sub='';
- if(topic.id==='reunion'&&hw.name==='부러진 비녀')sub='하지만 신뢰가 부러졌어요';
+ if(topic.id==='reunion'&&hw.name==='부러진 비녀')sub='하지만 신뢰가 부러져 있을 수 있어요';
  else if(topic.id==='contact'&&j.s==='yes'&&hw.name==='보쌈')sub='다만 날선 반응으로 자기 할 말만 밀어붙이는 식으로 와요';
  else if(topic.id==='money'&&hw.name==='첩')sub='다만 들어온 돈이 쓸데없는 곳으로 새어 나갈 수 있어요';
  else if(split)sub=hm.m;
@@ -1069,7 +1141,7 @@ function story(uni,hw,j){
  }
  if(topic.id==='money'||topic.id==='work'){
   const sit=id=>(topic.id==='money'?MONEY2[id]:WORK2[id])[0];
-  if(topic.id==='work'&&has(uni,'death')&&(has(uni,'wands_king')||has(uni,'emperor')||has(uni,'pentacles_king')))
+  if(topic.id==='work'&&!askIntent&&has(uni,'death')&&(has(uni,'wands_king')||has(uni,'emperor')||has(uni,'pentacles_king')))
    return ['끝났다고 생각하지 마세요, 어지러워진 것부터 다시 정리하면 원래 자리로 돌아갈 길이 열려요',
            sit(uni[1].id),sit(uni[2].id),hwStoryLine(hw,j,hm.m)];
   if(topic.id==='money'&&hw.name==='첩')
@@ -1127,7 +1199,7 @@ function action(uni,hw,j){
           no:'설명하려 들지 마세요, 거리부터 두세요',
           split:'풀릴지 재기보다 챙길 범위와 거리부터 정해 두세요'}};
  if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return ['지금은 먼저 말을 던지기보다 보이는 모습 그대로 두세요','살피고 있는 중이라 급하게 반응하면 오히려 더 움츠러들어요'];
- const lines=[(A[topic.id]||A.contact)[splitA?'split':j.s]];
+ const lines=[askIntent?askIntent.act[splitA?'split':j.s]:(A[topic.id]||A.contact)[splitA?'split':j.s]];
  const topicHw=HW_TOPIC[hw.name]&&HW_TOPIC[hw.name][topic.id];
  const alt=HW_CAUTION_ALT[hw.name]&&HW_CAUTION_ALT[hw.name][topic.id];
  const okTopics=HW_CAUTION_TOPICS[hw.name];
@@ -1145,6 +1217,7 @@ function question(uni,hw,j,kind){
   return '그 마음이 호감인지 '+(kind||'익숙함')+'인지가 갈리는 지점이에요';
  }
  if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return '살피기만 하던 마음이 먼저 닿는 쪽으로 바뀌는 계기가 무엇일지가 궁금해지는 지점이에요';
+ if(askIntent)return askIntent.q;
  const splitQ=Math.abs(j.score)<=2&&((j.s==='yes'&&hw.verdict==='NO')||(j.s==='no'&&hw.verdict==='YES'));
  const Q={
   contact:{yes:'연락이 닿으면 왜 하필 지금인지가 궁금해지는 지점이에요',
@@ -1175,16 +1248,17 @@ function sec(title,lines){
  return '<div class="sec"><h4>'+esc(title)+'</h4>'+lines.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>';
 }
 function composeReading(uni,hw){
- const j=judge(uni,hw);
+ const j=judge(uni,hw); j.hwVerdict=hw.verdict;
  const pos=['원인','현재','결과'];
  const cards=uni.map((c,i)=>'<div class="card"><img src="../trial/'+esc(c.img)+'" alt="'+esc(c.name)+'" loading="lazy"><b>'+esc(c.name)+'</b><span>'+pos[i]+'</span></div>').join('')
   +'<div class="card hw"><img src="../trial/'+esc(hw.img)+'" alt="'+esc(hw.name)+'" loading="lazy"><b>'+esc(hw.name)+'</b><span>화선 한 장</span></div>';
  const q=$('question').value.trim();
- const v=verdict(uni,hw,j);
+ askIntent=detectIntent(q);
+ const v=verdict(uni,hw,j); if(v.sub)v.sub=soften(v.sub);
  const act=action(uni,hw,j);
  const strip=s=>String(s||'').replace(/^(다만|하지만) /,'');
  const seen={}; if(v.sub)seen[strip(v.sub)]=1;
- const storyLines=story(uni,hw,j).filter(l=>{const k=strip(l);if(seen[k])return false;seen[k]=1;return true});
+ const storyLines=story(uni,hw,j).map(soften).filter(l=>{const k=strip(l);if(seen[k])return false;seen[k]=1;return true});
  return '<div class="cards">'+cards+'</div>'
   +'<div class="ask-box'+(q?'':' solo')+'"><span class="ask-tag">'+esc(topic.name)+'</span>'+(q?'<p class="ask-q">'+esc(q)+'</p>':'')+'</div>'
   +'<p class="verdict">'+esc(v.main)+(v.sub?'<span class="verdict-sub">'+esc(v.sub)+'</span>':'')+'</p>'
