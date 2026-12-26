@@ -228,6 +228,7 @@
   .consult-line{margin:0 0 4px;font-size:13.5px;line-height:1.72;color:rgba(233,226,211,.88);letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere}
   .consult-line.last{margin-bottom:16px}
   .consult-btn{font-size:15.5px;font-weight:600;letter-spacing:.01em;padding:17px 20px;box-shadow:0 14px 34px -20px rgba(138,63,63,.95)}
+  .used-consult{margin-top:12px}
 </style>
 </head>
 <body>
@@ -256,6 +257,7 @@
     </div>
     <div class="btn-row"><button class="btn primary" id="draw" type="button">카드 뽑기 시작</button></div>
     <p class="remain" id="remain"></p>
+    <a class="btn accent consult-btn used-consult" id="usedConsult" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer" hidden>카카오톡 채널 1:1 상담</a>
     <p class="error" id="err" hidden>카드를 불러오지 못했어요, 잠시 뒤 다시 눌러 주세요</p>
   </section>
 
@@ -378,14 +380,14 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.to
 
 function used(){try{return Math.min(LIMIT,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){const m=document.cookie.match(/(?:^|; )hani_uni3_used_v1=(\d+)/);return m?Math.min(LIMIT,+m[1]):0}}
 function saveUsed(n){try{localStorage.setItem(KEY,String(n))}catch(e){} document.cookie=KEY+'='+n+'; Max-Age=31536000; Path=/hanitarot/uni3/; SameSite=Lax'}
-function remainText(){const left=unlock?LIMIT:LIMIT-used();$('remain').textContent=left>0?'무료 체험 '+left+'회 남았어요':'무료 체험 3회를 다 썼어요';$('draw').disabled=left<=0||busy}
+function remainText(){const left=unlock?LIMIT:LIMIT-used();$('remain').textContent=left>0?'무료 체험 '+left+'회 남았어요':'무료 체험 3회를 다 썼어요';$('draw').disabled=left<=0||busy;const uc=$('usedConsult');if(uc)uc.hidden=!(left<=0)}
 
 const chips=$('chips');
 TOPICS.forEach(t=>{const b=document.createElement('button');b.className='chip'+(t===topic?' on':'');b.type='button';b.innerHTML='<b>'+esc(t.name)+'</b>';b.onclick=()=>{topic=t;[...chips.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};chips.appendChild(b)});
 
 async function load(){
  if(decks)return decks;
- const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261226d',{cache:'no-store'})]);
+ const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261226e',{cache:'no-store'})]);
  if(!a.ok||!b.ok)throw new Error('load');
  const cj=await a.json(),hj=await b.json();
  decks={uni:cj.cards.filter(c=>c.available!==false&&WAITE[c.id]),hw:hj.cards.filter(c=>c.available!==false)};

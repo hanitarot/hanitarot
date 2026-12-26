@@ -3,7 +3,7 @@
    · 이미지 · 스크립트 등 정적 파일: 캐시 우선 + 백그라운드 갱신
    · 첫 설치 때는 허브 껍데기와 아이콘만 미리 받는다 — 카드·안내 이미지는
      실제로 열어 본 것만 필요할 때 캐시에 쌓여서 첫 로드가 가볍다 */
-const VERSION = 'v4-0-5';
+const VERSION = 'v4-0-6';
 const CACHE = 'hanitarot-hub-' + VERSION;
 const SCOPE = self.registration.scope;
 
