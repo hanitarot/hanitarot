@@ -1284,10 +1284,10 @@ function composeReading(uni,hw){
  const storyLines=story(uni,hw,j).map(soften).filter(l=>{const k=strip(l);if(seen[k])return false;seen[k]=1;return true});
   const splitQ=Math.abs(j.score)<=2&&((j.s==='yes'&&hw.verdict==='NO')||(j.s==='no'&&hw.verdict==='YES'));
   const hook=topic.id==='mind'
-   ?'마음의 방향은 나왔어요, 그 마음이 행동으로 드러나는 계기가 다음 질문이에요'
-   :splitQ?'한쪽으로 정해지지 않은 판이에요, 어느 쪽으로 기울게 만드는 한 가지가 다음 질문이에요'
-   :j.s==='yes'?'열리는 쪽으로 나왔어요, 언제 어떻게 움직여야 놓치지 않는지가 다음 질문이에요'
-   :'지금은 막힌 쪽으로 나왔어요, 왜 막혔고 무엇부터 풀어야 할지가 다음 질문이에요';
+   ?'마음의 방향은 나왔어요, 다음은 그 마음을 어떻게 받아야 할지 정하는 거예요'
+   :splitQ?'한쪽으로 정해지지 않은 판이에요, 다음은 어느 쪽에 무게를 둘지 정하는 거예요'
+   :j.s==='yes'?'열리는 쪽으로 나왔어요, 다음은 그다음 단계와 시기를 정하는 거예요'
+   :'지금은 막힌 쪽으로 나왔어요, 다음은 내 몫을 정리하고 다른 길을 정하는 거예요';
   const leftAfter=unlock?LIMIT:Math.max(0,LIMIT-(used()+1));
   const remainLine=leftAfter>0
    ?'무료 '+leftAfter+'회 남았어요, 다른 질문은 다시 뽑기로 보고 이 질문을 이어가려면 채널로 오세요'
