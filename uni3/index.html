@@ -454,7 +454,8 @@ const HW_MOTIVE={
  '사약':{m:'여기서 닫혀요',c:'닫힌 문을 다시 열려 들지 마세요'}};
 /* 주제별 화선 읽기 — 첩 금전은 없는 거래를 전제하지 않고 돈 새는 방향 주의로만 읽는다 */
 const HW_TOPIC={
- '첩':{money:{m:'들어오는 몫은 분명한데, 손에 쥐기도 전에 쓸데없는 곳으로 새어 나갈 수 있어요',c:'들어온 돈은 쓸 곳부터 정해 두세요, 정해 두지 않은 돈이 먼저 빠져나가요'}}
+ '첩':{money:{m:'들어오는 몫은 분명한데, 손에 쥐기도 전에 쓸데없는 곳으로 새어 나갈 수 있어요',c:'들어온 돈은 쓸 곳부터 정해 두세요, 정해 두지 않은 돈이 먼저 빠져나가요'}},
+ '사랑방':{contact:{m:'주변에서 마주칠 때 닿는 연락이에요',c:'모인 분위기로 판정하지 마세요'}}
 };
 function hwMotive(hw){
  if(HW_TOPIC[hw.name]&&HW_TOPIC[hw.name][topic.id])return HW_TOPIC[hw.name][topic.id];
@@ -572,7 +573,8 @@ function verdictLines(uni,hw,j){
  const hm=hwMotive(hw);
  if(topic.id==='mind'){
   const kind=mindKind(uni,hw);
-  return{main:KIND_LINE[kind]||KIND_LINE['익숙함'],sub:hm.m,kind:kind};
+  const clash=(['부담','닫힘','무관심','자존심'].indexOf(kind)>=0&&hw.verdict==='YES')||(kind==='호감'&&hw.verdict==='NO');
+  return{main:KIND_LINE[kind]||KIND_LINE['익숙함'],sub:(clash?'다만 ':'')+hm.m,kind:kind};
  }
  const main=topic.verdict[j.s];
  let sub='';
@@ -683,7 +685,7 @@ function sceneLines(uni,hw,isSit,j,kind){
    contact:['연락이 늦어진 바탕에는 '+ig(a[0])+' 깔려 있고\n지금은 '+ig(a[1])+' 앞에 서 있어요',
             '먼저 움직이는 쪽은 '+a[2]+'에 달려 있어요'],
    reunion:['헤어진 바탕에는 '+ig(a[0])+' 남았고\n지금은 '+ig(a[1])+' 그 빈틈을 대신하고 있어요',
-            d[2]<0?'돌아와도 '+ig(a[2])+' 그대로면 같은 모양이 반복돼요':(j&&j.s==='yes'?'돌아오는 길은 '+a[2]+'에서 열려요':'돌아오는 길은 '+a[2]+'에서 막혀 있어요')],
+            d[2]<0?'돌아와도 '+ig(a[2])+' 그대로면 같은 모양이 반복돼요':(j&&j.s==='yes'?'돌아오는 쪽은 '+a[2]+'에 달려 있어요':'돌아오는 길은 '+a[2]+'에서 막혀 있어요')],
    mind:['마음 바탕에는 '+ig(a[0])+' 있고\n지금 겉으로 드러나는 건 '+ieyo(a[1]),
          '행동으로 옮길지는 '+ig(a[2])+' 정해요'],
    newlove:['새 사람을 보기 전에 '+ig(a[0])+' 먼저 끼어들고\n지금은 '+ig(a[1])+' 앞에 있어요',
@@ -708,7 +710,7 @@ function psychLines(uni,hw,isSit){
  if(isSit){
   const a=uni.map(att);
   if(topic.id==='money')return [brk('돈에서 재는 건 '+a[1]+'이고\n남는 쪽은 '+a[2]+'에 달려 있어요')];
-  return [brk('일에서 재는 건 '+a[1]+'이고\n순서가 틀어지는 건 '+a[2]+' 때문이에요')];
+  return [brk('일에서 재는 건 '+a[1]+'이고\n끝에 남는 건 '+ieyo(a[2]))];
  }
  const out=[];
  const line=c=>{
@@ -716,6 +718,7 @@ function psychLines(uni,hw,isSit){
   const fx=FIX[c.id]&&FIX[c.id].d;
   if(fx)s=s.replace(fx[0],fx[1]);
   s=s.replace(/나와의 일을 과제처럼/,'나와의 관계를 과제처럼').replace(/생각이 안 바뀌는 상태가 돼요/,'생각이 안 바뀌어요').replace(/, 길게 보면 본인이 당해요/,'');
+  if(topic.id==='family'||topic.id==='newlove')s=s.replace(/, 다시 생각한다고 돌아오려는 뜻은 아니에요/,'');;
   return s;
  };
  const subj=topic.id==='newlove'?'':'상대는 ';
@@ -769,7 +772,7 @@ const ACTION2={
  couple:{yes:['오늘은 맞춰 줄 것 하나와 지킬 선 하나를 분명히 하세요','서운한 건 쌓지 말고 오늘 하나만 분명히 말하세요','맞춰주는 몫이 기울면 바로 말하세요, 쌓이면 터져요','정은 표현하고 조건은 숫자로 가르세요'],
          no:['붙잡는 말을 늘리지 마세요, 내려놓을 것부터 가려내세요','맞춰주기만 하지 마세요, 지킬 선을 오늘 정하세요','같은 싸움을 반복하면 답은 정해져 있어요, 받아들이세요','오늘은 결론을 미루지 마세요, 내 몫부터 챙기세요']},
  money:{yes:['들어오는 몫의 날짜와 금액을 오늘 숫자로 확인하세요','들어온 몫은 쓸 곳과 남길 몫을 오늘 가르세요','받을 돈은 말로 받지 말고 날짜를 박아 두세요','들어오는 돈일수록 먼저 떼어 두세요'],
-        no:['새는 지출 하나를 오늘 바로 막으세요','새로 벌리기 전에 새는 곳부터 오늘 막으세요','쉽게 들어오는 돈은 내 돈이 아니에요, 손대지 마세요','오늘은 큰 지출을 접으세요, 내일 다시 보세요']},
+        no:['새는 지출 하나를 오늘 바로 막으세요','새로 벌리기 전에 새는 곳부터 오늘 막으세요','오늘은 새 지출을 접으세요, 들어오는 몫부터 확인하세요','오늘은 큰 지출을 접으세요, 내일 다시 보세요']},
  work:{yes:['지금 맡을 몫을 오늘 분명히 정하세요','맡을 일과 넘길 일을 오늘 가르세요','인정받는 몫은 조건으로 바꿔 달라고 하세요','순서를 정하고 급한 것 하나부터 끝내세요'],
        no:['버티는 이유를 오늘 적어 보고 아니면 옮길 준비를 시작하세요','버틸 이유가 없으면 옮길 준비를 오늘 시작하세요','끝난 방식은 접으세요, 원래 자리부터 다시 정리하세요','오늘은 결론을 서두르지 말고 급한 것 하나씩 정리하세요']},
  family:{yes:['먼저 안부를 건네되 맞춰 줄 범위를 정해 두세요','챙길 범위만 정하고 그 밖은 넘기지 마세요','가까운 사이라도 몫은 분명히 가르세요','말은 짧게 하고 행동으로 확인하세요'],
@@ -839,7 +842,7 @@ function composeReading(uni,hw){
    +sec('장면',sceneLines(uni,hw,isSit,j,v.kind))
    +sec('심리',psychLines(uni,hw,isSit))
    +sec('행동',actionLines(uni,hw,j,v.kind))
-   +sec('궁금증',[brk(hashPick((QUESTION2[topic.id]||QUESTION2.contact)[j.s],uni,hw,11))])
+   +sec('궁금증',[brk(hashPick((function(){let pool=(QUESTION2[topic.id]||QUESTION2.contact)[j.s];if(topic.id==='mind'&&v.kind!=='미련')pool=pool.filter(q=>q.indexOf('미련')<0);return pool;})(),uni,hw,11))])
   +'</div>'
   +'<div class="consult">'
    +'<a class="btn accent consult-btn" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카카오톡 채널 1:1 상담</a>'
