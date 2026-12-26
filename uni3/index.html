@@ -392,11 +392,21 @@ function judge(uni,hw){
  /* 불씨는 조건부라 점수에 0으로 붙는다. 카드 조합이 연락 쪽으로 강하면 그 판정을 덮지 않는다 */
  if(hw.name==='옥새')return{s:'yes',score:99};
  if(hw.name==='사약')return{s:'no',score:-99};
- const d=uni.map(c=>WAITE[c.id].dir);
+ const d=uni.map(c=>{
+  /* 금전에서 컵6은 옛 방식·비교, 교황은 틀·얇은 이익, 컵여왕은 아쉬움이라 수입 쪽이 아니다 */
+  if(topic.id==='money'){
+   if(c.id==='cups_06'||c.id==='hierophant'||c.id==='cups_queen')return -1;
+  }
+  /* 연락·재회에서 세계는 자기 세계에 닫힌 쪽이다 */
+  if((topic.id==='contact'||topic.id==='reunion')&&c.id==='world')return -1;
+  return WAITE[c.id].dir;
+ });
  const h=hw.verdict==='YES'?2:hw.verdict==='NO'?((hw.grade==='치명타'||hw.grade==='절대')?-3:-2):0;
  const score=d[0]*1+d[1]*2+d[2]*3+h;
  if(score>0)return{s:'yes',score:score};
  if(score<0)return{s:'no',score:score};
+ /* 동점이어도 막는 카드가 둘 이상이면 높은 쪽으로 닫지 않는다 */
+ if(d.filter(x=>x<0).length>=2)return{s:'no',score:score};
  if(d[2]!==0)return{s:d[2]>0?'yes':'no',score:score};
  if(d[1]!==0)return{s:d[1]>0?'yes':'no',score:score};
  if(h!==0)return{s:h>0?'yes':'no',score:score};
@@ -744,7 +754,7 @@ const MONEY2={
   high_priestess:['돈은 정해진 만큼만 들어오니 새로 벌기보다 모으는 쪽이 맞아요','숫자를 안 열고 판단만 하면 함께 계산할 사람이 조건을 놓쳐요'],
   empress:['돈은 주고받는 몫이 넉넉해서 들어오는 쪽이 커요','받기만 기다리거나 쓰는 돈이 커지면 들어온 몫이 흩어져요'],
   emperor:['돈은 지금 가진 걸 지키는 쪽이 유리하고 쓸 기준도 잡혀 있어요','바뀌는 걸 두려워 틀어쥐면 새 수입까지 닫혀요'],
-  hierophant:['돈은 들어와도 남는 게 얇아 쓸 몫을 다시 짜야 하는 때예요','틀에 끼워 맞추려 들면 실제 조건보다 겉치레만 남아요'],
+  hierophant:['혼자 틀 안에서 버티기보다 조언을 구해 돈 계획을 다시 짜야 하는 때예요','틀에 끼워 맞추려 들면 실제 조건보다 겉치레만 남아요'],
   lovers:['돈은 고를 길이 둘로 갈라져 어느 쪽을 택하느냐에 따라 남는 몫이 달라져요','조건과 책임을 안 보고 끌리는 대로만 고르면 나중에 발목이 잡혀요'],
   chariot:['지금은 속도를 붙여 밀어붙이면 돈이 따라 들어와요','무리하게 속도만 밀면 중간에 방향이 틀어져요'],
   strength:['돈은 한 번에 크게 들어오지 않으니 묶어 두고 기다려야 정리돼요','참기만 하다 터지면 그동안 모은 돈도 한 번에 무너져요'],
@@ -780,14 +790,14 @@ const MONEY2={
   cups_03:['돈은 여럿이 모여 어울릴 때 풀리고 분위기가 돈을 움직여요','분위기만 좋고 실속이 없으면 돈이 흐지부지돼요'],
   cups_04:['지금은 지쳐서 의욕이 떨어져 좋은 돈 제안도 눈에 안 들어와요','새 기회를 무관심으로 넘기면 더 정체돼요'],
   cups_05:['지금은 이미 나간 돈만 보고 있어 손에 남은 기회를 놓치고 있어요','이미 나간 것만 붙잡으면 남은 것도 놓쳐요'],
-  cups_06:['돈은 예전에 해 본 방식대로 다시 움직이고 있어요','옛 방식만 고집하면 지금 조건과 안 맞아요'],
+  cups_06:['예전 벌던 때와 견주면 지금 몫이 작게 느껴져 마음이 거기에 머물러 있어요','예전과 비교하는 동안 지금 조건에 맞는 계획이 늦어져요'],
   cups_07:['지금은 머릿속 그림만 크고 손에 잡히는 돈은 아직 없어요','노력했다고 착각하면 돈만 새어 나가요'],
   cups_08:['돈은 들어오지 않고 있어 나가는 돈이 먼저 눈에 밟혀요','희망이 안 보인다고 성급히 떠나면 다른 길도 놓쳐요'],
   cups_09:['돈은 만족할 만큼 들어오고 있어 쓸 여유가 있어요','지금 만족에 머물면 늘어나는 게 없어요'],
   cups_10:['지금은 생활이 안정될 만큼 돈이 들어오고 있어 마음도 놓여요','겉으로 완성돼 보여도 실제 조건 차이를 안 보면 무너져요'],
   cups_page:['지금은 돈 감각과 아이디어는 좋지만 준비가 덜 돼 있어요','기분 따라 움직이면 돈이 흔들려요'],
   cups_knight:['지금은 호의적인 돈 제안이 오고 있지만 실제 조건은 약해요','말만 다정하고 조건이 안 맞으면 나중에 흔들려요'],
-  cups_queen:['지금은 돈에서 남은 아쉬움이 커서 지난 몫에 마음이 머물러 있어요','서운함을 말하지 않고 쌓아 두면 받을 돈까지 막혀요'],
+  cups_queen:['아쉬움이 커서 지난 몫을 붙잡고 있어 새 돈이 들어올 자리가 좁아요','서운함을 말하지 않고 쌓아 두면 받을 돈까지 막혀요'],
   cups_king:['지금은 돈 얘기에서는 분위기만 맞추고 정작 책임질 몫은 비어 있어요','좋은 사람인 척하다 책임을 회피하면 신뢰를 잃어요'],
   ace_swords:['지금은 지출을 단호하게 정리하고 끊을 건 끊는 때예요','너무 날카롭게 자르면 함께 갈 사람이 상처를 받아요'],
   swords_02:['지금은 들어오는 돈과 나가는 돈을 맞추지 못해 결정을 미루고 있어요','결정을 피하면 상황이 더 꼬여요'],
@@ -1135,6 +1145,8 @@ function story(uni,hw,j){
   const lines=[a.past,b.heart,c.heart];
   if(uni[2].id==='swords_07'&&hw.name==='참회')
    lines.push('미안하다는 말 뒤에 자기 몫을 챙기는 계산이 같이 있는 마음이에요');
+  else if(hw.name==='통성명')
+   lines.push('서로 이름을 밝히고 인사를 트려는 마음은 있어요');
   else if(hw.verdict==='NO'&&hw.name!=='사약'&&hw.name!=='족두리')
    lines.push(hm.m);
   return lines;
@@ -1147,6 +1159,11 @@ function story(uni,hw,j){
   if(topic.id==='money'&&hw.name==='첩')
    return [sit(uni[0].id),sit(uni[1].id),sit(uni[2].id),
            '돈은 들어와도 쉽게 들어오는 돈은 쉽게 나갈 수 있고, 쉽게 얻은 돈은 내 돈이 아니에요'];
+  if(topic.id==='money'&&has(uni,'cups_06')&&has(uni,'hierophant'))
+   return [sit(uni[0].id),
+    '예전과 비교하면 지금이 더 답답하게 느껴지지만, 그 기준으로 계획을 세우면 계속 어긋나요',
+    '지금 틀을 깨고 계획을 새로 세워야 하고, 혼자 정하기보다 조언이나 도움을 받는 쪽이 나아요',
+    hwStoryLine(hw,j,hm.m)].filter(Boolean);
   return [sit(uni[0].id),contrastLine(uni[1].id,sit(uni[1].id).replace(/^지금은 /,''),j),contrastLine(uni[2].id,sit(uni[2].id).replace(/^지금은 /,''),j),hwStoryLine(hw,j,hm.m)].filter(Boolean);
  }
  if(topic.id==='contact'&&has(uni,'cups_07')&&has(uni,'moon')){
@@ -1200,6 +1217,8 @@ function action(uni,hw,j){
           split:'풀릴지 재기보다 챙길 범위와 거리부터 정해 두세요'}};
  if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return ['지금은 먼저 말을 던지기보다 보이는 모습 그대로 두세요','살피고 있는 중이라 급하게 반응하면 오히려 더 움츠러들어요'];
  const lines=[askIntent?askIntent.act[splitA?'split':j.s]:(A[topic.id]||A.contact)[splitA?'split':j.s]];
+ if(topic.id==='money'&&j.s==='no'&&has(uni,'hierophant'))
+  lines[0]='예전 방식은 접고, 조언을 구할 사람부터 정해 돈 계획을 새로 짜세요';
  const topicHw=HW_TOPIC[hw.name]&&HW_TOPIC[hw.name][topic.id];
  const alt=HW_CAUTION_ALT[hw.name]&&HW_CAUTION_ALT[hw.name][topic.id];
  const okTopics=HW_CAUTION_TOPICS[hw.name];
@@ -1217,6 +1236,7 @@ function question(uni,hw,j,kind){
   return '그 마음이 호감인지 '+(kind||'익숙함')+'인지가 갈리는 지점이에요';
  }
  if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return '살피기만 하던 마음이 먼저 닿는 쪽으로 바뀌는 계기가 무엇일지가 궁금해지는 지점이에요';
+ if(hw.name==='사약')return '남은 마음이 미련인지, 정리해야 할 몫인지가 궁금해지는 지점이에요';
  if(askIntent)return askIntent.q;
  const splitQ=Math.abs(j.score)<=2&&((j.s==='yes'&&hw.verdict==='NO')||(j.s==='no'&&hw.verdict==='YES'));
  const Q={
