@@ -297,7 +297,7 @@ const TOPICS=[
  {id:'contact',name:'연락운',verdict:{yes:'연락은 와요',no:'연락은 안 와요',cond:'조건이 붙을 때만 연락이 와요'}},
  {id:'reunion',name:'재회',verdict:{yes:'재회는 돼요',no:'재회는 안 돼요',cond:'조건이 붙을 때만 재회가 돼요'}},
  {id:'mind',name:'속마음',verdict:{yes:'상대 마음은 있어요',no:'상대 마음은 움직이지 않아요',cond:'상대 마음은 있으나 조건에 걸려 있어요'}},
- {id:'newlove',name:'새로운 연애',verdict:{yes:'새 연애는 시작돼요',no:'새 연애는 지금 시작되지 않아요',cond:'조건이 붙을 때만 새 연애가 시작돼요'}},
+ {id:'newlove',name:'새로운 연애',verdict:{yes:'새 연애는 시작돼요',no:'아직 새 인연이 생길 시기가 아니에요',cond:'조건이 붙을 때만 새 연애가 시작돼요'}},
  {id:'couple',name:'연애 중',verdict:{yes:'관계는 이어져요',no:'관계는 이대로 이어지기 어려워요',cond:'조건이 붙을 때만 관계가 이어져요'}},
  {id:'money',name:'금전',verdict:{yes:'돈은 들어와요',no:'돈은 지금 들어오지 않아요',cond:'조건이 붙을 때만 돈이 들어와요'}},
  {id:'work',name:'직장/일',verdict:{yes:'일은 풀려요',no:'일은 지금 풀리지 않아요',cond:'조건이 붙을 때만 일이 풀려요'}},
@@ -385,7 +385,7 @@ TOPICS.forEach(t=>{const b=document.createElement('button');b.className='chip'+(
 
 async function load(){
  if(decks)return decks;
- const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261226a',{cache:'no-store'})]);
+ const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261226d',{cache:'no-store'})]);
  if(!a.ok||!b.ok)throw new Error('load');
  const cj=await a.json(),hj=await b.json();
  decks={uni:cj.cards.filter(c=>c.available!==false&&WAITE[c.id]),hw:hj.cards.filter(c=>c.available!==false)};
@@ -424,12 +424,17 @@ function ieyo(w){
 function brk(s){
  const t=String(s==null?'':s); let out='', last=0, m;
  const re=/(요|죠|다),\s+/g;
- while((m=re.exec(t))){out+=esc(t.slice(last,m.index+1))+'<br>';last=m.index+m[0].length}
+ while((m=re.exec(t))){
+  /* ~보다, 처럼 '다'가 어미가 아니라 비교 조사 끝인 경우는 문장 끝으로 보지 않는다 */
+  if(m[1]==='다'&&/보$/.test(t.slice(0,m.index))) continue;
+  out+=esc(t.slice(last,m.index+1))+'<br>';last=m.index+m[0].length;
+ }
  out+=esc(t.slice(last));
  return out;
 }
 function strength(uni,hw){
  if(hw.name==='사약')return'no';
+ if(hw.verdict==='NO'&&(hw.grade==='치명타'||hw.grade==='절대'))return'no';
  const dC=WAITE[uni[1].id].dir, dR=WAITE[uni[2].id].dir;
  const h=hw.verdict==='YES'?1:hw.verdict==='NO'?-1:0;
  if(dR>0)return h>0?'yes':'cond';
@@ -452,6 +457,11 @@ const HUMAN={
 function relLine(card,field){
  if(topic.id==='family'&&HUMAN[card.id]&&HUMAN[card.id][field])return HUMAN[card.id][field];
  let s=String((WAITE[card.id]||{})[field]||'');
+ if(topic.id!=='money'&&topic.id!=='work'){
+  s=s.replace(/일이 빨리 움직여/,'사이가 빨리 움직여')
+     .replace(/꾸준히 해 온 일이 빛을 보는/,'꾸준히 쌓아 온 사이가 결실을 보는')
+     .replace(/본인과의 일을 과제처럼/,'본인과의 관계를 과제처럼');
+ }
  s=s.replace(/^상대는\s+/,'').replace(/^다만\s+/,'');
  const fx=FIX[card.id]&&FIX[card.id][field];
  if(fx)s=s.replace(fx[0],fx[1]);
@@ -487,9 +497,22 @@ function sec(title,lines){
  if(!lines||!lines.length)return '';
  return '<div class="sec"><h4>'+esc(title)+'</h4>'+lines.map(t=>'<p>'+t+'</p>').join('')+'</div>';
 }
+/* 조건부(cond) 판정인데 화선 카드에 hold 문장이 없을 때(NO·YES 카드) — no/yes 조언을 그대로 쓰면 판정과 부딪히니 조건 확인형 중립 문장을 쓴다 */
+const COND_ADV={
+ contact:'연락이 올 조건이 무엇인지 먼저 확인하고, 그 조건이 실제로 채워지는지 본 뒤에 움직여요',
+ reunion:'재회가 될 조건이 무엇인지부터 확인하고, 상대가 실제로 그만큼 움직이는지 보고 판단해요',
+ mind:'마음이 열릴 조건이 무엇인지부터 보고, 그 조건이 맞는지 서두르지 말고 살펴요',
+ newlove:'새 인연이 붙을 조건이 무엇인지 먼저 확인하고, 조건이 맞기 전에는 마음을 앞서 보내지 않아요',
+ couple:'관계가 이어질 조건이 무엇인지부터 확인하고, 그 조건이 실제로 맞는지 천천히 봐요',
+ money:'돈이 들어올 조건이 무엇인지 먼저 확인하고, 조건이 맞기 전에는 지출부터 줄여요',
+ work:'일이 풀릴 조건이 무엇인지 먼저 확인하고, 그 조건이 채워지는지 본 뒤에 움직여요',
+ family:'관계가 풀릴 조건이 무엇인지부터 확인하고, 그 조건이 실제로 맞는지 천천히 봐요'
+};
 function adviceLines(s,hw){
  const trial=hw.trial[topic.id]||hw.trial.all||{};
- let raw=s==='yes'?(trial.yes||trial.hold||''):s==='no'?(trial.no||trial.hold||''):(trial.hold||trial.yes||trial.no||'');
+ let raw='';
+ if(s==='cond') raw=trial.hold||COND_ADV[topic.id]||'';
+ else raw=s==='yes'?(trial.yes||trial.hold||''):(trial.no||trial.hold||'');
  if(!raw)raw=hw.guide||'';
  return raw?[brk(cleanHw(raw))]:[];
 }
