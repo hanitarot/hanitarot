@@ -330,7 +330,7 @@ TOPICS.forEach(t=>{const b=document.createElement('button');b.className='chip'+(
 
 async function load(){
  if(decks)return decks;
- const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261226q',{cache:'no-store'})]);
+ const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261226r',{cache:'no-store'})]);
  if(!a.ok||!b.ok)throw new Error('load');
  const cj=await a.json(),hj=await b.json();
  decks={uni:cj.cards.filter(c=>c.available!==false&&WAITE[c.id]),hw:hj.cards.filter(c=>c.available!==false)};
