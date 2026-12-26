@@ -441,7 +441,7 @@ const HW_MOTIVE={
  '연서':{m:'글로 마음을 전해요',c:'글에 다 쏟지 말고 할 말만 남기세요'},
  '온돌':{m:'편안함과 배려로 몸과 마음이 녹아내려요',c:'편하다는 이유로 선을 흐리지 마세요'},
  '은괴':{m:'실물이 손에 잡혀요',c:'잡힌 몫을 문서로 남기세요'},
- '자객':{m:'말없이 끊고 사라져요',c:'사라진 뒤를 쫓지 마세요'},
+ '자객':{m:'겉으로는 끊고 사라진 것처럼 있어도 뒤에서는 계속 보고 있어요',c:'보이고 있는 중이니 급하게 반응하지 마세요'},
  '장원':{m:'인정받고 이름이 올라요',c:'인정에 취해 다음 조건을 놓치지 마세요'},
  '족두리':{m:'격식을 갖춰 맺어져요',c:'격식 뒤 조건을 확인하세요'},
  '중매':{m:'사이에 사람이 있어야 붙어요',c:'중간 말만 믿지 말고 직접 확인하세요'},
@@ -940,7 +940,8 @@ function verdict(uni,hw,j){
   newlove:'새 인연이 들어올지는 아직 갈려요',couple:'관계가 이어질지는 아직 갈려요',
   money:'돈이 들어올지는 아직 갈려요',work:'일이 풀릴지는 아직 갈려요',family:'관계가 풀릴지는 아직 갈려요'};
  const split=Math.abs(j.score)<=2&&((j.s==='yes'&&hw.verdict==='NO')||(j.s==='no'&&hw.verdict==='YES'));
- const main=split?MID[topic.id]:topic.verdict[j.s];
+ let main=split?MID[topic.id]:topic.verdict[j.s];
+ if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')main='지금은 연락보다 당신이 어떻게 지내는지, 어떤 마음인지를 더 궁금해해요';
  let sub='';
  if(topic.id==='reunion'&&hw.name==='부러진 비녀')sub='하지만 신뢰가 부러졌어요';
  else if(topic.id==='contact'&&j.s==='yes'&&hw.name==='보쌈')sub='다만 날선 반응으로 자기 할 말만 밀어붙이는 식으로 와요';
@@ -993,6 +994,7 @@ function story(uni,hw,j){
   else if(['부러진 비녀','보쌈','자객'].indexOf(hw.name)<0)lines.push(hwStoryLine(hw,j,hm.m));
   return lines;
  }
+ if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return [a.past,b.now,'겉으로는 아무렇지 않은 척해도 뒤에서는 당신 소식과 반응을 계속 염탐하고 있어요','지금 바로 연락이 오지는 않아도 보고 있는 눈은 아직 안 거뒀어요'];
  const lines=[a.past,b.now,c.next];
  if(hw.name==='사약')lines.push(topic.id==='contact'?'여기서 닫으려는 쪽이라 기다려도 먼저 닿지 않아요':'여기서 닫으려는 쪽이라 붙들수록 힘만 빠져요');
  else if(['부러진 비녀','보쌈','자객'].indexOf(hw.name)>=0){}
@@ -1018,6 +1020,7 @@ function action(uni,hw,j){
         no:'끝난 방식은 접으세요, 원래 자리부터 다시 정리하세요'},
   family:{yes:'챙길 범위만 정하고 그 밖은 넘기지 마세요',
           no:'설명하려 들지 마세요, 거리부터 두세요'}};
+ if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return ['지금은 먼저 연락을 던지기보다 보이는 모습 그대로 두세요','상대가 보고 있는 중이라 급하게 반응하면 오히려 더 움츠러들어요'];
  const lines=[(A[topic.id]||A.contact)[j.s]];
  const topicHw=HW_TOPIC[hw.name]&&HW_TOPIC[hw.name][topic.id];
  const alt=HW_CAUTION_ALT[hw.name]&&HW_CAUTION_ALT[hw.name][topic.id];
@@ -1034,8 +1037,9 @@ function question(uni,hw,j,kind){
   if(kind==='닫힘'||kind==='무관심')return '그 마음이 아예 식은 건지, 닫아 둔 건지는 따로 봐야 해요';
   return '그 마음이 호감인지 '+(kind||'익숙함')+'인지가 갈리는 쪽은 따로 봐야 해요';
  }
+ if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return '그 염탐이 연락으로 바뀌는 때는 따로 봐야 해요';
  const Q={
-  contact:{yes:'그 연락이 보고 싶어서 오는 건지, 자기 할 말만 하고 빠지는 건지는 따로 봐야 해요',
+  contact:{yes:'연락이 오면 그 사람의 의도를 신중하게 파악해 보세요',
            no:'막힌 이유가 언제 무엇으로 바뀌는지는 따로 봐야 해요'},
   reunion:{yes:'다시 만난 뒤 예전 문제가 반복되는지는 따로 봐야 해요',
            no:'남은 미련이 언제 식는지는 따로 봐야 해요'},
