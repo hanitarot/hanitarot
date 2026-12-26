@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="하니타로">
-<meta name="description" content="하니타로 — 타로 심리 상담 · 화선 오라클 무료 체험 · 오늘의 운세 · 상담 안내와 가격표">
+<meta name="description" content="하니타로 — 타로 심리 상담 · 상담 안내와 가격표 · 상담 후기">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanitarot.github.io/hanitarot/">
 <meta property="og:site_name" content="하니타로">
@@ -170,6 +170,7 @@
   .guide-thumb:active{transform:scale(.97)}
 
   /* SNS */
+  .review-note{margin:0 2px 12px;font-size:13px;line-height:1.55;color:#b9bcc4;word-break:keep-all}
   .sns-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .sns{
     display:flex;align-items:center;gap:11px;min-height:72px;padding:15px 14px;border-radius:16px;
@@ -362,33 +363,8 @@
 
   <main class="hub">
 
-    <section class="sec" aria-labelledby="sec-free">
-      <div class="sec-head"><h2 id="sec-free">타로 · 화선 무료로 보기</h2><span class="line" aria-hidden="true"></span></div>
-      <div class="fcards">
-        <a class="btn fcard" id="link-today" href="./trial/?subject=today&amp;ref=linkhub">
-          <span class="fc-top">
-            <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 14.6A7.8 7.8 0 0 1 9.4 4.8a7.9 7.9 0 1 0 9.8 9.8Z"/><path d="M17.2 4.2v2.4M16 5.4h2.4"/></svg>
-        </span>
-          </span>
-          <span class="bt"><b>오늘의 운세</b><small>오늘 하루 화선 확인</small></span>
-        </a>
-        <a class="btn fcard" id="link-trial" href="./trial/?ref=linkhub">
-          <span class="fc-top">
-            <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.8h7.2L18.5 8.6v10.4a1.2 1.2 0 0 1-1.2 1.2H6.5a1.2 1.2 0 0 1-1.2-1.2V5a1.2 1.2 0 0 1 1.2-1.2Z"/><path d="M13.5 3.9v4.8h4.8"/><path d="M12 11.4v5.2M9.4 14h5.2"/></svg>
-        </span>
-          </span>
-          <span class="bt"><b>화선 오라클 1장</b><small>무료 체험 · 고민 한 가지</small></span>
-        </a>
-      </div>
-      <a class="btn btn-combo" id="link-uni3" href="./uni3/?ref=linkhub">
-        <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.2 3.6c.5 4.2 2.3 6 6.5 6.5-4.2.5-6 2.3-6.5 6.5-.5-4.2-2.3-6-6.5-6.5 4.2-.5 6-2.3 6.5-6.5Z"/><path d="M18.4 14.8c.22 1.5.85 2.13 2.35 2.35-1.5.22-2.13.85-2.35 2.35-.22-1.5-.85-2.13-2.35-2.35 1.5-.22 2.13-.85 2.35-2.35Z"/></svg>
-        </span>
-        <span class="bt"><b>타로카드 3 + 화선 오라클 1장</b><small>조금 더 자세한 시범 ver. 무료 3회</small></span>
-        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-      </a>
+    <section class="sec" aria-labelledby="sec-contact">
+      <div class="sec-head"><h2 id="sec-contact">상담 문의</h2><span class="line" aria-hidden="true"></span></div>
       <div class="cta-gap">
         <a class="btn btn-cta" id="link-kakao" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">
           <span class="ico" aria-hidden="true">
@@ -457,6 +433,18 @@
         <span class="bt"><b>앱으로 설치</b><small>홈 화면에 추가해서 앱처럼 열기</small></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
+    </section>
+    <section class="sec" aria-labelledby="sec-review">
+      <div class="sec-head"><h2 id="sec-review">상담 후기</h2><span class="line" aria-hidden="true"></span></div>
+      <p class="review-note">상담 후기는 인스타와 스레드 타로 계정에 쌓여 있어요<br>둘 다 같은 후기를 올려요, 편한 쪽에서 보세요</p>
+      <div class="sns-grid">
+        <a class="sns" href="https://www.instagram.com/hanitaro_t_21/" target="_blank" rel="noopener noreferrer">
+          <span class="sns-txt"><b>인스타 후기 보기</b><small>@hanitaro_t_21</small></span>
+        </a>
+        <a class="sns" href="https://www.threads.com/@hanitaro_t_21" target="_blank" rel="noopener noreferrer">
+          <span class="sns-txt"><b>스레드 후기 보기</b><small>@hanitaro_t_21</small></span>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -529,19 +517,6 @@
 (function () {
   'use strict';
 
-  /* ── ?ref= 패스스루 — 체험판·오늘의 운세 링크에 유입경로를 붙인다 (없으면 linkhub) ── */
-  var PICK_BASE = './trial/';
-  function cleanRef(v) {
-    return String(v || '').trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 30);
-  }
-  var ref = '';
-  try { ref = cleanRef(new URLSearchParams(location.search).get('ref')); } catch (e) {}
-  if (!ref) ref = 'linkhub';
-  var qsRef = '?ref=' + encodeURIComponent(ref);
-  var elTrial = document.getElementById('link-trial');
-  var elToday = document.getElementById('link-today');
-  if (elTrial) elTrial.href = PICK_BASE + qsRef;
-  if (elToday) elToday.href = PICK_BASE + '?subject=today&ref=' + encodeURIComponent(ref);
 
   /* ── 다크 라이트박스 — 상담 안내·가격표 모달과 자체 제작 덱 모달이 같은 동작을 쓴다 ── */
   function createLightbox(root) {
