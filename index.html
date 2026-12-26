@@ -278,6 +278,29 @@
   .acc-body{padding-top:11px;animation:accIn .24s cubic-bezier(.2,.8,.25,1) both}
   @keyframes accIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
+  /* 내담자 후기 — 가로 스와이프 슬라이드 */
+  .rev-carousel{
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    margin:0 -4px;padding:2px 4px 10px;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .rev-carousel::-webkit-scrollbar{display:none}
+  .rev-slide{
+    flex:0 0 76%;max-width:280px;scroll-snap-align:start;position:relative;display:block;
+    aspect-ratio:4/5;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;
+    background:#0d0d0f;border:1px solid rgba(236,230,216,.16);
+    transition:border-color .16s ease,transform .12s ease;
+  }
+  .rev-slide img{display:block;width:100%;height:100%;object-fit:contain;background:#0d0d0f;pointer-events:none;-webkit-user-drag:none}
+  .rev-slide:hover{border-color:rgba(236,230,216,.34)}
+  .rev-slide:active{transform:scale(.975)}
+  .rev-slide:focus-visible,.rev-more:focus-visible{outline:2px solid rgba(236,230,216,.65);outline-offset:2px}
+  .rev-empty{margin:0 0 2px;padding:18px 14px;border-radius:14px;border:1px dashed rgba(236,230,216,.20);background:rgba(236,230,216,.03);font-size:13px;line-height:1.55;color:#b9bcc4;text-align:center;word-break:keep-all}
+  .rev-dots{justify-content:flex-start;margin:-2px 0 10px}
+  .rev-more{display:inline-flex;align-items:center;gap:6px;padding:3px 0;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:#cfc7b6;text-decoration:none;border-bottom:1px solid rgba(236,230,216,.18)}
+  .rev-more:hover{color:#ece6d8;border-color:rgba(236,230,216,.4)}
+
   /* footer */
   .foot{margin-top:28px;padding-top:20px;border-top:1px solid rgba(236,230,216,.07);text-align:center;font-size:11.5px;letter-spacing:.14em;color:#8d93a0}
 
@@ -463,6 +486,20 @@
       </div>
     </details>
 
+    <details class="acc" id="acc-reviews">
+      <summary class="acc-head">
+        <span class="acc-dot" aria-hidden="true"></span>
+        <span class="acc-t"><b id="sec-reviews">내담자 후기</b><small>실제 상담 후기</small></span>
+        <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="acc-body">
+        <p class="rev-empty" id="rev-empty">후기를 불러오는 중</p>
+        <div class="rev-carousel" id="rev-carousel" role="region" aria-label="내담자 후기 슬라이드" hidden></div>
+        <div class="lb-dots rev-dots" id="rev-dots" hidden></div>
+        <a class="rev-more" href="./profile/#sec-review">전체 후기 보기 →</a>
+      </div>
+    </details>
+
     <section class="sec install-wrap" id="install-wrap" aria-label="앱 설치" hidden>
       <button class="install-row" id="btn-install" type="button" aria-haspopup="dialog">
         <span class="install-ico" aria-hidden="true">
@@ -508,6 +545,33 @@
         <button class="lb-dot" type="button" role="tab" aria-selected="false" aria-label="상담 안내 2장 · 타로 수강" data-i="1"></button>
         <button class="lb-dot" type="button" role="tab" aria-selected="false" aria-label="가격표" data-i="2"></button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- 내담자 후기 사진 라이트박스 -->
+<div class="lb" id="review-lightbox" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-panel" role="dialog" aria-modal="true" aria-labelledby="review-lb-title">
+    <div class="lb-head">
+      <div class="lb-title" id="review-lb-title">내담자 후기</div>
+      <div class="lb-count" aria-hidden="true"><b>1</b> / 1</div>
+      <button class="lb-close" type="button" aria-label="닫기" data-lb-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="lb-stage">
+      <div class="lb-track"></div>
+      <button class="lb-nav prev" type="button" aria-label="이전 후기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <button class="lb-nav next" type="button" aria-label="다음 후기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="lb-foot">
+      <div class="lb-caption" aria-live="polite"></div>
+      <div class="lb-dots" role="tablist" aria-label="내담자 후기 사진 선택"></div>
     </div>
   </div>
 </div>
@@ -727,6 +791,98 @@
   Array.prototype.forEach.call(document.querySelectorAll('.guide-thumb'), function (el) {
     el.addEventListener('click', function () { guideLb.open(parseInt(el.getAttribute('data-slide'), 10) || 0); });
   });
+
+  /* ── 내담자 후기 — profile/reviews 폴더에 올린 사진을 접었을 때 처음 열면 불러온다 ──
+     프로필 페이지와 같은 GitHub contents 목록을 쓰고, 파일명 날짜 내림차순으로 최신 사진이 먼저.
+     사진이 없으면 빈 안내를, 있으면 가로 슬라이드와 라이트박스를 채운다. */
+  (function setupReviews() {
+    var acc = document.getElementById('acc-reviews');
+    var car = document.getElementById('rev-carousel');
+    var empty = document.getElementById('rev-empty');
+    var dots = document.getElementById('rev-dots');
+    var lbRoot = document.getElementById('review-lightbox');
+    if (!acc || !car || !empty || !dots || !lbRoot) return;
+    var reviewLb = createLightbox(lbRoot);
+    var loaded = false;
+
+    function setDot(i) {
+      Array.prototype.forEach.call(dots.children, function (d, k) {
+        d.classList.toggle('on', k === i);
+      });
+    }
+    function activeIndex() {
+      var slides = car.children;
+      if (!slides.length) return 0;
+      var box = car.getBoundingClientRect();
+      var mid = box.left + box.width / 2;
+      var best = 0, bestD = Infinity;
+      for (var i = 0; i < slides.length; i++) {
+        var r = slides[i].getBoundingClientRect();
+        var d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      return best;
+    }
+    car.addEventListener('scroll', function () { setDot(activeIndex()); }, { passive: true });
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      fetch('https://api.github.com/repos/hanitarot/hanitarot/contents/profile/reviews?ref=main', {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      }).then(function (r) {
+        if (!r.ok) throw new Error('reviews ' + r.status);
+        return r.json();
+      }).then(function (items) {
+        var photos = (Array.isArray(items) ? items : []).filter(function (it) {
+          return it && it.type === 'file' && it.download_url && /\.(jpe?g|png|webp|gif|avif)$/i.test(it.name || '');
+        }).sort(function (a, b) { return String(b.name).localeCompare(String(a.name)); });
+        if (!photos.length) {
+          empty.textContent = '후기를 곧 올려 둘게요';
+          return;
+        }
+        reviewLb.mount(photos.map(function (it, k) {
+          var cap = String(it.name).replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+          return { src: it.download_url, alt: '내담자 후기 ' + (k + 1), cap: cap };
+        }));
+        var countEl = lbRoot.querySelector('.lb-count');
+        if (countEl && countEl.lastChild) countEl.lastChild.textContent = ' / ' + photos.length;
+        photos.forEach(function (it, k) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rev-slide';
+          btn.setAttribute('aria-label', '내담자 후기 ' + (k + 1) + ' 크게 보기');
+          var img = document.createElement('img');
+          img.src = it.download_url;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.draggable = false;
+          btn.appendChild(img);
+          btn.addEventListener('click', function () { reviewLb.open(k); });
+          car.appendChild(btn);
+
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'lb-dot' + (k === 0 ? ' on' : '');
+          dot.setAttribute('aria-label', '내담자 후기 ' + (k + 1) + ' 보기');
+          dot.addEventListener('click', function () {
+            var slides = car.children;
+            car.scrollTo({ left: slides[k].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
+          });
+          dots.appendChild(dot);
+        });
+        if (photos.length > 1) dots.hidden = false;
+        empty.hidden = true;
+        car.hidden = false;
+        setDot(0);
+      }).catch(function () {
+        empty.textContent = '후기를 불러오지 못했어요';
+      });
+    }
+
+    if (acc.open) load();
+    acc.addEventListener('toggle', function () { if (acc.open) load(); });
+  })();
 
   /* ── 앱으로 설치 — 설치 가능할 때만 조용히 보이고, 누를 때만 안내를 연다 ── */
   (function setupInstall() {
