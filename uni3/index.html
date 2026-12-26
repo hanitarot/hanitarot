@@ -455,7 +455,15 @@ const HW_MOTIVE={
 /* 주제별 화선 읽기 — 첩 금전은 없는 거래를 전제하지 않고 돈 새는 방향 주의로만 읽는다 */
 const HW_TOPIC={
  '첩':{money:{m:'들어오는 몫은 분명한데, 손에 쥐기도 전에 쓸데없는 곳으로 새어 나갈 수 있어요',c:'들어온 돈은 쓸 곳부터 정해 두세요, 정해 두지 않은 돈이 먼저 빠져나가요'}},
- '사랑방':{contact:{m:'주변에서 마주칠 때 닿는 연락이에요',c:'모인 분위기로 판정하지 마세요'}}
+ '사랑방':{contact:{m:'주변에서 마주칠 때 닿는 연락이에요',c:'모인 분위기로 판정하지 마세요'},money:{m:'사람이 모인 곳에서 돈이 갈라져요',c:'모인 분위기로 판정하지 마세요'},work:{m:'사람이 모인 곳에서 일이 갈라져요',c:'모인 분위기로 판정하지 마세요'}},
+ '참회':{money:{m:'밀린 몫을 정리해야 다음 돈이 열려요',c:'말로만 정리하지 말고 날짜와 금액으로 닫으세요'},work:{m:'잘못을 인정하고 바로잡아야 다음이 열려요',c:'말뿐인 사과로 닫지 말고 달라진 행동을 보이세요'}},
+ '봉선화':{money:{m:'조금씩 스며들어 쌓이는 몫이에요',c:'스며든 만큼 새는 곳도 확인하세요'},work:{m:'조금씩 스며들어 자리 잡는 일이에요',c:'스며든 만큼 선을 확인하세요'}},
+ '연서':{money:{m:'문서와 조건으로 남는 몫이에요',c:'조건을 글로 남기세요'},work:{m:'문서와 제안으로 닿는 일이에요',c:'할 말만 남기고 문서로 확인하세요'}},
+ '족두리':{money:{m:'격식을 갖춰 맺는 거래예요',c:'격식 뒤 조건을 숫자로 확인하세요'},work:{m:'격식을 갖춰 맺어지는 일이에요',c:'격식 뒤 조건을 확인하세요'}},
+ '첫날밤':{money:{m:'처음 맺는 거래예요',c:'처음의 속도로 전체를 정하지 마세요'},work:{m:'처음 맡는 일이에요',c:'처음의 속도로 전체를 정하지 마세요'}},
+ '합가':{money:{m:'돈이 한곳으로 모여요',c:'모이기 전에 몫과 규칙을 정하세요'},work:{m:'일이 한곳으로 모여요',c:'모이기 전에 몫과 규칙을 정하세요'}},
+ '중매':{money:{m:'사이에 사람이 있어야 붙는 돈이에요',c:'중간 말만 믿지 말고 직접 확인하세요'},work:{m:'사이에 사람이 있어야 붙는 일이에요',c:'중간 말만 믿지 말고 직접 확인하세요'}},
+ '통성명':{money:{m:'이름을 밝히고 시작하는 거래예요',c:'시작 전에 조건을 밝히세요'},work:{m:'이름을 밝히고 시작하는 일이에요',c:'시작 전에 조건을 밝히세요'}}
 };
 function hwMotive(hw){
  if(HW_TOPIC[hw.name]&&HW_TOPIC[hw.name][topic.id])return HW_TOPIC[hw.name][topic.id];
@@ -493,7 +501,7 @@ const KIND={
  cups_queen:'미련',cups_king:'의무감',ace_wands:'욕망',wands_page:'호기심',wands_knight:'욕망',
  wands_queen:'욕망',wands_king:'자존심',wands_02:'저울질',wands_04:'익숙함',wands_06:'인정욕구',
  devil:'욕망',world:'욕망',empress:'받고 싶은 마음',lovers:'끌림',star:'미련',temperance:'저울질',
- pentacles_02:'저울질',pentacles_queen:'저울질',hermit:'부담',hanged_man:'미련',death:'닫힘',tower:'자존심',moon:'부담',
+ pentacles_02:'저울질',pentacles_queen:'저울질',pentacles_03:'저울질',hermit:'부담',hanged_man:'미련',death:'닫힘',tower:'자존심',moon:'부담',
  high_priestess:'숨김',hierophant:'의무감',judgement:'의무감',emperor:'자존심',strength:'자존심',
  ace_swords:'닫힘',swords_10:'닫힘',pentacles_09:'자기만족',pentacles_10:'익숙함',pentacles_king:'저울질',
  chariot:'자존심',sun:'호감',magician:'인정욕구',fool:'호기심',wheel:'부담',justice:'의무감'};
@@ -710,7 +718,7 @@ function psychLines(uni,hw,isSit){
  if(isSit){
   const a=uni.map(att);
   if(topic.id==='money')return [brk('돈에서 재는 건 '+a[1]+'이고\n남는 쪽은 '+a[2]+'에 달려 있어요')];
-  return [brk('일에서 재는 건 '+a[1]+'이고\n끝에 남는 건 '+ieyo(a[2]))];
+  return [brk('일에서 재는 건 '+a[1]+'이고\n끝에 남는 모양은 '+a[2]+' 쪽이에요')];
  }
  const out=[];
  const line=c=>{
