@@ -418,6 +418,14 @@ function dirOf(id){
  }
  /* 연락·재회에서 세계는 자기 세계에 닫힌 쪽이다 */
  if((topic.id==='contact'||topic.id==='reunion')&&id==='world')return -1;
+ /* 연락에서 특별 대우 욕구(여황제)·기준과 주도권(황제)·알아주길 바람(컵 여왕)·
+    자기 우선 눈치(컵 왕)는 마음이 있어도 먼저 움직이지 않는 쪽이다.
+    성향을 연락 행동으로 자동 연결하지 않는다 */
+ if(topic.id==='contact'){
+  if(id==='empress')return 0;
+  if(id==='emperor'||id==='cups_queen'||id==='cups_king')return -1;
+ }
+ if(topic.id==='reunion'&&(id==='emperor'||id==='cups_king'))return -1;
  /* 재회에서 펜타클 9·10은 혼자 누리는 여유와 이미 갖춘 생활 기반이라 둘의 필요성이 줄어드는 쪽이다 */
  if(topic.id==='reunion'&&(id==='pentacles_09'||id==='pentacles_10'))return 0;
  return WAITE[id].dir;
@@ -427,7 +435,16 @@ function judge(uni,hw){
  if(hw.name==='옥새')return{s:'yes',score:99};
  if(hw.name==='사약')return{s:'no',score:-99};
  const d=uni.map(c=>dirOf(c.id));
- const h=hw.verdict==='YES'?2:hw.verdict==='NO'?((hw.grade==='치명타'||hw.grade==='절대')?-3:-2):0;
+ let h=hw.verdict==='YES'?2:hw.verdict==='NO'?((hw.grade==='치명타'||hw.grade==='절대')?-3:-2):0;
+ /* 심마니는 더 큰 몫을 가지려 조용히 재는 결, 밀정은 살피는 결이라
+    연락·재회에서는 먼저 닿는 행동으로 가산하지 않는다 */
+ if((topic.id==='contact'||topic.id==='reunion')&&(hw.name==='심마니'||hw.name==='밀정'))h=0;
+ /* 닫힌 현재 + 자존심·특별 대우 결과 + 재는 화선이면 마음이 있어도 먼저 안 움직인다.
+    강한 행동 카드(완드8·전차·완드 에이스·버선발·연서·신문고)가 있을 때만 예외 */
+ if(topic.id==='contact'&&d[1]<0&&['empress','emperor','cups_queen','cups_king','wands_queen','swords_queen'].indexOf(uni[2].id)>=0
+    &&['심마니','밀정','누에고치','자객','탈'].indexOf(hw.name)>=0
+    &&!uni.some(c=>['wands_08','chariot','ace_wands'].indexOf(c.id)>=0))
+  return{s:'no',score:-2};
  const score=d[0]*1+d[1]*2+d[2]*3+h;
  if(score>0)return{s:'yes',score:score};
  if(score<0)return{s:'no',score:score};
@@ -1165,7 +1182,7 @@ function isSplit(uni,hw,j){
 
 /* 층위 분리: 마음 잔존 / 연락 여부 / 재회 가능성은 각각 다르다 */
 function heartRemains(uni){
- return ['cups_queen','cups_10','cups_06','cups_02','ace_cups','star','wands_09','cups_05'].some(id=>has(uni,id));
+ return ['cups_queen','cups_10','cups_06','cups_02','ace_cups','star','wands_09','cups_05','empress'].some(id=>has(uni,id));
 }
 function cups10Line(uni,j){
  const ids=uni.map(c=>c.id);
@@ -1226,6 +1243,7 @@ function verdict(uni,hw,j){
  if(topic.id==='reunion'&&hw.name==='자객')sub='겉으로는 끊긴 것처럼 있어도 뒤에서 보고만 있어요, 기다림으로 붙들 자리는 아니에요';
  else if(topic.id==='reunion'&&hw.name==='부러진 비녀')sub='닿을 문이 열려 있어도 신뢰가 부러진 자리라, 다시 만나 이어지려면 그 신뢰부터 달라져야 해요';
  else if(topic.id==='reunion'&&hw.name==='첫날밤')sub=firstNightBody(uni)?'다만 몸의 끌림이 먼저라 진지함은 따로 확인해야 해요':'걸리는 건 마음보다 처음부터 다시 맞춰야 한다는 점이에요';
+ else if(topic.id==='contact'&&j.s==='no'&&uni[2].id==='empress'&&(hw.name==='심마니'||hw.name==='밀정'))sub='마음이 없어서가 아니라 자존심이 걸려 먼저 안 움직이는 자리예요, 기다리다 타이밍이 어긋나기 쉬워요';
  else if(topic.id==='contact'&&j.s==='no'&&heartRemains(uni))sub='마음까지 식었다는 뜻은 아니에요, 명분이 없거나 걸리는 게 있어 먼저 움직이지 않고 있어요';
  else if(topic.id==='contact'&&j.s==='yes'&&hw.name==='보쌈')sub='다만 날선 반응으로 자기 할 말만 밀어붙이는 식으로 와요';
  else if(topic.id==='contact'&&hw.name==='버선발'&&j.s==='yes')sub='다만 빠르게 닿는 만큼 깊이까지 보장하진 않아요';
@@ -1272,11 +1290,36 @@ function transitionLines(uni,hw,j){
   else if(hw.name==='불씨')lines.push('기다릴 징후는 짧은 안부처럼 가볍게 닿는 말로 먼저 드러나요');
   return lines;
  }
- if(topic.id==='contact'&&j.s==='no'&&d2>0)
+ if(topic.id==='contact'&&j.s==='no'&&uni[2].id==='empress'&&(hw.name==='심마니'||hw.name==='밀정'))
+  return ['겉으로는 아쉬울 것 없는 척 버티지만 속으로는 상대가 먼저 와주길 기다리며 주도권을 재고 있어요, 그래서 기다리는 사이에 타이밍이 어긋나고 자신감만 더 떨어져요'];
+ if(topic.id==='contact'&&j.s==='no'&&d2>=0)
   return ['마음이 남아 있어도 그 마음이 연락 행동으로 바뀌는 계기가 아직 없어요, 그래서 기다려도 먼저 닿는 쪽으로는 안 흔들려요'];
  if((topic.id==='reunion'||topic.id==='couple')&&d1<0&&d2>0)
   return ['지금 정체된 마음이 저절로 풀리는 건 아니에요, '+triggerReason(uni,hw)+'이 있어야 다음 모양으로 넘어가요'];
  return [];
+}
+/* 코트 성향 → 심리 → 행동/비행동 연결. 성향 이름표로 끝내지 않는다 */
+function courtBridge(uni,hw,j){
+ const ids=uni.map(c=>c.id);
+ if(topic.id==='contact'&&uni[2].id==='empress'&&dirOf(uni[1].id)<0)
+  return '특별하게 대우받고 싶은 마음이 남아 있어도, 먼저 꺼내면 자기 자리를 스스로 낮추는 것 같아 입을 닫고 상대가 먼저 와주길 기다리는 쪽으로 가요';
+ if(ids.indexOf('cups_queen')>=0&&(topic.id==='contact'||topic.id==='reunion'))
+  return '알아주길 바라는 마음이 커서, 먼저 꺼냈다가 모른 척당하면 더 상처받을까 봐 명분이 서기 전에는 움직이지 않아요';
+ if(ids.indexOf('cups_king')>=0&&(topic.id==='contact'||topic.id==='reunion'))
+  return '마음을 쓰는 것처럼 보여도 자기 입장이 먼저라, 눈치를 보며 책임지는 행동까지는 가지 않아요';
+ if(ids.indexOf('emperor')>=0&&(topic.id==='contact'||topic.id==='reunion'))
+  return '자기 기준과 위치를 지키는 게 먼저라, 먼저 굽히는 연락은 주도권을 내주는 것처럼 느껴져요';
+ if(ids.indexOf('swords_queen')>=0&&ids.indexOf('chariot')>=0)
+  return '단호하게 선을 긋는 태도에 밀어붙이는 기복이 붙어, 자기 생각을 앞세우다 말이 삐딱하게 나갈 수 있어요';
+ if(ids.indexOf('swords_queen')>=0&&(topic.id==='contact'||topic.id==='reunion'))
+  return '마음이 흔들려도 약한 모습은 보이기 싫어, 단호한 말로 선을 긋는 쪽이 먼저 나와요';
+ if(ids.indexOf('swords_page')>=0&&(topic.id==='contact'||topic.id==='reunion'||topic.id==='mind'))
+  return '드러내지 않고 살피는 염탐이라, 보고 있는 것과 다가가는 것은 달라요';
+ return '';
+}
+/* 이야기 줄들을 한 문단 인과로 녹인다. 문장 나열이 아니라 장면이 이어지게 */
+function weave(lines){
+ return lines.filter(Boolean).join(' ').replace(/요 상대는 /g,'요, 그래서 상대는 ').replace(/요 지금은 /g,'요, 그래서 지금은 ').replace(/요 지금도 /g,'요, 그래서 지금도 ');
 }
 function causalLine(uni,hw,j){
  const a=card(uni[0].id),b=card(uni[1].id),c=card(uni[2].id);
@@ -1313,10 +1356,12 @@ function story(uni,hw,j){
    lines.push('미안하다는 말 뒤에 자기 몫을 챙기는 계산이 같이 있는 마음이에요');
   else if(hw.name==='통성명')
    lines.push('서로 이름을 밝히고 인사를 트려는 마음은 있어요');
-  else if(hw.name!=='사약'&&hw.name!=='탈'&&hw.name!=='옥새')
+  else if(hw.name!=='사약'&&hw.name!=='탈'&&hw.name!=='옥새'&&hw.verdict!=='NO')
    lines.push(hm.m);
   /* 같은 핵심어 반복 줄 제거 */
-  const seenW={};return lines.filter(l=>{const k=l.replace(/상대 마음은 |마음이에요|모양이에요/g,'').slice(0,14);if(seenW[k])return false;seenW[k]=1;return true});
+  const seenW={};const kept=lines.filter(l=>{const k=l.replace(/상대 마음은 |마음이에요|모양이에요/g,'').slice(0,14);if(seenW[k])return false;seenW[k]=1;return true});
+  const cb=courtBridge(uni,hw,j); if(cb&&kept.join(' ').indexOf(cb.slice(0,10))<0)kept.push(cb);
+  return [weave(kept)];
  }
  if(topic.id==='year2027'){
   const yl=(hw.trial&&hw.trial.year2027&&(hw.trial.year2027.lead||hw.trial.year2027.say))||hm.m;
@@ -1356,7 +1401,7 @@ function story(uni,hw,j){
    if(j.s==='yes'&&d<0&&!/^(다만|하지만)/.test(line))return '다만 '+line;
    return line;
   };
-  const moneyLines=[frame(uni[0].id,w0),frame(uni[1].id,contrastLine(uni[1].id,biz(uni[1].id),j,uni[0].id)),frame(uni[2].id,contrastLine(uni[2].id,biz(uni[2].id),j,uni[1].id))];
+  const moneyLines=[weave([frame(uni[0].id,w0),frame(uni[1].id,contrastLine(uni[1].id,biz(uni[1].id),j,uni[0].id)),frame(uni[2].id,contrastLine(uni[2].id,biz(uni[2].id),j,uni[1].id))])];
   if(topic.id==='money')moneyLines.push(j.s==='yes'?'들어오는 몫과 남는 몫은 따로 봐야 해요, 들어온다고 그대로 남지는 않아요':'들어오는 몫보다 새는 몫이 커서 남는 돈이 얇아요');
   if(!(topic.id==='money'&&hw.name==='시치미'))moneyLines.push(hwStoryLine(hw,j,hm.m));
   return moneyLines.filter(Boolean);
@@ -1378,10 +1423,12 @@ function story(uni,hw,j){
   return lines;
  }
  if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return [a.past,b.now,'겉으로는 아무렇지 않은 척해도 뒤에서는 내 소식과 반응을 계속 살피고 있어요','먼저 닿을 움직임은 없고, 드러내지 않고 보고만 있어요'];
- const lines=[a.past,contrastLine(uni[1].id,b.now,j,uni[0].id)];
- transitionLines(uni,hw,j).forEach(l=>lines.push(l));
- lines.push(contrastLine(uni[2].id,c.next,j,uni[1].id));
- const causal=causalLine(uni,hw,j); if(causal)lines.push(causal);
+ const lines=[weave([a.past,contrastLine(uni[1].id,b.now,j,uni[0].id)])];
+ const mid=transitionLines(uni,hw,j);
+ const bridge=(topic.id==='reunion'&&hw.name==='구설')?'':courtBridge(uni,hw,j);
+ const causal=causalLine(uni,hw,j);
+ const nextLine=(topic.id==='contact'&&uni[2].id==='empress'&&dirOf(uni[1].id)<0)?'':contrastLine(uni[2].id,c.next,j,uni[1].id);
+ lines.push(weave(mid.concat([nextLine,bridge,causal])));
  if(topic.id==='reunion'&&j.s==='yes'){
   const block=uni.find(c=>dirOf(c.id)<=0);
   if(block)lines.push('걸리는 건 닿는 것보다 '+(block.id==='swords_02'?'결정을 미루는 자리':block.id==='wands_02'?'방향을 아직 정하지 못한 자리':'예전 방식이 그대로인 자리')+'예요, 그게 풀려야 닿은 뒤에도 이어져요');
@@ -1455,6 +1502,7 @@ function question(uni,hw,j,kind){
   return '그 마음이 어디서 온 건지예요';
  }
  if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return '보고만 있는 마음이 행동으로 바뀌는 일이 실제로 있을지예요';
+ if(topic.id==='contact'&&uni[2].id==='empress'&&j.s==='no')return '자존심 때문에 기다리는 건지, 마음 자체가 식은 건지예요';
  if(hw.name==='사약')return '남은 마음이 미련인지, 정리해야 할 몫인지예요';
  if(askIntent)return askIntent.q;
  const splitQ=isSplit(uni,hw,j);
@@ -1914,7 +1962,7 @@ $('draw').onclick=async()=>{
  }finally{busy=false;remainText()}
 };
 $('btn-quit').onclick=again;
-const VER='uni3 2026-12-27o';window.__uni3ver=VER;
+const VER='uni3 2026-12-27p';window.__uni3ver=VER;
 if(unlock){const sm=document.querySelector('#s-intro .lead small');if(sm)sm.textContent='조금 더 자세한 · 검수용 · 실제 무료 총 3회 · '+VER}
 remainText();
 </script>
