@@ -541,7 +541,7 @@
 <div class="menu-modal" id="menu-modal" hidden>
   <div class="menu-back" id="menu-back"></div>
   <div class="menu-card" role="dialog" aria-modal="true" aria-label="하니타로 상담 가격표">
-    <img src="menu.jpg" alt="하니타로 상담 가격표 — 간단 한질문 5분내 6,000원, 시간제 상담 15분 15,000원·30분 30,000원, 10분 추가시 +10,000원">
+    <img src="../assets/menu.jpg" alt="하니타로 상담 가격표 — 간단 한질문 5분내 6,000원, 시간제 상담 15분 15,000원·30분 30,000원, 10분 추가시 +10,000원">
     <button class="menu-close" id="btn-menu-close" type="button">닫기</button>
   </div>
 </div>
@@ -917,7 +917,7 @@
       .catch(function(){ DECK_CARDS[key] = []; });
   }
 
-  Promise.all([ loadDeck('tarot', 'cards.json?v=20261224a'), loadDeck('hwaseon', 'hwaseon.json?v=20261227i') ]).then(function(){
+  Promise.all([ loadDeck('tarot', 'cards.json?v=20261224a'), loadDeck('hwaseon', 'hwaseon.json?v=20261227k') ]).then(function(){
     if(!DECK_CARDS.tarot.length && !TODAY_MODE) toast('카드 데이터를 불러오지 못했어요');
     /* 오늘의 운세 전용 — 첫 화면부터 바로 화선 오라클 1장 뽑기(질문·덱·주제 없이) */
     if(TODAY_MODE){

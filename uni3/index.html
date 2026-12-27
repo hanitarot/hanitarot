@@ -216,7 +216,7 @@
   .reading{margin-top:2px}
   .sec{padding:15px 0 14px;border-top:1px solid rgba(233,226,211,.11)}
   .sec h4{margin:0 0 8px;font-family:var(--serif);font-size:11.5px;font-weight:600;letter-spacing:.14em;color:rgba(233,226,211,.52)}
-  .sec p{margin:0 0 4px;font-size:14px;line-height:1.78;color:rgba(233,226,211,.92);letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere}
+  .sec p{margin:0 0 9px;font-size:14px;line-height:1.78;color:rgba(233,226,211,.92);letter-spacing:.005em;word-break:keep-all;overflow-wrap:anywhere}
   .sec p:last-child{margin-bottom:0}
   .consult{
     margin:22px 0 0;padding:18px 16px 16px;border:1px solid rgba(233,226,211,.13);border-radius:16px;
@@ -347,7 +347,7 @@ TOPICS.forEach(t=>{const b=document.createElement('button');b.className='chip'+(
 
 async function load(){
  if(decks)return decks;
- const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261227i',{cache:'no-store'})]);
+ const [a,b]=await Promise.all([fetch('../trial/cards.json?v=20261224a',{cache:'no-store'}),fetch('../trial/hwaseon.json?v=20261227k',{cache:'no-store'})]);
  if(!a.ok||!b.ok)throw new Error('load');
  const cj=await a.json(),hj=await b.json();
  const HW50=['옥새','가뭄','가위눌림','고삐','구설','깨진 거울','낙인','노다지','누에고치','눈엣가시','망부석','머슴','문전박대','밀정','버선발','보쌈','봉선화','부러진 비녀','부싯돌','불씨','사랑방','사주단자','삼거리','상사화','솟대','시치미','신문고','실타래','심마니','씨름','씨앗','아지랑이','연리지','연서','온돌','은괴','자객','장원','족두리','중매','참회','첩','첫날밤','칼부림','탈','통성명','투호','풍악','합가','사약'];
@@ -574,6 +574,12 @@ const HW_LOVE={
  '탈':'겉모습 뒤에 속마음이 가려져 있어요',
  '첫날밤':'처음처럼 설레고 긴장되는 마음이에요',
  '참회':'사과만으로는 안 되고 달라진 행동이 붙어야 열리고 있어요'};
+/* 인간관계(가족·친구·동료)에서 화선 한 장을 읽을 때 — 연애 쪽 표현만 중립으로 바꿔 쓴다 */
+const HW_FAMILY={
+ '사랑방':'여럿이 모인 자리에서 그 사람의 태도가 드러나요',
+ '온돌':'함께 있으면 마음이 편해지고 있어요',
+ '중매':'사이를 이어 줄 사람이 있어야 풀려요',
+ '족두리':'쉽게 넘기지 않고 격식을 갖춰 대하려는 태도예요'};
 const HW_MW={
  '옥새':{money:'몫이 정해지는 쪽으로 이미 기울어 있어요',work:'일이 정해지는 쪽으로 이미 기울어 있어요'},
  '가뭄':{money:'들어와도 채워지지 않고 마르고 있어요',work:'힘을 써도 성과가 채워지지 않고 있어요'},
@@ -649,6 +655,7 @@ function hwMotive(hw,uni){
  if(HW_TOPIC[hw.name]&&HW_TOPIC[hw.name][topic.id])return HW_TOPIC[hw.name][topic.id];
  if((topic.id==='money'||topic.id==='work')&&HW_MW[hw.name])
   return{m:HW_MW[hw.name][topic.id],c:(HW_MOTIVE[hw.name]||{}).c||''};
+ if(topic.id==='family'&&HW_FAMILY[hw.name])return{m:HW_FAMILY[hw.name],c:(HW_MOTIVE[hw.name]||{}).c||''};
  if(['contact','reunion','couple','family','newlove','mind'].indexOf(topic.id)>=0&&HW_LOVE[hw.name])
   return{m:HW_LOVE[hw.name],c:(HW_MOTIVE[hw.name]||{}).c||''};
  if(HW_MOTIVE[hw.name])return HW_MOTIVE[hw.name];
@@ -734,6 +741,40 @@ pentacles_page:{past:'상대는 현실을 배우는 단계라 작은 제안에�
 pentacles_knight:{past:'상대는 빠르지는 않아도 약속한 건 지키며 꾸준히 챙겨 왔어요',now:'설레는 말보다 매일의 현실을 챙기는 쪽에 마음이 가 있어요',next:'느린 속도가 답답해도 끊기지 않고 이어지는 모양이에요',heart:'호감보다 의무감과 익숙함이 섞인 마음이에요',kind:'의무감'},
 pentacles_queen:{past:'상대는 생활이 흔들리는 선택은 피하면서 실속부터 챙겨 왔어요',now:'좋아도 생활과 실속이 깨지는 건 싫어서 계산부터 하고 있어요',next:'실속이 맞는 쪽으로만 마음이 열리는 모양이 돼요',heart:'호감보다 생활과 실속을 지키려는 계산이 앞서는 마음이에요',kind:'계산'},
 pentacles_king:{past:'상대는 돈과 현실 조건으로 관계의 주도권을 쥐고 움직여 온 일이 있었어요',now:'지금은 감정보다 돈과 조건, 자기 손에 쥔 주도권이 먼저예요',next:'앞으로는 자기 조건과 이익에 맞는 선에서만 몫을 내어주고 판을 쥐려 해요',heart:'호감보다 돈과 조건으로 나를 묶어 두려는 마음이 커요',kind:'계산'},
+};
+/* 인간관계(가족·친구·동료)는 연애 리딩이 아니다 — 78장 past/now/next 중 연애·몸·끌림 쪽으로 읽히는 문장만
+   사람 사이의 신뢰·거리·호의로 바꿔 쓴다. 나머지 카드는 원문 그대로 쓴다 */
+const FAMILY_CARD={
+ fool:{past:'상대는 깊게 생각하지 않고 앞뒤 재지 않은 채 사람을 대해 온 때가 있었어요'},
+ empress:{past:'상대는 따뜻한 대접을 받고 귀하게 여겨지는 느낌이 있어야 관계가 즐거웠던 때가 있었어요'},
+ lovers:{past:'상대는 다른 사람이나 다른 선택지와 견주면서 어느 쪽이 나은지 정하지 못했던 일이 있었어요',now:'지금은 어느 쪽이 더 나은지 비교하면서 고르고 있어요'},
+ devil:{past:'상대는 알면서도 끊지 못하고 익숙한 습관에 묶여 지낸 일이 있었어요',now:'지금은 마음보다 익숙함과 편한 쪽에 붙잡혀 있어요',next:'앞으로는 진심보다 습관과 편한 쪽이 먼저 작동해서, 가까워져도 관계가 제대로 풀리진 않아요'},
+ star:{past:'상대는 멀리서 보기만 해도 좋았던 때가 있었어요'},
+ ace_wands:{past:'상대는 처음엔 열기가 세서 먼저 다가오고 말도 행동도 빠르게 달아올랐어요',now:'지금도 보면 마음이 움직일 만큼 호의가 남아 있어요'},
+ wands_08:{past:'상대는 관계의 속도도 빨라서 감정이 한 번에 몰아쳤어요'},
+ wands_knight:{past:'상대는 급하게 다가와 과하게 달아올랐지만 오래 이어 가는 힘이 약했어요',now:'지금도 마음이 움직이면 앞뒤 재지 않고 달려드는 기색이 있어요'},
+ wands_queen:{past:'상대는 자기 장점을 알아주길 바라면서도 주도권은 놓지 않으려 했어요',now:'지금도 먼저 다가가는 모습은 보이기 싫어서 당당하게 굴어요'},
+ wands_10:{next:'짐이 줄지 않으면 챙기던 마음까지 지쳐서 식어버려요'},
+ cups_02:{past:'상대는 처음에 서로 마음을 주고받으며 말이 통한다는 느낌이 있었어요',now:'지금도 나와 마주 보면 서로 통하는 느낌이 오가고 있어요'},
+ cups_04:{now:'지금도 눈앞에 있어도 별로 관심이 없는 듯 무덤덤해요'},
+ cups_05:{now:'지금도 어긋난 쪽만 바라보면서 아쉬움을 놓지 못하고 있어요'},
+ cups_06:{past:'상대는 예전에 잘 챙겨주던 모습이 기억에 오래 남아 있어요'},
+ cups_08:{past:'상대는 마음이 돌아선 뒤에는 좋았던 것까지 뒤로하고 발을 뗐어요',next:'아쉬움이 올라와도 다시 돌아가기보다 멀어지는 쪽으로 굳어져요'},
+ cups_10:{past:'상대는 사이가 일상과 생활 안에 자연스럽게 자리 잡았던 때를 좋게 기억하고 있어요'},
+ cups_page:{past:'상대는 마음을 서툴게 표현하면서도 작은 말에 쉽게 마음이 움직이던 쪽이었어요',now:'지금도 여린 호의가 남아서 내 반응에 마음이 흔들려요'},
+ cups_knight:{past:'상대는 부드러운 말로 다가와서 내 마음을 풀려고 했어요',next:'진심을 담은 말이 먼저 오고 태도도 부드럽게 풀려요'},
+ cups_queen:{now:'지금도 아쉬움이 남아 있는데 먼저 꺼내면 상처받을까 봐 참고 있어요'},
+ cups_king:{past:'상대는 잘 챙기는 듯했지만 결국 자기 편한 쪽을 먼저 골랐어요',next:'자기한테 불리해지면 잘 챙기던 태도가 금방 얇아져요'},
+ ace_swords:{past:'상대는 마음보다 이게 맞는지 아닌지를 먼저 따지며 말로 결론을 내려 했어요'},
+ swords_04:{next:'쉬는 시간이 길어질수록 오가는 말수가 더 줄어요'},
+ swords_05:{past:'상대는 이기려고 한 말이 통했을지는 몰라도 사이를 상하게 했어요'},
+ swords_queen:{now:'호의가 있어도 티 내지 않고 차갑게 재면서 약점을 보이지 않으려 해요'},
+ ace_pentacles:{past:'상대는 말뿐인 호의보다 실제로 챙겨 주는 제안이 오가는 쪽으로 시작했어요'},
+ pentacles_03:{now:'잘하는 모습을 보여 줘야 인정받는다고 느껴서 애쓰고 있어요'},
+ pentacles_09:{next:'혼자 누리는 생활이 편해질수록 서로 엮일 필요성은 줄어요'},
+ pentacles_10:{now:'새로운 변화보다 익숙한 안정이 깨지는 게 더 두려워요'},
+ pentacles_knight:{now:'기분 좋은 말보다 매일의 현실을 챙기는 쪽에 마음이 가 있어요'},
+ pentacles_queen:{now:'호의가 있어도 생활과 실속이 깨지는 건 싫어서 계산부터 하고 있어요'}
 };
 const FRESH={
 fool:{freshPast:'지난 연애에서는 끌리면 깊이 묻지 않고 시작부터 해버린 적이 있어요',freshNow:'지금은 진지한 얘기가 나오면 웃으면서 넘기고 싶어져요',freshNext:'새 사람을 만나면 즐거울 때만 붙고 책임질 일이 생기면 먼저 빠지려는 모습이 나와요'},
@@ -1187,6 +1228,20 @@ function heartRemains(uni){
 function cups10Line(uni,j){
  const ids=uni.map(c=>c.id);
  const hasId=id=>ids.indexOf(id)>=0;
+ if(topic.id==='family'){
+  if(hasId('devil'))return '겉으로는 가까워 보여도 속으로는 집착과 기대가 얽혀 있어, 겉의 사이와 실제 마음이 어긋나 있어요';
+  if(hasId('moon'))return '기대했던 사이와 실제 모습의 차이가 커서, 좋았던 기억이 현실보다 크게 남아 있어요';
+  if(hasId('cups_05'))return '어긋난 쪽에 눈이 가 있어 이루지 못한 사이에 대한 아쉬움이 크게 남아요';
+  if(hasId('cups_08'))return '소속감과 안정이 비어 있는 걸 느끼면서도, 그 자리를 다시 채우려 돌아가기보다 떠나온 쪽을 택하고 있어요';
+  if(hasId('death'))return '예전처럼 가까웠던 사이는 여기서 닫혀서, 과거의 친밀함을 그대로 되돌리는 방식으로는 이어지지 않아요';
+  if(hasId('hermit'))return '예전의 가까웠던 사이를 혼자 돌아보고 있어요, 가깝게 지내고 싶은 마음과 지금 혼자 닫혀 있는 모습은 따로 봐야 해요';
+  if(hasId('cups_02'))return '사이에 다시 마음을 주고받을 여지가 있고, 그 마음이 일상과 생활까지 이어지는 그림으로 남아 있어요';
+  if(ids.some(id=>['lovers','judgement','world','sun'].indexOf(id)>=0))return '서로의 삶에 자연스럽게 자리 잡는 사이로 다시 이어가고 싶은 마음이 붙어 있어요';
+  if(ids.some(id=>['ace_cups','wands_08','chariot'].indexOf(id)>=0))return '편했던 일상과 기대가 남아 있어, 다시 그만큼 편하게 지내고 싶은 마음까지 붙어 있어요';
+  if(ids.some(id=>['swords_04','swords_10','tower'].indexOf(id)>=0))return '겉으로는 좋았던 기억이 있어도 속으로는 사이의 결말에 만족하지 못해, 좋았던 순간만으로 관계 전체가 좋았던 건 아니에요';
+  if(j&&j.s==='yes')return '부족한 모습까지 받아들여 함께 지내는 일상과 앞날을 편하게 그리는 마음이에요';
+  return '사람 자체를 아쉬워한다기보다 함께 나누려 했던 일상과 소속감이 그리워요';
+ }
  if(hasId('devil'))
   return '행복해 보이는 그림을 붙들고 있어도 속으로는 집착과 의존이 섞여 있어, 겉의 화목과 실제 마음이 어긋나 있어요';
  if(hasId('moon'))
@@ -1229,7 +1284,8 @@ function verdict(uni,hw,j){
    sub=(['호감','욕망','호기심','익숙함','미련'].indexOf(kind)>=0?'하지만 ':'')+hm.m;
   else if(hw.name==='옥새')sub='마음이 이미 정해져서 쉽게 뒤집히지는 않아요';
   const kinds=[...new Set(uni.map(c=>card(c.id).kind))];
-  const main=kinds.length>1?'상대 마음은 '+kinds.slice(0,2).join('과 ')+'이 섞여 있어요':(KIND_LINE[kind]||KIND_LINE['익숙함']);
+  const k2=kinds.slice(0,2);
+  const main=kinds.length>1?'상대 마음은 '+k2[0]+josa(k2[0],'과/와')+' '+k2[1]+josa(k2[1],'이/가')+' 섞여 있어요':(KIND_LINE[kind]||KIND_LINE['익숙함']);
   return{main:main,sub:sub,kind:kind};
  }
  const split=isSplit(uni,hw,j);
@@ -1250,6 +1306,7 @@ function verdict(uni,hw,j){
  else if(topic.id==='money'&&hw.name==='첩')sub='다만 들어온 돈이 쓸데없는 곳으로 새어 나갈 수 있어요';
  else if(topic.id==='money'&&hw.name==='시치미')sub='받을 쪽이 대금과 정산을 모른 척 발뺌하는 모양이에요';
  else if(hw.name==='밀정'&&has(uni,'swords_page'))sub='지금은 먼저 닿기보다 내 소식을 살피는 쪽에 더 마음이 가 있어요';
+ else if(j.s==='no'&&uni[2].id==='devil'&&topic.id==='family')sub='끊으려 해도 익숙한 습관이 남아 있지만, 먼저 태도를 바꾸는 움직임으로 이어지긴 어려워요';
  else if(j.s==='no'&&uni[2].id==='devil'&&topic.id!=='money'&&topic.id!=='work')sub='끊으려 해도 습관이 남아 있지만, 먼저 진지하게 돌아오는 움직임으로 이어지긴 어려워요';
  else if(topic.id==='reunion'&&j.s==='yes')sub='닿을 문은 열려 있어도 다시 만나 이어지는 건 별개예요, 예전 방식이 달라져야 같은 자리에서 안 막혀요';
  else if(topic.id==='reunion'&&j.s==='no')sub=heartRemains(uni)?'마음이 남아 있어도 닿을 문이 닫혀 있어요, 마음과 재회 가능성은 별개로 봐야 해요':'닿을 문도, 다시 이어갈 마음도 같이 닫혀 있는 자리예요';
@@ -1280,22 +1337,26 @@ function triggerReason(uni,hw){
  if(hw.name==='불씨')return '작은 계기 하나가 남은 불씨를 건드리는 순간';
  if(hw.name==='신문고')return '할 말이 쌓여 직접 알려야 하는 일이 생기는 순간';
  if(hw.name==='연서')return '글로라도 전할 말이 생기는 순간';
- return '지금 닫힌 마음이 흔들리는 순간';
+ return '마음이 흔들리는 순간';
 }
 function transitionLines(uni,hw,j){
  const d1=dirOf(uni[1].id), d2=dirOf(uni[2].id);
  if(topic.id==='contact'&&j.s==='yes'&&d1<0){
-  const lines=['지금 닫힌 마음이 그대로 연락으로 바뀌는 건 아니에요, '+triggerReason(uni,hw)+'이 있어야 먼저 닿는 쪽으로 흔들려요'];
+  /* 판정은 '연락은 와요'인데 본문이 조건부로만 읽히지 않게, 와는 쪽에 맞춰 쓴다 */
+  const tr=triggerReason(uni,hw);
+  const lines=['지금은 닫힌 마음이지만 '+tr+josa(tr,'이/가')+' 생기면 먼저 닿는 쪽으로 기울어요'];
   if(hw.name==='심마니'||uni[2].id==='empress')lines.push('기다릴 징후는 큰 고백이 아니라 사소한 안부나 반응을 떠보는 말로 먼저 드러나요');
-  else if(hw.name==='불씨')lines.push('기다릴 징후는 짧은 안부처럼 가볍게 닿는 말로 먼저 드러나요');
+  else if(hw.name==='불씨')lines.push('기다릴 징후는 짧은 안부처럼 편하게 닿는 말로 먼저 드러나요');
   return lines;
  }
  if(topic.id==='contact'&&j.s==='no'&&uni[2].id==='empress'&&(hw.name==='심마니'||hw.name==='밀정'))
   return ['겉으로는 아쉬울 것 없는 척 버티지만 속으로는 상대가 먼저 와주길 기다리며 주도권을 재고 있어요, 그래서 기다리는 사이에 타이밍이 어긋나고 자신감만 더 떨어져요'];
  if(topic.id==='contact'&&j.s==='no'&&d2>=0)
   return ['마음이 남아 있어도 그 마음이 연락 행동으로 바뀌는 계기가 아직 없어요, 그래서 기다려도 먼저 닿는 쪽으로는 안 흔들려요'];
- if((topic.id==='reunion'||topic.id==='couple')&&d1<0&&d2>0)
-  return ['지금 정체된 마음이 저절로 풀리는 건 아니에요, '+triggerReason(uni,hw)+'이 있어야 다음 모양으로 넘어가요'];
+ if((topic.id==='reunion'||topic.id==='couple')&&d1<0&&d2>0){
+  const tr=triggerReason(uni,hw);
+  return ['지금 정체된 마음이 저절로 풀리는 건 아니에요, '+tr+josa(tr,'이/가')+' 있어야 다음 모양으로 넘어가요'];
+ }
  return [];
 }
 /* 코트 성향 → 심리 → 행동/비행동 연결. 성향 이름표로 끝내지 않는다 */
@@ -1319,7 +1380,15 @@ function courtBridge(uni,hw,j){
 }
 /* 이야기 줄들을 한 문단 인과로 녹인다. 문장 나열이 아니라 장면이 이어지게 */
 function weave(lines){
- return lines.filter(Boolean).join(' ').replace(/요 상대는 /g,'요, 그래서 상대는 ').replace(/요 지금은 /g,'요, 그래서 지금은 ').replace(/요 지금도 /g,'요, 그래서 지금도 ');
+ /* 문장을 공백으로 이어 한 덩어리로 붙이지 않는다 — 문장마다 줄을 바꿔 각각 한 문단으로 내려 읽기 쉽게 한다 */
+ return lines.filter(Boolean).map((s,i)=>{
+  const t=String(s).trim(); if(!t)return '';
+  if(!i)return t;
+  if(/^상대는 /.test(t))return t.replace(/^상대는 /,'그래서 상대는 ');
+  if(/^지금은 /.test(t))return t.replace(/^지금은 /,'그래서 지금은 ');
+  if(/^지금도 /.test(t))return t.replace(/^지금도 /,'그래서 지금도 ');
+  return t;
+ }).filter(Boolean).join('\n');
 }
 function causalLine(uni,hw,j){
  const a=card(uni[0].id),b=card(uni[1].id),c=card(uni[2].id);
@@ -1366,9 +1435,9 @@ function story(uni,hw,j){
  if(topic.id==='year2027'){
   const yl=(hw.trial&&hw.trial.year2027&&(hw.trial.year2027.lead||hw.trial.year2027.say))||hm.m;
   const center=yearTrait(uni[1].id), grow=yearTrait(uni[2].id), block=yearTrait(uni[0].id);
-  return ['올해 중심은 '+center+'이에요, 지난 시간의 '+block+'에서 이어져 온 결이라 여기서 방향이 정해져요',
-   (dirOf(uni[2].id)>=0?'자라는 쪽은 '+grow+'이에요, 이 결을 살릴 때 결과가 붙어요':'막히는 쪽은 '+grow+'이에요, 이 결을 무리해서 밀면 힘만 빠져요'),
-   '일에서는 '+center+'이 맡을 몫을 정하는 기준으로, 금전에서는 '+grow+'이 남는 몫을 가르는 기준으로, 인간관계에서는 '+block+'이 거리감을 정하는 기준으로 나타나요',
+  return ['2027년 중심은 '+ieyo(center)+', 지난 시간의 '+block+'에서 이어져 온 결이라 여기서 방향이 정해져요',
+   (dirOf(uni[2].id)>=0?'자라는 쪽은 '+ieyo(grow)+', 이 결을 살릴 때 결과가 붙어요':'막히는 쪽은 '+ieyo(grow)+', 이 결을 무리해서 밀면 힘만 빠져요'),
+   '일에서는 '+center+josa(center,'이/가')+' 맡을 몫을 정하는 기준으로, 금전에서는 '+grow+josa(grow,'이/가')+' 남는 몫을 가르는 기준으로, 인간관계에서는 '+block+josa(block,'이/가')+' 거리감을 정하는 기준으로 나타나요',
    cleanHw(yl)].filter(Boolean);
  }
  if(topic.id==='money'||topic.id==='work'){
@@ -1423,11 +1492,13 @@ function story(uni,hw,j){
   return lines;
  }
  if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return [a.past,b.now,'겉으로는 아무렇지 않은 척해도 뒤에서는 내 소식과 반응을 계속 살피고 있어요','먼저 닿을 움직임은 없고, 드러내지 않고 보고만 있어요'];
- const lines=[weave([a.past,contrastLine(uni[1].id,b.now,j,uni[0].id)])];
+ /* 인간관계(가족·친구·동료)에서는 연애·몸 쪽 문장이 새지 않도록 FAMILY_CARD 문장을 쓴다 */
+ const T=(id,f)=>(topic.id==='family'&&FAMILY_CARD[id]&&FAMILY_CARD[id][f])||card(id)[f];
+ const lines=[weave([T(uni[0].id,'past'),contrastLine(uni[1].id,T(uni[1].id,'now'),j,uni[0].id)])];
  const mid=transitionLines(uni,hw,j);
  const bridge=(topic.id==='reunion'&&hw.name==='구설')?'':courtBridge(uni,hw,j);
  const causal=causalLine(uni,hw,j);
- const nextLine=(topic.id==='contact'&&uni[2].id==='empress'&&dirOf(uni[1].id)<0)?'':contrastLine(uni[2].id,c.next,j,uni[1].id);
+ const nextLine=(topic.id==='contact'&&uni[2].id==='empress'&&dirOf(uni[1].id)<0)?'':contrastLine(uni[2].id,T(uni[2].id,'next'),j,uni[1].id);
  lines.push(weave(mid.concat([nextLine,bridge,causal])));
  if(topic.id==='reunion'&&j.s==='yes'){
   const block=uni.find(c=>dirOf(c.id)<=0);
@@ -1465,9 +1536,9 @@ function action(uni,hw,j){
   work:{yes:'맡을 일과 넘길 일을 오늘 가르세요',
         no:'끝난 방식은 접으세요, 원래 자리부터 다시 정리하세요',
         split:'일이 풀린다고 확정하지 말고 맡을 몫과 넘길 몫부터 갈라 두세요'},
-  year2027:{yes:'올해 할 일은 우선순위를 정해 하나씩 움직이세요',
-          no:'올해는 벌리기보다 지출과 일정을 줄여 대비하세요',
-          split:'올해는 움직일 일과 지킬 일을 갈라 정하세요'},
+  year2027:{yes:'2027년에 할 일은 우선순위를 정해 하나씩 움직이세요',
+          no:'2027년에는 벌리기보다 지출과 일정을 줄여 대비하세요',
+          split:'2027년에는 움직일 일과 지킬 일을 갈라 정하세요'},
   family:{yes:'챙길 범위만 정하고 그 밖은 넘기지 마세요',
           no:'설명하려 들지 마세요, 거리부터 두세요',
           split:'풀릴지 재기보다 챙길 범위와 거리부터 정해 두세요'}};
@@ -1503,7 +1574,7 @@ function question(uni,hw,j,kind){
  }
  if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return '보고만 있는 마음이 행동으로 바뀌는 일이 실제로 있을지예요';
  if(topic.id==='contact'&&uni[2].id==='empress'&&j.s==='no')return '자존심 때문에 기다리는 건지, 마음 자체가 식은 건지예요';
- if(hw.name==='사약')return '남은 마음이 미련인지, 정리해야 할 몫인지예요';
+ if(hw.name==='사약')return topic.id==='family'?'계속 볼 사이인지, 정리해야 할 몫인지예요':'남은 마음이 미련인지, 정리해야 할 몫인지예요';
  if(askIntent)return askIntent.q;
  const splitQ=isSplit(uni,hw,j);
  const Q={
@@ -1525,9 +1596,9 @@ function question(uni,hw,j,kind){
   work:{yes:'그 몫을 어떻게 잡아야 할지예요',
         no:'원래 자리로 돌아가는 순서가 어디서부터인지예요',
         split:'일이 어느 쪽으로 기울게 만드는 한 가지가 무엇인지예요'},
-  year2027:{yes:'올해 어느 달에 힘을 써야 할지예요',
-          no:'올해 무엇을 대비해야 덜 흔들릴지예요',
-          split:'올해 움직일 때와 지킬 때를 어떻게 가를지예요'},
+  year2027:{yes:'2027년 중 어느 달에 힘을 써야 할지예요',
+          no:'2027년에 무엇을 대비해야 덜 흔들릴지예요',
+          split:'2027년에 움직일 때와 지킬 때를 어떻게 가를지예요'},
   family:{yes:'앞으로 어떤 거리를 두어야 할지예요',
           no:'계속 볼 사이인지 거리를 둘 사이인지예요',
           split:'어느 쪽으로 기울게 만드는 한 가지가 무엇인지예요'}};
@@ -1535,7 +1606,10 @@ function question(uni,hw,j,kind){
 }
 function sec(title,lines){
  if(!lines||!lines.length)return '';
- return '<div class="sec"><h4>'+esc(title)+'</h4>'+lines.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>';
+ const ps=[];
+ lines.forEach(t=>String(t==null?'':t).split('\n').forEach(s=>{s=s.trim();if(s)ps.push('<p>'+esc(s)+'</p>')}));
+ if(!ps.length)return '';
+ return '<div class="sec"><h4>'+esc(title)+'</h4>'+ps.join('')+'</div>';
 }
 function composeReading(uni,hw){
  if(!hw||!HW_MOTIVE[hw.name])throw new Error('hw50');
@@ -1554,7 +1628,13 @@ function composeReading(uni,hw){
  const seen={}; if(v.sub)seen[strip(v.sub)]=1;
  const coreWords=['발뺌','정산','모른 척','소문','염탐'];
  const subCore=v.sub?coreWords.filter(w=>v.sub.indexOf(w)>=0):[];
- const storyLines=story(uni,hw,j).map(soften).filter(l=>{const k=strip(l);if(seen[k])return false;if(subCore.length>=2&&coreWords.filter(w=>k.indexOf(w)>=0).length>=2)return false;seen[k]=1;return true});
+ const storyLines=[];
+ story(uni,hw,j).forEach(blk=>String(blk||'').split('\n').forEach(raw=>{
+  const l=soften(raw.trim()); if(!l)return;
+  const k=strip(l); if(seen[k])return;
+  if(subCore.length>=2&&coreWords.filter(w=>k.indexOf(w)>=0).length>=2)return;
+  seen[k]=1; storyLines.push(l);
+ }));
   const splitQ=Math.abs(j.score)<=2&&((j.s==='yes'&&hw.verdict==='NO')||(j.s==='no'&&hw.verdict==='YES'));
   const leftAfter=unlock?LIMIT:Math.max(0,LIMIT-(used()+1));
   const remainLine=unlock
@@ -1962,7 +2042,7 @@ $('draw').onclick=async()=>{
  }finally{busy=false;remainText()}
 };
 $('btn-quit').onclick=again;
-const VER='uni3 2026-12-27p';window.__uni3ver=VER;
+const VER='uni3 2026-12-27q';window.__uni3ver=VER;
 if(unlock){const sm=document.querySelector('#s-intro .lead small');if(sm)sm.textContent='조금 더 자세한 · 검수용 · 실제 무료 총 3회 · '+VER}
 remainText();
 </script>

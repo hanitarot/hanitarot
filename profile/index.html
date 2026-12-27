@@ -545,7 +545,8 @@
       });
       slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
       if (capEl) capEl.textContent = caps[cur] || '';
-      if (numEl) numEl.textContent = String(cur + 1);
+      var numNow = root.querySelector('.lb-count b');
+      if (numNow) numNow.textContent = String(cur + 1);
     }
 
     function open(start) {
