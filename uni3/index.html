@@ -1422,23 +1422,9 @@ function weave(lines){
  }).filter(Boolean).join('\n');
 }
 function causalLine(uni,hw,j){
- const a=card(uni[0].id),b=card(uni[1].id),c=card(uni[2].id);
  if(topic.id==='reunion'&&hw.name==='구설')
   return '알아주길 바라는 마음이 반응을 못 받으면 무덤덤한 정체로 굳고, 거기에 주변 말이 끼면 직접 확인할 길이 막혀 자존심만 더 단단해져요';
- if(topic.id!=='reunion')return '';
- const A=KIND_PLAIN[a.kind]||a.kind, B=KIND_PLAIN[b.kind]||b.kind;
- const key=ids(uni).join('+')+hw.name;
- let h=0; for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
- const yesPool=[
-  '지난 일에서 '+A+' 쪽이 컸다면 지금은 '+B+josa(B,'이/가')+' 앞서는 거라, 끝자리에서 열리는 쪽으로 흐름이 바뀌는 조합이에요',
-  '처음엔 '+A+' 쪽으로 기울었어도 지금은 '+B+' 쪽으로 마음이 옮겨 가고, 결과 자리에서 다시 이어질 쪽으로 문이 열려요',
-  '한때 '+A+' 쪽이 앞섰다 해도 지금 '+B+josa(B,'이/가')+' 버티는 사이가 끝자리에서 다시 이어질 쪽으로 풀려요'];
- const noPool=[
-  '지난 일에서 '+A+' 쪽이 컸다면 지금은 '+B+' 쪽으로 마음이 굳은 거라, 그 굳은 흐름이 풀리지 않으면 다시 이어지기는 어려워요',
-  '처음엔 '+A+' 쪽으로 기울었어도 지금은 '+B+josa(B,'이/가')+' 앞서면서 결과 자리까지 닫힌 쪽으로 가요',
-  '한때 '+A+' 쪽이 앞섰다 해도 지금 '+B+josa(B,'이/가')+' 버티는 사이, 끝자리에서도 다시 열릴 계기가 보이지 않아요'];
- const pool=j.s==='yes'?yesPool:noPool;
- return pool[h%pool.length];
+ return '';
 }
 const YEAR_TRAIT={
  ace_cups:'새로 열리는 감정과 시작',wands_02:'방향과 타이밍을 재는 계획',pentacles_09:'혼자 누리는 여유와 자기 생활',
@@ -1450,19 +1436,61 @@ const YEAR_TRAIT={
  world:'한 단계가 완성되는 마무리',chariot:'밀어붙여 방향을 잡는 추진',temperance:'속도를 맞춰 섞어 가는 조절',
  wands_06:'사람들 앞에서 드러나는 자리'};
 function yearTrait(id){return YEAR_TRAIT[id]||KIND_PLAIN[card(id).kind]||card(id).kind}
+/* 원인 → 지금 상황 → (원인+상황) 결과를 한 줄기로 잇는 연결 표현 — 카드 극성과 조합마다 달라지게 고른다 */
+function causalSeed(uni,hw){return uni.map(c=>c.id).join('+')+'|'+hw.name}
+function pickBy(seed,arr,salt){let h=0;const k=seed+(salt||'');for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return arr[h%arr.length]}
+function linkNow(line,aId,bId,seed){
+ if(!line)return '';
+ if(line.indexOf('다만 ')==0)return '그랬는데 '+line.slice(3);
+ if(line.indexOf('하지만 ')==0)return '그랬지만 '+line.slice(6);
+ if(/^들어오는 힘 자체는 /.test(line))return line;
+ if(/^(그래서|그게|그 영향|그 흐름|그 바탕|그러다|그 탓|그 결과|그 여파|그렇게|그런)/.test(line))return line;
+ const da=dirOf(aId),db=dirOf(bId); let pool;
+ if(da>0&&db>0)pool=['그 흐름이 이어져 ','그 바탕 위에서 ','그래서 '];
+ else if(da<0&&db<0)pool=['그 여파가 남아 ','그 탓에 ','그러다 보니 '];
+ else pool=['그게 이어져 ','그 영향으로 ','그러다 보니 ','그래서 '];
+ return pickBy(seed,pool,'N')+line;
+}
+function linkNext(line,bId,cId,seed){
+ if(!line)return '';
+ if(line.indexOf('다만 ')==0)return '그런데 '+line.slice(3);
+ if(line.indexOf('하지만 ')==0)return '그렇지만 '+line.slice(4);
+ if(/^들어오는 힘 자체는 /.test(line))return line;
+ if(/^(그래서|그게|그 원인|그 두 가지|그 흐름|그렇게|그 바탕|그 여파|그 탓|그 영향|그런)/.test(line))return line;
+ const dc=dirOf(cId); let pool;
+ if(dc>0)pool=['그 원인과 지금 상황이 겹쳐 ','그 두 가지가 맞물려 ','그 바탕에 지금 상황까지 겹쳐 ','그게 그대로 이어져 '];
+ else if(dc<0)pool=['그 원인과 지금 상황이 겹쳐 ','그렇게 쌓인 게 겹쳐 ','그 두 가지가 맞물려 ','그 흐름이 결과 자리까지 이어져 '];
+ else pool=['그 두 가지가 겹쳐 ','그 원인과 지금 상황이 맞물려 ','그게 이어져 '];
+ return pickBy(seed,pool,'R')+line;
+}
+function linkMindNow(line,aId,bId,seed){
+ if(!line)return '';
+ const da=dirOf(aId),db=dirOf(bId); let pool;
+ if(da<0&&db<0)pool=['그 여파가 마음에 남아 ','그 탓에 ','그러다 보니 '];
+ else pool=['그래서 ','그게 이어져 ','그 바탕이 남아 ','그 흐름이 마음에 남아 '];
+ return pickBy(seed,pool,'MN')+line;
+}
+function linkMindNext(line,bId,cId,seed){
+ if(!line)return '';
+ const dc=dirOf(cId); let pool;
+ if(dc<0)pool=['그 두 마음이 겹쳐 ','그 위에 ','그 탓이 겹쳐 ','그 바탕 위에 '];
+ else pool=['그 두 마음이 겹쳐 ','그 위에 ','거기에 겹쳐 ','그 바탕 위에 '];
+ return pickBy(seed,pool,'MR')+line;
+}
 
 function story(uni,hw,j){
  const a=card(uni[0].id),b=card(uni[1].id),c=card(uni[2].id);
  const hm=hwMotive(hw,uni);
  if(topic.id==='mind'){
   /* 속마음은 마음 종류만. 원인→현재→결과를 한 장면으로 잇고 연락·시기·행동은 넣지 않는다 */
+  const seed=causalSeed(uni,hw);
   const lines=[];
   lines.push(a.past.replace(/^상대는 /,'상대는 '));
   const heartNow=uni[1].id==='cups_10'?cups10Line(uni,j):b.heart, heartNext=uni[2].id==='cups_10'?cups10Line(uni,j):c.heart;
   if(uni[1].id==='swords_page'||uni[2].id==='swords_page')
-   lines.push('겉으로는 아무것도 꺼내지 않고 속으로만 조용히 재는 마음이 섞여 있어요');
-  else if(heartNow!==heartNext)lines.push(heartNow);
-  if(heartNext!==heartNow&&uni[2].id!=='swords_page')lines.push(heartNext);
+   lines.push(linkMindNow('겉으로는 아무것도 꺼내지 않고 속으로만 조용히 재는 마음이 섞여 있어요',uni[0].id,uni[1].id,seed));
+  else lines.push(linkMindNow(heartNow,uni[0].id,uni[1].id,seed));
+  if(heartNext!==heartNow&&uni[2].id!=='swords_page')lines.push(linkMindNext(heartNext,uni[1].id,uni[2].id,seed));
   if(has(uni,'cups_10')&&uni[1].id!=='cups_10'&&uni[2].id!=='cups_10')lines.push(cups10Line(uni,j));
   if(uni[2].id==='swords_07'&&hw.name==='참회')
    lines.push('미안하다는 말 뒤에 자기 몫을 챙기는 계산이 같이 있는 마음이에요');
@@ -1484,6 +1512,7 @@ function story(uni,hw,j){
    cleanHw(yl)].filter(Boolean);
  }
  if(topic.id==='money'||topic.id==='work'){
+  const seed=causalSeed(uni,hw);
   const sit=id=>{
    if(topic.id==='money'&&j.s==='no'&&id==='pentacles_03')return '돈은 실력과 협업으로 인정받기 시작하며 기반을 쌓는 단계라, 당장 손에 크게 남는 단계는 아니에요';
    if(topic.id==='money'&&j.s==='no'&&id==='wands_08')return '돈이 빠르게 움직이는 때라 흐름이 돌아서면 빠르게 빠져나가거나 지출과 손실이 순식간에 커질 수 있어요';
@@ -1492,9 +1521,9 @@ function story(uni,hw,j){
   const sit0=id=>sit(id).replace(/^지금은 /,'');   /* 원인 자리 · '지금은 ' 시제 표지를 떼고 배경 문장으로 */
   if(topic.id==='work'&&!askIntent&&has(uni,'death')&&(has(uni,'wands_king')||has(uni,'emperor')||has(uni,'pentacles_king')))
    return ['끝났다고 생각하지 마세요, 어지러워진 것부터 다시 정리하면 원래 자리로 돌아갈 길이 열려요',
-           sit(uni[1].id),sit(uni[2].id),hwStoryLine(hw,j,hm.m)];
+           linkNow(sit(uni[1].id),uni[0].id,uni[1].id,seed),linkNext(sit(uni[2].id),uni[1].id,uni[2].id,seed),hwStoryLine(hw,j,hm.m)];
   if(topic.id==='money'&&hw.name==='첩')
-   return [sit0(uni[0].id),sit(uni[1].id),sit(uni[2].id),
+   return [sit0(uni[0].id),linkNow(sit(uni[1].id),uni[0].id,uni[1].id,seed),linkNext(sit(uni[2].id),uni[1].id,uni[2].id,seed),
            '돈은 들어와도 쉽게 들어오는 돈은 쉽게 나갈 수 있고, 쉽게 얻은 돈은 내 돈이 아니에요'];
   if(topic.id==='money'&&has(uni,'cups_06')&&has(uni,'hierophant'))
    return [sit0(uni[0].id),
@@ -1517,35 +1546,50 @@ function story(uni,hw,j){
    if(j.s==='yes'&&d<0&&!/^(다만|하지만)/.test(line))return '다만 '+line;
    return line;
   };
-  const moneyLines=[weave([frame(uni[0].id,w0),frame(uni[1].id,contrastLine(uni[1].id,biz(uni[1].id),j,uni[0].id)),frame(uni[2].id,contrastLine(uni[2].id,biz(uni[2].id),j,uni[1].id))])];
+  const mb=linkNow(frame(uni[1].id,contrastLine(uni[1].id,biz(uni[1].id),j,uni[0].id)),uni[0].id,uni[1].id,seed);
+  const mc=linkNext(frame(uni[2].id,contrastLine(uni[2].id,biz(uni[2].id),j,uni[1].id)),uni[1].id,uni[2].id,seed);
+  const moneyLines=[weave([frame(uni[0].id,w0),mb,mc])];
   if(topic.id==='money')moneyLines.push(j.s==='yes'?'들어온다고 그대로 남지는 않아요, 남길 돈과 쓸 돈은 따로 봐야 해요':'들어오는 쪽보다 나가는 쪽이 커서 손에 남는 돈이 얇아요');
   if(!(topic.id==='money'&&hw.name==='시치미'))moneyLines.push(hwStoryLine(hw,j,hm.m));
   return moneyLines.filter(Boolean);
  }
  if(topic.id==='contact'&&has(uni,'cups_07')&&has(uni,'moon')){
+  const seed=causalSeed(uni,hw);
   const lines=['상대는 둘 사이에 있었던 일들을 자꾸 떠올리면서 혼자 상상하고 의심하다가, 그 생각만으로 판단하려 해요',
-   '한 번씩 충동적으로 연락하고 싶어져도 안 될 것 같다는 생각에 스스로 멈춰요',c.next];
+   pickBy(seed,['그러다 보니 ','그 탓에 ','그래서 '],'C7')+'한 번씩 충동적으로 연락하고 싶어져도 안 될 것 같다는 생각에 스스로 멈춰요',
+   linkNext(c.next,uni[1].id,uni[2].id,seed)];
   if(hw.name==='사약')lines.push('여기서 닫으려는 쪽이라 기다려도 먼저 닿지 않아요');
   else lines.push(hwStoryLine(hw,j,hm.m));
   return lines;
  }
- if(topic.id==='reunion'&&has(uni,'ace_cups')&&has(uni,'pentacles_06'))
+ if(topic.id==='reunion'&&has(uni,'ace_cups')&&has(uni,'pentacles_06')){
+  const seed=causalSeed(uni,hw);
   return ['다시 열어볼 여지는 남아 있어도, 한쪽이 조건을 쥐고 다른 쪽이 맞춰주는 갑을이라 그대로 돌아가면 같은 모양이 반복돼요',
-          '상대는 '+b.now,c.next].concat(['부러진 비녀','보쌈','자객'].indexOf(hw.name)>=0?[]:[hwStoryLine(hw,j,hm.m)]);
+          linkNow('상대는 '+b.now,uni[0].id,uni[1].id,seed),linkNext(c.next,uni[1].id,uni[2].id,seed)].concat(['부러진 비녀','보쌈','자객'].indexOf(hw.name)>=0?[]:[hwStoryLine(hw,j,hm.m)]);
+ }
  if(topic.id==='newlove'){
-  const lines=[FRESH[uni[0].id].freshPast,contrastLine(uni[1].id,FRESH[uni[1].id].freshNow,j,uni[0].id),contrastLine(uni[2].id,FRESH[uni[2].id].freshNext,j,uni[1].id)];
+  const seed=causalSeed(uni,hw);
+  const lines=[FRESH[uni[0].id].freshPast,
+   linkNow(contrastLine(uni[1].id,FRESH[uni[1].id].freshNow,j,uni[0].id),uni[0].id,uni[1].id,seed),
+   linkNext(contrastLine(uni[2].id,FRESH[uni[2].id].freshNext,j,uni[1].id),uni[1].id,uni[2].id,seed)];
   if(hw.name==='사약')lines.push('지금은 새 사람을 들이기보다 닫힌 쪽을 먼저 풀어야 해요');
   else lines.push(hwStoryLine(hw,j,hm.m));
   return lines;
  }
- if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객')return [a.past,b.now,'겉으로는 아무렇지 않은 척해도 뒤에서는 내 소식과 반응을 계속 살피고 있어요','먼저 닿을 움직임은 없고, 드러내지 않고 보고만 있어요'];
+ if(topic.id==='contact'&&has(uni,'swords_page')&&hw.name==='자객'){
+  const seed=causalSeed(uni,hw);
+  return [a.past,linkNow(b.now,uni[0].id,uni[1].id,seed),linkNext('겉으로는 아무렇지 않은 척해도 뒤에서는 내 소식과 반응을 계속 살피고 있어요',uni[1].id,uni[2].id,seed),'먼저 닿을 움직임은 없고, 드러내지 않고 보고만 있어요'];
+ }
  /* 인간관계(가족·친구·동료)에서는 연애·몸 쪽 문장이 새지 않도록 FAMILY_CARD 문장을 쓴다 */
  const T=(id,f)=>(topic.id==='family'&&FAMILY_CARD[id]&&FAMILY_CARD[id][f])||card(id)[f];
- const lines=[weave([T(uni[0].id,'past'),contrastLine(uni[1].id,T(uni[1].id,'now'),j,uni[0].id)])];
+ const seed=causalSeed(uni,hw);
+ const nowLinked=linkNow(contrastLine(uni[1].id,T(uni[1].id,'now'),j,uni[0].id),uni[0].id,uni[1].id,seed);
+ const lines=[weave([T(uni[0].id,'past'),nowLinked])];
  const mid=transitionLines(uni,hw,j);
  const bridge=(topic.id==='reunion'&&hw.name==='구설')?'':courtBridge(uni,hw,j);
  const causal=causalLine(uni,hw,j);
- const nextLine=(topic.id==='contact'&&uni[2].id==='empress'&&dirOf(uni[1].id)<0)?'':contrastLine(uni[2].id,T(uni[2].id,'next'),j,uni[1].id);
+ const nextRaw=(topic.id==='contact'&&uni[2].id==='empress'&&dirOf(uni[1].id)<0)?'':contrastLine(uni[2].id,T(uni[2].id,'next'),j,uni[1].id);
+ const nextLine=nextRaw?linkNext(nextRaw,uni[1].id,uni[2].id,seed):'';
  lines.push(weave(mid.concat([nextLine,bridge,causal])));
  if(topic.id==='reunion'&&j.s==='yes'){
   const block=uni.find(c=>dirOf(c.id)<=0);
