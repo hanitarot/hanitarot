@@ -402,7 +402,7 @@
     <section class="sec" aria-labelledby="sec-free">
       <div class="sec-head"><h2 id="sec-free">타로 · 화선 무료로 보기</h2><span class="line" aria-hidden="true"></span></div>
       <div class="fcards">
-        <a class="btn" id="link-today" href="./trial/?subject=today&amp;ref=linkhub">
+        <a class="btn" id="link-today" href="https://hanitarot.github.io/hani-tarot-pick/?subject=today&amp;ref=linkhub">
           <span class="fc-top">
             <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.2 14.6A7.8 7.8 0 0 1 9.4 4.8a7.9 7.9 0 1 0 9.8 9.8Z"/><path d="M17.2 4.2v2.4M16 5.4h2.4"/></svg>
@@ -411,7 +411,7 @@
           <span class="bt"><b>오늘의 운세</b><small>오늘 하루 화선 확인</small></span>
           <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </a>
-        <a class="btn fcard-sm" id="link-trial" href="./trial/?ref=linkhub">
+        <a class="btn fcard-sm" id="link-trial" href="https://hanitarot.github.io/hani-tarot-pick/?ref=linkhub">
           <span class="fc-top">
             <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.8h7.2L18.5 8.6v10.4a1.2 1.2 0 0 1-1.2 1.2H6.5a1.2 1.2 0 0 1-1.2-1.2V5a1.2 1.2 0 0 1 1.2-1.2Z"/><path d="M13.5 3.9v4.8h4.8"/><path d="M12 11.4v5.2M9.4 14h5.2"/></svg>
@@ -618,7 +618,7 @@
   'use strict';
 
   /* ── ?ref= 패스스루 — 체험판·오늘의 운세 링크에 유입경로를 붙인다 (없으면 linkhub) ── */
-  var PICK_BASE = './trial/';
+  var PICK_BASE = 'https://hanitarot.github.io/hani-tarot-pick/';
   function cleanRef(v) {
     return String(v || '').trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 30);
   }
