@@ -310,21 +310,23 @@
   .gem-divider span{flex:1;height:1px;background:linear-gradient(90deg,rgba(142,115,181,0),rgba(142,115,181,.42))}
   .gem-divider span:last-child{background:linear-gradient(90deg,rgba(142,115,181,.42),rgba(142,115,181,0))}
   .gem-divider i{display:block;width:5px;height:5px;border-radius:1px;background:#a48bcb;transform:rotate(45deg)}
-  .gem-card{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(142,115,181,.30);background:linear-gradient(180deg,#1d1927 0%,#16141d 100%);box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05)}
-  .gem-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#121018}
-  .gem-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-user-drag:none}
-  .gem-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,29,0) 58%,rgba(22,20,29,.94) 100%);pointer-events:none}
-  .gem-badge{position:absolute;left:13px;top:13px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(20,17,28,.74);border:1px solid rgba(164,139,203,.42);font-size:11px;font-weight:600;letter-spacing:.05em;color:#d9c9f1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .gem-card{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#212229 0%,#1a1b20 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 22px rgba(0,0,0,.28)}
+  .gem-card::before{content:"";position:absolute;right:-56px;top:-64px;width:180px;height:180px;border-radius:999px;background:radial-gradient(circle,rgba(142,115,181,.20),rgba(142,115,181,0) 68%);pointer-events:none}
+  .gem-body{position:relative;z-index:1;padding:17px 16px 16px}
+  .gem-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(142,115,181,.12);border:1px solid rgba(164,139,203,.34);font-size:11px;font-weight:600;letter-spacing:.05em;color:#d9c9f1}
   .gem-badge i{width:5px;height:5px;border-radius:1px;background:#b79ce0;transform:rotate(45deg)}
-  .gem-body{padding:3px 16px 16px}
-  .gem-title{margin:0;font-size:17px;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:#f1ecf8;word-break:keep-all}
-  .gem-desc{margin:8px 0 0;font-size:13px;line-height:1.55;color:#b7b2c5;word-break:keep-all}
-  .gem-small{margin:7px 0 0;font-size:12px;line-height:1.4;color:#9a94ac}
-  .gem-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:15px;min-height:52px;padding:0 16px;border-radius:16px;background:linear-gradient(135deg,#6E5494 0%,#8E73B5 100%);color:#fff;font-size:15.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;box-shadow:0 10px 22px rgba(110,84,148,.34);transition:transform .12s ease,box-shadow .16s ease}
-  .gem-btn:hover{box-shadow:0 12px 26px rgba(110,84,148,.46)}
+  .gem-title{margin:11px 0 0;font-size:16.5px;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:var(--text);word-break:keep-all}
+  .gem-desc{margin:7px 0 0;font-size:13px;line-height:1.55;color:var(--text-mute);word-break:keep-all}
+  .gem-small{margin:6px 0 0;font-size:12px;line-height:1.4;color:var(--text-faint)}
+  .gem-actions{display:flex;flex-direction:column;gap:9px;margin-top:15px}
+  .gem-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 16px;border-radius:15px;font-size:15px;font-weight:700;letter-spacing:-.01em;text-decoration:none;transition:transform .12s ease,border-color .16s ease,box-shadow .16s ease}
+  .gem-btn svg{width:17px;height:17px;display:block}
+  .gem-btn.primary{background:linear-gradient(135deg,#6E5494 0%,#8E73B5 100%);color:#fff;box-shadow:0 10px 22px rgba(110,84,148,.30)}
+  .gem-btn.primary:hover{box-shadow:0 12px 26px rgba(110,84,148,.42)}
+  .gem-btn.outline{background:rgba(236,230,216,.035);border:1px solid rgba(236,230,216,.16);color:#ddd6c5}
+  .gem-btn.outline:hover{border-color:rgba(164,139,203,.45);color:#ece6d8}
   .gem-btn:active{transform:scale(.985)}
   .gem-btn:focus-visible{outline:2px solid rgba(236,230,216,.65);outline-offset:2px}
-  .gem-btn svg{width:18px;height:18px;display:block}
 
   /* footer */
   .foot{margin-top:28px;padding-top:20px;border-top:1px solid rgba(236,230,216,.07);text-align:center;font-size:11.5px;letter-spacing:.14em;color:#8d93a0}
@@ -546,17 +548,19 @@
     <section class="gem-sec" id="sec-gem" aria-labelledby="sec-gem-t">
       <div class="gem-divider" aria-hidden="true"><span></span><i></i><span></span></div>
       <div class="gem-card">
-        <div class="gem-media">
-          <span class="gem-badge"><i aria-hidden="true"></i>맞춤 원석 팔찌 · 키링</span>
-          <img src="assets/gem-bracelet.jpg" alt="자수정과 검정 원석을 꿴 직접 만든 원석 팔찌" width="1000" height="750" loading="lazy" decoding="async" draggable="false">
-        </div>
         <div class="gem-body">
+          <span class="gem-badge"><i aria-hidden="true"></i>맞춤 원석 팔찌 · 키링</span>
           <h2 class="gem-title" id="sec-gem-t">상담과 별도로 찾는 분만 보세요</h2>
           <p class="gem-desc">생일과 지금 상태에 맞는 보유 원석을 찾고 카드로 한 번 더 확인해 드려요 · 가격은 문의</p>
           <p class="gem-small">키링은 요청이 많아 처음 만들었어요</p>
-          <a class="gem-btn" href="./gem/">내 원석 매칭해 보기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-          </a>
+          <div class="gem-actions">
+            <a class="gem-btn primary" href="./gem/">내 원석 매칭해 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+            <a class="gem-btn outline" href="./gem/#gallery">팔찌 · 키링 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -273,6 +273,28 @@
   .admin-actions .btn{min-height:44px;font-size:13px}
   .admin-json{margin-top:10px;font-size:11px;line-height:1.45;color:var(--mute);word-break:break-all;background:#FAFAFC;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 
+  /* ── 상단 팔찌 · 키링 보기 버튼 ── */
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .gallery-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--p1);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 10px rgba(60,48,90,.07);transition:border-color .15s ease,transform .1s ease}
+  .gallery-link:hover{border-color:var(--p2)}
+  .gallery-link:active{transform:scale(.97)}
+  .gallery-link:focus-visible,.backbtn:focus-visible,.gal-tab:focus-visible{outline:2px solid var(--p1);outline-offset:2px}
+  .gallery-link svg{width:13px;height:13px;display:block}
+
+  /* ── 팔찌 · 키링 갤러리 뷰 (#gallery) ── */
+  .backbtn{display:inline-flex;align-items:center;gap:4px;margin:0 0 14px;padding:5px 0;border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--p1);cursor:pointer}
+  .backbtn:active{opacity:.7}
+  .gal-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:0 0 12px;border-radius:15px;background:#E5E2EC;border:1px solid var(--line)}
+  .gal-tab{height:42px;border:0;border-radius:11px;background:transparent;color:var(--ink2);font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+  .gal-tab.on{background:#fff;color:var(--p1);box-shadow:0 4px 10px rgba(60,48,90,.10)}
+  .gal-soon{padding:34px 18px 32px;text-align:center}
+  .gal-soon .ico{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;background:var(--p-soft);color:var(--p1)}
+  .gal-soon .ico svg{width:25px;height:25px;display:block}
+  .gal-soon-t{margin:14px 0 0;font-size:16px;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+  .gal-soon-s{margin:7px 0 0;font-size:12.5px;line-height:1.55;color:var(--mute);word-break:keep-all}
+  .gal-actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .gal-actions .btn + .btn{margin-top:0}
+
   @media (max-width:350px){
     .app{padding-left:14px;padding-right:14px}
     .top h1{font-size:21px}
@@ -287,8 +309,13 @@
 <body>
 <div class="app">
 
-  <header class="top">
-    <div class="brand"><i aria-hidden="true"></i>하니타로 · 원석 매칭</div>
+  <header class="top" id="matchHead">
+    <div class="top-row">
+      <div class="brand"><i aria-hidden="true"></i>하니타로 · 원석 매칭</div>
+      <button class="gallery-link" id="btnGallery" type="button">팔찌 · 키링 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
     <h1>지금 나한테 맞는 돌 찾기</h1>
     <p class="lead"><b>효능 안 믿으셔도 돼요</b> · 예쁘고 손에 붙는 돌로 골라요</p>
   </header>
@@ -457,6 +484,31 @@
     <div class="card empty-card" id="emptyCard" hidden>
       <p id="emptyMsg"></p>
       <button class="btn primary" id="btnEmptyBack" type="button">색 조건 다시 고르기</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 팔찌 · 키링 보기 (#gallery) ══════════ -->
+  <section id="galleryView" aria-label="팔찌 · 키링 보기" hidden>
+    <header class="top gal-top">
+      <button class="backbtn" id="btnBackMatch" type="button">← 매칭으로 돌아가기</button>
+      <div class="brand"><i aria-hidden="true"></i>하니타로 · 맞춤 원석</div>
+      <h1>팔찌 · 키링</h1>
+      <p class="lead">직접 만든 <b>맞춤 원석</b> 팔찌와 키링이에요</p>
+    </header>
+    <div class="gal-tabs" role="tablist" aria-label="팔찌 · 키링 종류">
+      <button class="gal-tab on" type="button" role="tab" aria-selected="true" data-kind="bracelet">팔찌</button>
+      <button class="gal-tab" type="button" role="tab" aria-selected="false" data-kind="keyring">키링</button>
+    </div>
+    <div class="card gal-soon" id="galPanel" role="tabpanel">
+      <span class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6.6 4.2h10.8l3.1 5.3L12 20.2 3.5 9.5l3.1-5.3Z"/><path d="M3.8 9.5h16.4M9.3 4.2l-1 5.3L12 20M14.7 4.2l1 5.3L12 20"/></svg>
+      </span>
+      <p class="gal-soon-t">사진 정리 중이에요 · 곧 올라와요</p>
+      <p class="gal-soon-s" id="galSoonSub">팔찌 사진이 준비되면 여기에 보여 드려요</p>
+    </div>
+    <div class="gal-actions">
+      <a class="btn kakao" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카톡채널 “하니타로” 문의</a>
+      <button class="btn primary" id="btnGalMatch" type="button">내 원석 매칭해 보기</button>
     </div>
   </section>
 
@@ -705,6 +757,7 @@
   let flipped = false;
   let verdict = null;     // null | 'ok' | 'stop'
   let cardIdx = -1;
+  let matchMode = 'form'; // 'form' | 'result' — 갤러리에서 돌아올 때 이 화면으로 복귀
 
   /* ════════════ 폼 그리기 ════════════ */
   // 월/일 옵션
@@ -944,6 +997,7 @@
 
   function runMatch() {
     candidates = matchStones();
+    matchMode = 'result';
     $('#formView').hidden = true;
     $('#resultView').hidden = false;
     if (!candidates.length) {
@@ -1058,11 +1112,13 @@
   });
 
   $('#btnEdit').addEventListener('click', function () {
+    matchMode = 'form';
     $('#resultView').hidden = true;
     $('#formView').hidden = false;
     showStep(2);
   });
   $('#btnEmptyBack').addEventListener('click', function () {
+    matchMode = 'form';
     $('#resultView').hidden = true;
     $('#formView').hidden = false;
     showStep(4);
@@ -1244,6 +1300,63 @@
       config = defaultConfig(); saveConfig(config); renderAdmin(); toast('기본값으로 되돌렸어요');
     });
     renderAdmin();
+  })();
+
+  /* ════════════ 팔찌 · 키링 갤러리 (#gallery) ════════════ */
+  (function initGallery() {
+    const galleryView = $('#galleryView');
+    const matchHead = $('#matchHead');
+    if (!galleryView || !matchHead) return;
+
+    function showGallery() {
+      matchHead.hidden = true;
+      $('#formView').hidden = true;
+      $('#resultView').hidden = true;
+      galleryView.hidden = false;
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+    function showMatch() {
+      galleryView.hidden = true;
+      matchHead.hidden = false;
+      $('#formView').hidden = matchMode !== 'form';
+      $('#resultView').hidden = matchMode !== 'result';
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+    function applyHash() {
+      if (location.hash === '#gallery') showGallery();
+      else showMatch();
+    }
+    function goGallery() {
+      if (location.hash === '#gallery') { showGallery(); return; }
+      location.hash = 'gallery';
+    }
+    function goMatch() {
+      if (location.hash === '#gallery') {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        applyHash();
+      } else {
+        showMatch();
+      }
+    }
+
+    $('#btnGallery').addEventListener('click', goGallery);
+    $('#btnBackMatch').addEventListener('click', goMatch);
+    $('#btnGalMatch').addEventListener('click', goMatch);
+    window.addEventListener('hashchange', applyHash);
+    window.addEventListener('popstate', applyHash);
+
+    $$('.gal-tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('.gal-tab').forEach(function (x) {
+          const on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        $('#galSoonSub').textContent = (b.getAttribute('data-kind') === 'keyring' ? '키링' : '팔찌') + ' 사진이 준비되면 여기에 보여 드려요';
+      });
+    });
+
+    applyHash();
   })();
 
   /* 시작 */
