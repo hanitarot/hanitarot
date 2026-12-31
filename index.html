@@ -261,7 +261,10 @@
   .cta-gap{margin-top:12px}
   /* v70: 프로필 허브 — 타로 버튼 1개 */
   /* v70.0.1: 리딩룸 카드를 아래 카톡 칸보다 살짝 더 크고 묵직한 대표 카드로 — 세로 패딩 14→18 · 아이콘 박스 34→40 · 제목 15.5→18 · 최소 높이 84→106 */
-  #link-tarot{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:106px;padding:18px 12px 18px 15px;border-radius:20px}
+  #link-tarot{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:106px;padding:18px 12px 18px 15px;border-radius:20px;overflow:hidden}
+  /* v70.0.2: 원석 매칭 카드(.gem-card::before)와 같은 방식·위치의 우상단 빛 번짐 — 로고(크림 초승달 + 붉은 점)의 골드/샴페인 rgba(214,183,122) + 아주 약한 붉은 포인트 rgba(189,35,32). 골드가 보라(142,115,181)보다 밝아 눈에 보이는 세기를 맞추려 alpha는 .20→.15 */
+  #link-tarot::before{content:"";position:absolute;right:-56px;top:-64px;width:180px;height:180px;border-radius:999px;pointer-events:none;background:radial-gradient(circle,rgba(189,35,32,.06),rgba(189,35,32,0) 34%),radial-gradient(circle,rgba(214,183,122,.15),rgba(214,183,122,0) 68%)}
+  #link-tarot > .ico,#link-tarot > .bt,#link-tarot > .chev{position:relative;z-index:1}
   #link-tarot .ico{flex:0 0 40px;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 30% 18%, rgba(214,183,122,.20) 0%, rgba(214,183,122,.06) 72%);border:1px solid rgba(214,183,122,.30);color:#E9E2D3;overflow:hidden}
   #link-tarot .ico img{display:block;width:34px;height:34px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
   #link-tarot .bt{flex:1;min-width:0}
@@ -437,7 +440,7 @@
     <section class="sec" aria-labelledby="sec-tarot">
       <div class="sec-head"><h2 id="sec-tarot">◆ 타로 · 오라클</h2><span class="line" aria-hidden="true"></span></div>
       <div class="fcards">
-        <a class="btn" id="link-tarot" href="https://hanitarot.github.io/hanitarot-ai/" target="_blank" rel="noopener noreferrer">
+        <a class="btn" id="link-tarot" href="https://hanitarot.github.io/hanitarot-ai/?v=70.0.1" target="_blank" rel="noopener noreferrer">
           <span class="ico" aria-hidden="true">
             <img src="logo-mark.png" alt="" width="34" height="34" draggable="false">
           </span>
