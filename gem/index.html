@@ -664,7 +664,7 @@
 
   /* ════════════ 기본 데이터 ════════════ */
   const CFG_KEY = 'hanitarot_gem_config_v1';
-  const CFG_VERSION = 2;
+  const CFG_VERSION = 3;
 
   const COLORS = [
     { id: 'purple', label: '보라', swatch: 'linear-gradient(135deg,#B79CE0,#6E5494)' },
@@ -694,7 +694,11 @@
     'lapis-lazuli':      'b07-deepblue-white.jpg',
     'blue-lace-agate':   'b08-sky-white-half.jpg',
     'white-quartz':      'b10-white-lotus.jpg',
-    'rose-quartz':       'b09-sky-pink-white.jpg'
+    'rose-quartz':       'b09-sky-pink-white.jpg',
+    'hematite':          'b11-black-metal.jpg',
+    'purple-lava':       'b05-purple-lava-gray.jpg',
+    'crack-quartz':      'b10-white-lotus.jpg',
+    'aurora-bead':       'b10-white-lotus.jpg'
   };
   const REF_BY_COLOR = {
     purple: 'b02-purple-white-rose.jpg',
@@ -726,9 +730,9 @@
     1:  { ids: ['deep-amethyst', 'matte-black-agate'] },                 // 붉은·어두운 계열
     2:  { ids: ['lavender-amethyst', 'deep-amethyst'], real: '자수정' },
     3:  { ids: ['blue-lace-agate', 'lapis-lazuli'] },                    // 하늘·파랑 계열
-    4:  { ids: ['white-quartz'], real: '수정' },
+    4:  { ids: ['white-quartz', 'crack-quartz'], real: '수정' },
     5:  { ids: ['white-quartz', 'blue-lace-agate'] },                    // 차분한 자연 계열
-    6:  { ids: ['rose-quartz', 'white-quartz'] },                        // 연분홍·투명 계열
+    6:  { ids: ['rose-quartz', 'white-quartz', 'aurora-bead'] },         // 연분홍·투명 계열
     7:  { ids: ['rose-quartz', 'deep-amethyst'] },                       // 따뜻한·깊은 계열
     8:  { ids: ['white-quartz', 'blue-lace-agate'] },                    // 맑은·활기 계열
     9:  { ids: ['lapis-lazuli', 'blue-lace-agate'] },                    // 사파이어 계열
@@ -801,6 +805,38 @@
       states: { mood: 3, absorb: 1, rush: 1 },
       tags: ['감정 기복', '스트레스', '안정'],
       meaning: '예전부터 예민해지거나 스트레스가 쌓였을 때 마음을 차분히 안정시키는 의미로 알려져 있어요'
+    },
+    {
+      id: 'hematite', name: '헤마타이트', colors: ['black'], colorText: '은색 금속 광택 · 메탈',
+      swatch: 'linear-gradient(135deg,#9BA3B0,#2A2D33)', birth: [], birthLabel: '',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { money: 3, absorb: 2, stuck: 2, rush: 1 },
+      tags: ['현실 감각', '중심', '보호', '집중'],
+      meaning: '예전부터 흔들릴 때 현실 감각을 붙잡고 중심과 집중을 잡는 의미로 알려져 있어요'
+    },
+    {
+      id: 'purple-lava', name: '보라 다공 화산석', colors: ['purple'], colorText: '보라 · 매트 다공',
+      swatch: 'linear-gradient(135deg,#A98BCB,#5E4780)', birth: [], birthLabel: '',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { thinking: 2, mood: 2, money: 2, esteem: 1 },
+      tags: ['안정', '중심', '스트레스', '용기'],
+      meaning: '예전부터 예민하거나 들뜬 마음을 차분히 가라앉히고 중심을 잡는 상징으로 쓰여요'
+    },
+    {
+      id: 'crack-quartz', name: '투명 크랙 수정', colors: ['white'], colorText: '투명 · 크랙 무늬',
+      swatch: 'linear-gradient(135deg,#F7FBFF,#B9C4D8)', birth: [4], birthLabel: '4월 탄생석',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { thinking: 2, rush: 2, mood: 1 },
+      tags: ['생각 정리', '균형', '스트레스', '안정'],
+      meaning: '예전부터 복잡하게 얽힌 생각을 가볍게 비우고 균형을 찾는 의미로 알려져 있어요'
+    },
+    {
+      id: 'aurora-bead', name: '달석사 오로라', colors: ['white'], colorText: '화이트 · 오로라 광택 (인조)',
+      swatch: 'linear-gradient(135deg,#EAF1FF,#F3D8F5 45%,#D6F1E8)', birth: [6], birthLabel: '6월 보조 탄생석',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { mood: 2, esteem: 2, thinking: 1 },
+      tags: ['기분 전환', '부드러움', '포인트'],
+      meaning: '천연석은 아니지만 은은한 빛이 돌아 기분 전환용 예쁜 포인트로 많이 쓰여요'
     }
   ];
 
