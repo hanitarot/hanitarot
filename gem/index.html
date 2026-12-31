@@ -292,6 +292,19 @@
   .gallery-link:active{transform:scale(.97)}
   .gallery-link:focus-visible,.backbtn:focus-visible,.gal-tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .gallery-link svg{width:13px;height:13px;display:block}
+  /* ── 허브로 돌아가기 링크 ── */
+  .brand-home{min-width:0;padding:6px 0;text-decoration:none;white-space:nowrap;cursor:pointer;border-radius:8px}
+  .brand-home .bh-arrow{flex:0 0 auto;font-size:13px;line-height:1;font-weight:700;letter-spacing:0;color:var(--acc-soft)}
+  .brand-home i{flex:0 0 auto}
+  .brand-home .bh-tx{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .brand-home:active{opacity:.7}
+  .brand-home:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .gal-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .gal-nav .backbtn{margin:0}
+  .home-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:var(--box);color:var(--acc);font-size:12px;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25);transition:border-color .15s ease,transform .1s ease}
+  .home-link:hover{border-color:var(--acc)}
+  .home-link:active{transform:scale(.97)}
+  .home-link:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
   /* ── 팔찌 · 키링 갤러리 뷰 (#gallery) ── */
   .backbtn{display:inline-flex;align-items:center;gap:4px;margin:0 0 14px;padding:5px 0;border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--acc);cursor:pointer}
@@ -306,7 +319,6 @@
   .gal-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .18s ease}
   .gal-item:active .gal-thumb img,.gal-one:active .gal-thumb img{transform:scale(.985)}
   .gal-cap{display:block;margin:6px 2px 0;font-size:11.5px;line-height:1.35;font-weight:600;letter-spacing:-.01em;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gal-note{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:var(--ink2);text-align:center;word-break:keep-all}
   .gal-guide{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
   .gal-guide b{font-weight:600;color:var(--acc)}
   .gal-one .gal-thumb{aspect-ratio:4 / 5;border-radius:16px}
@@ -345,7 +357,7 @@
 
   <header class="top" id="matchHead">
     <div class="top-row">
-      <div class="brand"><i aria-hidden="true"></i>하니타로 · 원석 매칭</div>
+      <a class="brand brand-home" href="../" aria-label="하니타로 홈으로 돌아가기"><span class="bh-arrow" aria-hidden="true">←</span><i aria-hidden="true"></i><span class="bh-tx">하니타로 · 원석 매칭</span></a>
       <button class="gallery-link" id="btnGallery" type="button">팔찌 · 키링 보기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </button>
@@ -374,7 +386,6 @@
             <small>가방이나 열쇠에 달아요</small>
           </button>
         </div>
-        <p class="note">키링은 요청이 많아 만들었어요</p>
       </div>
     </div>
 
@@ -520,7 +531,10 @@
   <!-- ══════════ 팔찌 · 키링 보기 (#gallery) ══════════ -->
   <section id="galleryView" aria-label="팔찌 · 키링 보기" hidden>
     <header class="top gal-top">
-      <button class="backbtn" id="btnBackMatch" type="button">← 매칭으로 돌아가기</button>
+      <div class="gal-nav">
+        <button class="backbtn" id="btnBackMatch" type="button">← 매칭으로 돌아가기</button>
+        <a class="home-link" href="../" aria-label="하니타로 홈으로 돌아가기">← 하니타로</a>
+      </div>
       <div class="brand"><i aria-hidden="true"></i>하니타로 · 맞춤 원석</div>
       <h1>팔찌 · 키링</h1>
       <p class="lead">직접 만든 <b>맞춤 원석</b> 팔찌와 키링이에요</p>
@@ -594,7 +608,6 @@
         </button>
       </div>
       <div id="galKeyring" role="tabpanel" aria-label="키링 사진" hidden>
-        <p class="gal-note">키링은 요청이 많아 만들었어요</p>
         <button class="gal-one" type="button" aria-label="핑크 · 보라 태슬 키링 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/k01-pink-purple-tassel.jpg" alt="핑크 · 보라 태슬 키링" loading="lazy" decoding="async"></span>
           <span class="gal-cap">핑크 · 보라 태슬 키링</span>
