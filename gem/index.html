@@ -304,12 +304,12 @@
       <div class="body">
         <div class="picks" role="radiogroup" aria-label="종류 선택">
           <button class="pick" type="button" data-kind="bracelet" role="radio" aria-checked="false">
-            <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="4.8" r="1.5" fill="currentColor" stroke="none"/><circle cx="19.2" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19.2" r="1.5" fill="currentColor" stroke="none"/><circle cx="4.8" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.1" cy="6.9" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.1" cy="17.1" r="1.5" fill="currentColor" stroke="none"/><circle cx="6.9" cy="17.1" r="1.5" fill="currentColor" stroke="none"/><circle cx="6.9" cy="6.9" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+            <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="6.6" stroke-width="3.1" stroke-dasharray="0.1 4.05"/></svg></span>
             <b>팔찌</b>
             <small>손목 둘레에 맞춰 드려요</small>
           </button>
           <button class="pick" type="button" data-kind="keyring" role="radio" aria-checked="false">
-            <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.6" r="4.6"/><path d="M9.4 11.7 7 14.2v3.2l2.2 2.2"/><circle cx="14.6" cy="16.4" r="2.3"/></svg></span>
+            <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.6" r="3.9"/><path d="M12 10.5v1.9"/><circle cx="12" cy="16.2" r="3.7"/></svg></span>
             <b>키링</b>
             <small>가방이나 열쇠에 달아요</small>
           </button>
@@ -957,10 +957,9 @@
     $('#resultBody').hidden = false;
     $('#emptyCard').hidden = true;
     candIdx = 0; swaps = 0; verdict = null;
-    renderCandidate(firstDeal = true);
+    renderCandidate();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
-  let firstDeal = false;
 
   function currentStoneObj() { return candidates[candIdx].stone; }
 
@@ -1091,8 +1090,8 @@
       lines.push('· 함께 본 원석: ' + candidates.slice(0, candIdx + 1).map(function (x) { return x.stone.name; }).join(' · '));
     } else {
       lines.push('· ' + s.name + ' (' + s.colorText + (s.birthLabel ? ' · ' + s.birthLabel : '') + ')');
-      lines.push('· 생일: ' + birthLine(s));
-      lines.push('· 지금: ' + nowLine(s, c.st));
+      lines.push('· 생일 기준: ' + birthLine(s).replace(/^생일로는 /, ''));
+      lines.push('· 지금 상태: ' + nowLine(s, c.st).replace(/^지금 /, ''));
       lines.push('· 의미: ' + s.meaning);
       lines.push('');
       lines.push('[마지막 확인 카드]');
