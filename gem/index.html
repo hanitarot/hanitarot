@@ -292,16 +292,10 @@
   .gallery-link:active{transform:scale(.97)}
   .gallery-link:focus-visible,.backbtn:focus-visible,.gal-tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .gallery-link svg{width:13px;height:13px;display:block}
-  /* ── 허브로 돌아가기 링크 ── */
-  .brand-home{min-width:0;padding:6px 0;text-decoration:none;white-space:nowrap;cursor:pointer;border-radius:8px}
-  .brand-home .bh-arrow{flex:0 0 auto;font-size:13px;line-height:1;font-weight:700;letter-spacing:0;color:var(--acc-soft)}
-  .brand-home i{flex:0 0 auto}
-  .brand-home .bh-tx{overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .brand-home:active{opacity:.7}
-  .brand-home:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  /* ── 메인으로 버튼(상단 · 갤러리 공용) ── */
   .gal-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .gal-nav .backbtn{margin:0}
-  .home-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:var(--box);color:var(--acc);font-size:12px;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25);transition:border-color .15s ease,transform .1s ease}
+  .home-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(179,148,230,.42);background:var(--box);color:var(--acc-soft);font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.28);transition:border-color .15s ease,transform .1s ease}
   .home-link:hover{border-color:var(--acc)}
   .home-link:active{transform:scale(.97)}
   .home-link:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -318,11 +312,9 @@
   .gal-thumb{display:block;position:relative;aspect-ratio:1 / 1;border-radius:14px;overflow:hidden;background:var(--box);box-shadow:0 4px 12px rgba(0,0,0,.3)}
   .gal-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .18s ease}
   .gal-item:active .gal-thumb img,.gal-one:active .gal-thumb img{transform:scale(.985)}
-  .gal-cap{display:block;margin:6px 2px 0;font-size:11.5px;line-height:1.35;font-weight:600;letter-spacing:-.01em;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gal-guide{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
   .gal-guide b{font-weight:600;color:var(--acc)}
   .gal-one .gal-thumb{aspect-ratio:4 / 5;border-radius:16px}
-  .gal-one .gal-cap{font-size:12.5px;text-align:center;margin-top:8px}
   .gal-actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}
   .gal-actions .btn + .btn{margin-top:0}
 
@@ -337,7 +329,6 @@
   .lb-next{right:8px}
   .lb-bar{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;padding:0 18px;text-align:center;color:#fff;pointer-events:none}
   .lb-count{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12px;font-weight:700;letter-spacing:.02em}
-  .lb-cap{display:block;margin-top:8px;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.86);word-break:keep-all}
   .lb-hint{display:block;margin-top:4px;font-size:11px;line-height:1.4;color:rgba(255,255,255,.52);word-break:keep-all}
   body.lb-open{overflow:hidden}
 
@@ -346,6 +337,8 @@
     .top h1{font-size:21px}
     .chips{grid-template-columns:1fr 1fr}
     .chip{font-size:12.5px}
+    .home-link{padding:0 11px;font-size:12px}
+    .gallery-link{padding:0 9px;font-size:11.5px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
@@ -357,7 +350,7 @@
 
   <header class="top" id="matchHead">
     <div class="top-row">
-      <a class="brand brand-home" href="../" aria-label="하니타로 홈으로 돌아가기"><span class="bh-arrow" aria-hidden="true">←</span><i aria-hidden="true"></i><span class="bh-tx">하니타로 · 원석 매칭</span></a>
+      <a class="home-link" href="../" aria-label="하니타로 메인으로 돌아가기">← 메인으로</a>
       <button class="gallery-link" id="btnGallery" type="button">팔찌 · 키링 보기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </button>
@@ -533,7 +526,7 @@
     <header class="top gal-top">
       <div class="gal-nav">
         <button class="backbtn" id="btnBackMatch" type="button">← 매칭으로 돌아가기</button>
-        <a class="home-link" href="../" aria-label="하니타로 홈으로 돌아가기">← 하니타로</a>
+        <a class="home-link" href="../" aria-label="하니타로 메인으로 돌아가기">← 메인으로</a>
       </div>
       <div class="brand"><i aria-hidden="true"></i>하니타로 · 맞춤 원석</div>
       <h1>팔찌 · 키링</h1>
@@ -548,69 +541,53 @@
       <div class="gal-grid" id="galGrid" role="tabpanel" aria-label="팔찌 사진">
         <button class="gal-item" type="button" aria-label="화이트 · 투명 · 연꽃 참 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b10-white-lotus.jpg" alt="화이트 · 투명 · 연꽃 참" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">화이트 · 투명 · 연꽃 참</span>
         </button>
         <button class="gal-item" type="button" aria-label="무광 블랙 · 보라 포인트 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b13-black-purple-point.jpg" alt="무광 블랙 · 보라 포인트" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">무광 블랙 · 보라 포인트</span>
         </button>
         <button class="gal-item" type="button" aria-label="무광 블랙 · 실버 메탈 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b11-black-metal.jpg" alt="무광 블랙 · 실버 메탈" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">무광 블랙 · 실버 메탈</span>
         </button>
         <button class="gal-item" type="button" aria-label="무광 블랙 · 십자가 포인트 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b12-black-cross.jpg" alt="무광 블랙 · 십자가 포인트" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">무광 블랙 · 십자가 포인트</span>
         </button>
         <button class="gal-item" type="button" aria-label="보라 · 투명 다줄 레이어드 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b04-purple-layered.jpg" alt="보라 · 투명 다줄 레이어드" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">보라 · 투명 다줄 레이어드</span>
         </button>
         <button class="gal-item" type="button" aria-label="보라 · 화이트 · 실버 포인트 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b02-purple-white-rose.jpg" alt="보라 · 화이트 · 실버 포인트" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">보라 · 화이트 · 실버 포인트</span>
         </button>
         <button class="gal-item" type="button" aria-label="딥 블루 · 화이트 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b07-deepblue-white.jpg" alt="딥 블루 · 화이트" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">딥 블루 · 화이트</span>
         </button>
         <button class="gal-item" type="button" aria-label="하늘 · 화이트 반반 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b08-sky-white-half.jpg" alt="하늘 · 화이트 반반" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">하늘 · 화이트 반반</span>
         </button>
         <button class="gal-item" type="button" aria-label="하늘 · 핑크 · 화이트 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b09-sky-pink-white.jpg" alt="하늘 · 핑크 · 화이트" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">하늘 · 핑크 · 화이트</span>
         </button>
         <button class="gal-item" type="button" aria-label="보라 · 화이트 디테일 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b03-purple-white-detail.jpg" alt="보라 · 화이트 디테일" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">보라 · 화이트 디테일</span>
         </button>
         <button class="gal-item" type="button" aria-label="퍼플 다공 · 화이트 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b05-purple-lava-gray.jpg" alt="퍼플 다공 · 화이트" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">퍼플 다공 · 화이트</span>
         </button>
         <button class="gal-item" type="button" aria-label="파스텔 2종 무드 컷 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b14-mood-reflection.jpg" alt="파스텔 2종 무드 컷" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">파스텔 2종 무드 컷</span>
         </button>
         <button class="gal-item" type="button" aria-label="작업 트레이 컷 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b15-craft-tray.jpg" alt="작업 트레이 컷" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">작업 트레이 컷</span>
         </button>
         <button class="gal-item" type="button" aria-label="동봉 손글씨 카드 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b16-message-card.jpg" alt="동봉 손글씨 카드" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">동봉 손글씨 카드</span>
         </button>
         <button class="gal-item" type="button" aria-label="맞춤 팔찌 모음 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/b01-group.jpg" alt="맞춤 팔찌 모음" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">맞춤 팔찌 모음</span>
         </button>
       </div>
       <div id="galKeyring" role="tabpanel" aria-label="키링 사진" hidden>
         <button class="gal-one" type="button" aria-label="핑크 · 보라 태슬 키링 크게 보기">
           <span class="gal-thumb"><img src="../assets/gallery/k01-pink-purple-tassel.jpg" alt="핑크 · 보라 태슬 키링" loading="lazy" decoding="async"></span>
-          <span class="gal-cap">핑크 · 보라 태슬 키링</span>
         </button>
       </div>
     </div>
@@ -628,7 +605,6 @@
     <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 사진">→</button>
     <div class="lb-bar">
       <span class="lb-count" id="lbCount">1 / 15</span>
-      <span class="lb-cap" id="lbCap"></span>
       <span class="lb-hint">원하는 스타일이 있으면 팔찌 · 키링 사진 보고 비슷하게 맞춰 드려요</span>
     </div>
   </div>
@@ -1504,7 +1480,7 @@
     });
 
     /* 라이트박스 */
-    const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCount = $('#lbCount'), lbCap = $('#lbCap');
+    const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCount = $('#lbCount');
     const lbPrev = $('#lbPrev'), lbNext = $('#lbNext'), lbStage = $('#lbStage');
     let lbList = [], lbIdx = 0, lbFrom = null;
 
@@ -1514,7 +1490,7 @@
     function collect(kind) {
       return itemsOf(kind).map(function (b) {
         const img = b.querySelector('img');
-        return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', cap: b.querySelector('.gal-cap').textContent };
+        return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '' };
       });
     }
     function paintLb() {
@@ -1522,7 +1498,6 @@
       lbImg.src = it.src;
       lbImg.alt = it.alt;
       lbCount.textContent = (lbIdx + 1) + ' / ' + lbList.length;
-      lbCap.textContent = it.cap;
       const one = lbList.length < 2;
       lbPrev.hidden = one;
       lbNext.hidden = one;
