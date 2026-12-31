@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0d11">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="2027 첫 3개월 뺄 것 · 지킬 것 · 걸 것 진단서 — 7장으로 앞으로 3개월을 갈라 보는 하니타로 다크 수묵 진단서">
+<meta name="description" content="2027 첫 3개월 정리 · 유지 · 집중 진단서 — 7장으로 앞으로 3개월을 갈라 보는 하니타로 다크 수묵 진단서">
 <meta name="robots" content="noindex">
-<title>2027 첫 3개월 진단서 · 뺄 것 지킬 것 걸 것 · 하니타로</title>
+<title>2027 첫 3개월 진단서 · 정리 · 유지 · 집중 · 하니타로</title>
 <link rel="icon" type="image/png" href="../logo-mark.png">
 <link rel="apple-touch-icon" href="../logo-mark.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -57,11 +57,9 @@
   /* ── 첫 화면 ── */
   .hero{position:relative;padding:22px 0 18px;text-align:center}
   .hero .moon{position:absolute;left:50%;top:-44px;transform:translateX(-50%);width:222px;height:222px;opacity:.45;pointer-events:none}
-  .hero .year{position:relative;font-size:11.5px;letter-spacing:.26em;color:var(--mute);margin-bottom:12px;padding-left:.26em}
-  .hero h1{position:relative;margin:0;font-size:33px;font-weight:800;letter-spacing:-.02em;line-height:1.16;color:var(--ivory);text-shadow:0 2px 26px rgba(0,0,0,.7);white-space:nowrap}
-  .hero h1 em{font-style:normal;color:var(--red);font-weight:600;margin:0 2px}
-  .hero .sub{position:relative;margin:14px 0 0;font-size:16.5px;line-height:1.5;color:rgba(236,234,228,.86);letter-spacing:.01em}
-  .hero .tone{position:relative;margin:18px auto 0;max-width:100%;font-size:13px;line-height:1.72;color:var(--mute);letter-spacing:0}
+  .hero h1{position:relative;margin:0;font-size:clamp(28px,8.5vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--ivory);text-shadow:0 2px 26px rgba(0,0,0,.7);white-space:nowrap}
+  .hero .sub{position:relative;margin:13px 0 0;font-size:13px;font-weight:500;line-height:1.4;color:var(--mute);letter-spacing:.22em;padding-left:.22em}
+  .hero .tone{position:relative;margin:20px auto 0;max-width:100%;font-size:13.5px;line-height:1.6;color:var(--mute);letter-spacing:.02em}
   .hero .tone::before{content:"";display:block;width:40px;height:1px;margin:0 auto 12px;background:linear-gradient(90deg,transparent,rgba(236,234,228,.3),transparent)}
 
   .field{margin-bottom:14px}
@@ -118,14 +116,16 @@
   @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
 
   .tray-wrap{position:relative;margin:8px -20px 0}
-  .tray{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px calc(50% - 50px) 14px;scrollbar-width:none;-ms-overflow-style:none;position:relative}
+  .tray-count{margin:0;text-align:center;font-size:11.5px;letter-spacing:.06em;color:var(--mute);font-variant-numeric:tabular-nums}
+  .tray{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px calc(50% - 50px) 14px;scrollbar-width:none;-ms-overflow-style:none;position:relative}
   .tray::-webkit-scrollbar{display:none}
-  .slot{flex:0 0 100px;width:100px;aspect-ratio:2/3;padding:0;border:0;background:transparent;border-radius:9px;position:relative;scroll-snap-align:center;cursor:pointer;appearance:none;transition:transform .2s ease, filter .2s ease;overflow:visible}
+  .slot{flex:0 0 100px;width:100px;aspect-ratio:2/3;padding:0;border:0;background:transparent;border-radius:9px;position:relative;scroll-snap-align:center;cursor:pointer;appearance:none;transition:transform .2s ease, filter .2s ease;overflow:visible;margin-left:-46px}
+  .slot:first-child{margin-left:0}
   .slot img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block;box-shadow:0 8px 20px -10px rgba(0,0,0,.9),0 0 0 1px rgba(236,234,228,.14)}
-  .slot.center{transform:translateY(-8px) scale(1.04)}
+  .slot.center{z-index:3;transform:translateY(-8px) scale(1.04)}
   .slot.center .back{box-shadow:0 16px 28px -12px rgba(0,0,0,.95),0 0 0 1px rgba(236,234,228,.5)}
   .slot .face{position:absolute;inset:0;opacity:0;transform:rotateY(82deg);transition:opacity .3s ease, transform .46s cubic-bezier(.2,.7,.2,1);backface-visibility:hidden}
-  .slot.taken{cursor:default;transform:none}
+  .slot.taken{z-index:2;cursor:default;transform:none}
   .slot.taken .back{opacity:0;transition:opacity .22s}
   .slot.taken .face{opacity:1;transform:none}
   .slot.taken .face{box-shadow:0 10px 22px -10px rgba(0,0,0,.95),0 0 0 1px rgba(236,234,228,.4)}
@@ -225,7 +225,7 @@
 
   <!-- ═══ 1. 첫 화면 ═══ -->
   <section class="screen active" id="scr-cover">
-    <header class="brand"><img src="../logo-mark.png" alt="하니타로"><span>하니타로</span><i>2027 첫 3개월 진단서</i></header>
+    <header class="brand"><img src="../logo-mark.png" alt="하니타로"><span>하니타로</span></header>
 
     <div class="hero">
       <svg class="moon" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
@@ -234,10 +234,9 @@
         <circle cx="120" cy="120" r="88" fill="none" stroke="rgba(236,234,228,.09)" stroke-width="1" stroke-dasharray="1 7" stroke-linecap="round"/>
         <circle cx="120" cy="120" r="74" mask="url(#cres)" fill="rgba(236,234,228,.13)" stroke="rgba(236,234,228,.4)" stroke-width="1.2"/>
       </svg>
-      <div class="year">앞으로 3개월 · 2027 첫 3개월</div>
-      <h1>뺄 것 <em>·</em> 지킬 것 <em>·</em> 걸 것</h1>
-      <p class="sub">2027 첫 3개월 진단서 · 한 장으로 끝낸다</p>
-      <p class="tone">좋은 말은 안 한다 · 앞으로 3개월<br>뭘 빼고 어디에 걸지 7장으로 딱 갈라준다</p>
+      <h1>2027 첫 3개월 진단서</h1>
+      <p class="sub">정리 · 유지 · 집중</p>
+      <p class="tone">좋은 말은 안 한다</p>
     </div>
 
     <form id="cover-form" novalidate autocomplete="off">
@@ -268,8 +267,8 @@
   <section class="screen" id="scr-draw">
     <header class="brand"><img src="../logo-mark.png" alt="하니타로"><span>하니타로</span><i>2027 첫 3개월 진단서</i><span class="right" id="step-count">STEP 1 / 4</span></header>
 
-    <div class="d-title-row"><h2 id="step-title">뺄 것</h2><span class="tag" id="step-tag">웨이트 2장</span></div>
-    <p class="d-prompt" id="step-prompt">앞으로 3개월에 뺄 것 2장</p>
+    <div class="d-title-row"><h2 id="step-title">정리</h2><span class="tag" id="step-tag">웨이트 2장</span></div>
+    <p class="d-prompt" id="step-prompt">앞으로 3개월에 정리할 것 2장</p>
 
     <div class="prog" id="prog">
       <div class="prow"><span id="p-step-txt">이 단계 0 / 2장</span><div class="pbar"><i id="p-step"></i></div></div>
@@ -283,6 +282,7 @@
       <div class="tray" id="tray"></div>
       <button type="button" class="edge r" id="edgeR" aria-label="오른쪽 카드">›</button>
     </div>
+    <p class="tray-count" id="tray-count" aria-live="polite">전체 78장 중 1번째</p>
 
     <div class="slider-row">
       <button type="button" class="step-btn" id="slL" aria-label="이전 카드">‹</button>
@@ -332,31 +332,31 @@
 /* ════════════════ 기본 데이터 ════════════════ */
 var TOPICS = {
   love:   { label:'연애 · 재회', prompts:[
-    '앞으로 3개월, 놓아야 할 미련 · 뺄 연락 2장',
+    '앞으로 3개월, 놓아야 할 미련 · 정리할 연락 2장',
     '지켜야 할 선 · 남길 마음 2장',
-    '새로 걸어볼 인연 · 움직일 한 수 2장',
+    '새로 마음 줄 인연 · 움직일 한 수 2장',
     '앞으로 3개월 최대 지뢰 1장' ] },
   work:   { label:'일 · 돈', prompts:[
-    '접을 일 · 뺄 욕심 2장',
-    '버틸 자리 · 지킬 돈 2장',
-    '걸어볼 판 · 넣어볼 한 수 2장',
+    '접을 일 · 정리할 욕심 2장',
+    '버틸 자리 · 유지할 돈 2장',
+    '집중할 판 · 넣어볼 한 수 2장',
     '앞으로 3개월 최대 지뢰 1장' ] },
   people: { label:'인간관계', prompts:[
-    '뺄 사람 · 접을 정도 2장',
-    '지킬 사람 · 남길 거리 2장',
-    '걸어볼 자리 · 넓혀볼 관계 2장',
+    '정리할 사람 · 접을 정도 2장',
+    '유지할 사람 · 남길 거리 2장',
+    '집중할 자리 · 넓혀볼 관계 2장',
     '앞으로 3개월 최대 지뢰 1장' ] },
   all:    { label:'전체', prompts:[
-    '앞으로 3개월에 뺄 것 2장',
-    '앞으로 3개월에 지킬 것 2장',
-    '앞으로 3개월에 걸어볼 것 2장',
+    '앞으로 3개월에 정리할 것 2장',
+    '앞으로 3개월에 유지할 것 2장',
+    '앞으로 3개월에 집중할 것 2장',
     '앞으로 3개월 최대 지뢰 1장' ] }
 };
 
 var STEPS = [
-  { key:'cut',  role:'뺄 것',  title:'뺄 것',  deck:'waite',   count:2, tag:'웨이트 2장' },
-  { key:'keep', role:'지킬 것', title:'지킬 것', deck:'waite',   count:2, tag:'웨이트 2장' },
-  { key:'bet',  role:'걸 것',  title:'걸 것',  deck:'waite',   count:2, tag:'웨이트 2장' },
+  { key:'cut',  role:'정리',  title:'정리',  deck:'waite',   count:2, tag:'웨이트 2장' },
+  { key:'keep', role:'유지', title:'유지', deck:'waite',   count:2, tag:'웨이트 2장' },
+  { key:'bet',  role:'집중',  title:'집중',  deck:'waite',   count:2, tag:'웨이트 2장' },
   { key:'mine', role:'지뢰',   title:'최대 지뢰 · 화선', deck:'hwaseon', count:1, tag:'화선 1장' }
 ];
 
@@ -506,7 +506,7 @@ function renderPicks(){
 var raf = 0;
 function buildTray(){
   var st = STEPS[S.step], back = S.data.backs[st.deck];
-  var n = st.deck === 'waite' ? 12 : 9;
+  var n = st.deck === 'waite' ? S.data.waite.length : S.data.hwaseon.length;
   S.trayN = n;
   var tray = $('tray');
   tray.innerHTML = '';
@@ -514,6 +514,7 @@ function buildTray(){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'slot';
     b.setAttribute('aria-label', '카드 ' + (i + 1));
+    b.setAttribute('data-i', String(i + 1));
     var im = document.createElement('img');
     im.className = 'back'; im.src = back; im.alt = '카드 ' + (i + 1); im.draggable = false;
     b.appendChild(im);
@@ -527,9 +528,11 @@ function buildTray(){
     })(b);
     tray.appendChild(b);
   }
+  var startIdx = Math.floor((n - 1) / 2);
   $('slider').max = String(n - 1);
-  $('slider').value = '0';
-  requestAnimationFrame(function(){ tray.scrollLeft = 0; updateCenter(); });
+  $('slider').value = String(startIdx);
+  $('tray-count').textContent = '전체 ' + n + '장 중 ' + (startIdx + 1) + '번째';
+  requestAnimationFrame(function(){ tray.scrollLeft = startIdx * trayStride(); updateCenter(); });
 }
 
 function trayStride(){
@@ -545,6 +548,7 @@ function updateCenter(){
   idx = clamp(idx, 0, ch.length - 1);
   for (var i=0;i<ch.length;i++) ch[i].classList.toggle('center', i === idx);
   $('slider').value = String(idx);
+  $('tray-count').textContent = '전체 ' + ch.length + '장 중 ' + (idx + 1) + '번째';
 }
 $('tray').addEventListener('scroll', function(){
   if (raf) return;
@@ -645,7 +649,7 @@ $('btn-next').addEventListener('click', function(){
 });
 
 /* ════════════════ 진단 계산 ════════════════ */
-/* 웨이트 카드 1장의 [뺄 것, 지킬 것, 걸 것] 기운 — act(움직임) · tone(결) · 원소 분포로만 계산
+/* 웨이트 카드 1장의 [정리, 유지, 집중] 기운 — act(움직임) · tone(결) · 원소 분포로만 계산
    숫자 점수는 화면에 내보내지 않는다 · 먹선 길이와 선의 오르내림으로만 옮긴다 */
 var ACT_W = { block:[3,1,1], hold:[1,3,1], move:[1,1,3] };
 var TONE_W = {
@@ -677,7 +681,7 @@ function computeResult(){
   bet.forEach(function(c){ betRaw += scoreCard(c)[2]; });
   var cN = clamp(cutRaw / 9, 0, 1), kN = clamp(keepRaw / 9, 0, 1), bN = clamp(betRaw / 9, 0, 1);
 
-  /* 1~3개월 흐름 — 1월은 덜어내는 기운, 2월은 지키는 기운, 3월은 걸어보는 기운 */
+  /* 1~3개월 흐름 — 1월은 정리하는 기운, 2월은 유지하는 기운, 3월은 집중하는 기운 */
   var mm = [
     74 - 44 * cN,
     42 + 24 * kN + 12 * (1 - cN),
@@ -756,20 +760,20 @@ function buildResult(){
     '<div class="s-top">'
     + '<div><div class="s-kicker">하니타로 · 2027 첫 3개월 진단서</div>'
     + '<div class="s-name">' + esc(S.name) + ' 님</div>'
-    + '<div class="s-period">앞으로 3개월 (2027 첫 3개월)<br>뺄 것 · 지킬 것 · 걸 것</div>'
+    + '<div class="s-period">앞으로 3개월 (2027 첫 3개월)<br>정리 · 유지 · 집중</div>'
     + '<div class="s-meta"><span class="s-topic">' + esc(topic) + '</span>' + worryHtml + '</div></div>'
     + '<div class="seal" aria-label="2027 낙관"><b>印</b><i>2027</i></div>'
     + '</div>'
     + '<div class="s-rule"></div>'
-    + '<section class="s-sec"><h3 class="s-h">3축 · 뺄 것 · 지킬 것 · 걸 것</h3>'
-    + '<div class="brow cut"><div class="bhead"><b>뺄 것</b></div><div class="btrack"><i style="width:' + R.len[0] + '%"></i></div></div>'
-    + '<div class="brow keep"><div class="bhead"><b>지킬 것</b></div><div class="btrack"><i style="width:' + R.len[1] + '%"></i></div></div>'
-    + '<div class="brow bet"><div class="bhead"><b>걸 것</b></div><div class="btrack"><i style="width:' + R.len[2] + '%"></i></div></div>'
+    + '<section class="s-sec"><h3 class="s-h">3축 · 정리 · 유지 · 집중</h3>'
+    + '<div class="brow cut"><div class="bhead"><b>정리</b></div><div class="btrack"><i style="width:' + R.len[0] + '%"></i></div></div>'
+    + '<div class="brow keep"><div class="bhead"><b>유지</b></div><div class="btrack"><i style="width:' + R.len[1] + '%"></i></div></div>'
+    + '<div class="brow bet"><div class="bhead"><b>집중</b></div><div class="btrack"><i style="width:' + R.len[2] + '%"></i></div></div>'
     + '<p class="s-cap">뽑힌 6장 기운을 먹선 길이로만 옮겼다</p></section>'
     + '<section class="s-sec"><h3 class="s-h">1~3개월 흐름</h3>' + flowSVG(R)
     + '<p class="s-note">' + esc(resultNote(R)) + '</p></section>'
     + '<section class="s-sec"><h3 class="s-h">뽑힌 7장</h3>'
-    + '<div class="cols3">' + col('cut', '뺄 것', R.cut) + col('keep', '지킬 것', R.keep) + col('bet', '걸 것', R.bet) + '</div>'
+    + '<div class="cols3">' + col('cut', '정리', R.cut) + col('keep', '유지', R.keep) + col('bet', '집중', R.bet) + '</div>'
     + '<div class="mine-row"><div class="mine-card">' + mini('mine', 0, R.mine) + '</div>'
     + '<div><div class="mine-tag">화선 최대 지뢰</div>'
     + '<div class="mine-name">' + esc(R.mine.name) + '<small>화선 오라클</small></div>'
@@ -801,7 +805,7 @@ function openModal(role, idx){
   $('m-name').textContent = card.name;
   $('m-sub').textContent = role === 'mine'
     ? '화선 최대 지뢰 · ' + card.keyword
-    : ({ cut:'뺄 것 · 먼저 덜어낸다', keep:'지킬 것 · 남긴다', bet:'걸 것 · 한 번 걸어본다' })[role] + ' · 웨이트 타로 정방향';
+    : ({ cut:'정리 · 먼저 덜어낸다', keep:'유지 · 남긴다', bet:'집중 · 한 곳에 몰아본다' })[role] + ' · 웨이트 타로 정방향';
   $('modal').hidden = false;
 }
 function closeModal(){ $('modal').hidden = true; }
@@ -818,9 +822,9 @@ function codeText(){
   L.push('이름: ' + S.name);
   L.push('주제: ' + TOPICS[S.topic].label);
   if (S.worry) L.push('고민: ' + S.worry);
-  L.push('뺄 것: ' + R.cut.map(function(c){ return c.name; }).join(', '));
-  L.push('지킬 것: ' + R.keep.map(function(c){ return c.name; }).join(', '));
-  L.push('걸 것: ' + R.bet.map(function(c){ return c.name; }).join(', '));
+  L.push('정리: ' + R.cut.map(function(c){ return c.name; }).join(', '));
+  L.push('유지: ' + R.keep.map(function(c){ return c.name; }).join(', '));
+  L.push('집중: ' + R.bet.map(function(c){ return c.name; }).join(', '));
   L.push('화선 최대 지뢰: ' + R.mine.name);
   var d = new Date();
   var ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
@@ -1011,7 +1015,7 @@ function buildPNG(){
 
     T(c, '하니타로 · 다크 수묵 진단', 84, 106, { w:400, s:26, c:MUTE, ls:4 });
     T(c, '2027 첫 3개월 진단서', 84, 190, { w:700, s:62, c:IVORY });
-    T(c, '뺄 것 · 지킬 것 · 걸 것 — 앞으로 3개월', 84, 240, { w:500, s:31, c:'rgba(236,234,228,.82)' });
+    T(c, '정리 · 유지 · 집중 — 앞으로 3개월', 84, 240, { w:500, s:31, c:'rgba(236,234,228,.82)' });
 
     T(c, R.nameForPng, 84, 306, { w:700, s:44, c:IVORY });
     /* 한 줄 고민은 PNG에 넣지 않는다(공유용 개인정보 보호) */
@@ -1024,10 +1028,10 @@ function buildPNG(){
 
     dashLine(c, 84, 374, 996, 374, 'rgba(236,234,228,.2)', 2, []);
 
-    /* 3축 — 뺄 것 · 지킬 것 · 걸 것 (먹선 길이만 · 숫자 없음) */
-    T(c, '3축 · 뺄 것 · 지킬 것 · 걸 것', 84, 420, { w:500, s:27, c:MUTE, ls:4 });
+    /* 3축 — 정리 · 유지 · 집중 (먹선 길이만 · 숫자 없음) */
+    T(c, '3축 · 정리 · 유지 · 집중', 84, 420, { w:500, s:27, c:MUTE, ls:4 });
     var rowY = [470, 560, 650];
-    var rowNames = ['뺄 것', '지킬 것', '걸 것'];
+    var rowNames = ['정리', '유지', '집중'];
     var barCols = [RED, IVORY, '#a9a59c'];
     var barRgb = ['194,75,67', '236,234,228', '169,165,156'];
     for (var i=0;i<3;i++){
@@ -1068,10 +1072,10 @@ function buildPNG(){
     }
     T(c, R.noteForPng, 84, 1064, { w:400, s:26, c:MUTE });
 
-    /* 뽑힌 7장 — 뺄 것 2 · 지킬 것 2 · 걸 것 2 */
+    /* 뽑힌 7장 — 정리 2 · 유지 2 · 집중 2 */
     T(c, '뽑힌 7장', 84, 1124, { w:500, s:27, c:MUTE, ls:4 });
     var cw = 124, ch = 186, gx = [130, 410, 690];
-    var gNames = ['뺄 것', '지킬 것', '걸 것'];
+    var gNames = ['정리', '유지', '집중'];
     var gCards = [R.cut, R.keep, R.bet];
     var gCols = [REDSOFT, IVORY, '#a9a59c'];
     for (var gi=0;gi<3;gi++){
