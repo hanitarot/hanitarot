@@ -304,6 +304,28 @@
   .rev-more{display:inline-flex;align-items:center;gap:6px;padding:3px 0;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:#cfc7b6;text-decoration:none;border-bottom:1px solid rgba(236,230,216,.18)}
   .rev-more:hover{color:#ece6d8;border-color:rgba(236,230,216,.4)}
 
+  /* ───────── 맨 아래 별도 칸 — 맞춤 원석 팔찌·키링 (상담과 분리) ───────── */
+  .gem-sec{position:relative;z-index:1;margin:0 0 8px}
+  .gem-divider{display:flex;align-items:center;gap:10px;margin:2px 2px 22px}
+  .gem-divider span{flex:1;height:1px;background:linear-gradient(90deg,rgba(142,115,181,0),rgba(142,115,181,.42))}
+  .gem-divider span:last-child{background:linear-gradient(90deg,rgba(142,115,181,.42),rgba(142,115,181,0))}
+  .gem-divider i{display:block;width:5px;height:5px;border-radius:1px;background:#a48bcb;transform:rotate(45deg)}
+  .gem-card{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(142,115,181,.30);background:linear-gradient(180deg,#1d1927 0%,#16141d 100%);box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05)}
+  .gem-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#121018}
+  .gem-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-user-drag:none}
+  .gem-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,29,0) 58%,rgba(22,20,29,.94) 100%);pointer-events:none}
+  .gem-badge{position:absolute;left:13px;top:13px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(20,17,28,.74);border:1px solid rgba(164,139,203,.42);font-size:11px;font-weight:600;letter-spacing:.05em;color:#d9c9f1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .gem-badge i{width:5px;height:5px;border-radius:1px;background:#b79ce0;transform:rotate(45deg)}
+  .gem-body{padding:3px 16px 16px}
+  .gem-title{margin:0;font-size:17px;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:#f1ecf8;word-break:keep-all}
+  .gem-desc{margin:8px 0 0;font-size:13px;line-height:1.55;color:#b7b2c5;word-break:keep-all}
+  .gem-small{margin:7px 0 0;font-size:12px;line-height:1.4;color:#9a94ac}
+  .gem-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:15px;min-height:52px;padding:0 16px;border-radius:16px;background:linear-gradient(135deg,#6E5494 0%,#8E73B5 100%);color:#fff;font-size:15.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;box-shadow:0 10px 22px rgba(110,84,148,.34);transition:transform .12s ease,box-shadow .16s ease}
+  .gem-btn:hover{box-shadow:0 12px 26px rgba(110,84,148,.46)}
+  .gem-btn:active{transform:scale(.985)}
+  .gem-btn:focus-visible{outline:2px solid rgba(236,230,216,.65);outline-offset:2px}
+  .gem-btn svg{width:18px;height:18px;display:block}
+
   /* footer */
   .foot{margin-top:28px;padding-top:20px;border-top:1px solid rgba(236,230,216,.07);text-align:center;font-size:11.5px;letter-spacing:.14em;color:#8d93a0}
 
@@ -518,6 +540,25 @@
         <span class="bt"><b>앱으로 설치</b><small>홈 화면에 추가해서 앱처럼 열기</small></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
+    </section>
+
+    <!-- 맨 아래 별도 칸 · 맞춤 원석 팔찌·키링 (상담과 분리된 공간) -->
+    <section class="gem-sec" id="sec-gem" aria-labelledby="sec-gem-t">
+      <div class="gem-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+      <div class="gem-card">
+        <div class="gem-media">
+          <span class="gem-badge"><i aria-hidden="true"></i>맞춤 원석 팔찌 · 키링</span>
+          <img src="assets/gem-bracelet.jpg" alt="자수정과 검정 원석을 꿴 직접 만든 원석 팔찌" width="1000" height="750" loading="lazy" decoding="async" draggable="false">
+        </div>
+        <div class="gem-body">
+          <h2 class="gem-title" id="sec-gem-t">상담과 별도로 찾는 분만 보세요</h2>
+          <p class="gem-desc">생일과 지금 상태에 맞는 보유 원석을 찾고 카드로 한 번 더 확인해 드려요 · 가격은 문의</p>
+          <p class="gem-small">키링은 요청이 많아 처음 만들었어요</p>
+          <a class="gem-btn" href="./gem/">내 원석 매칭해 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 

@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F4">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-title" content="하니타로 원석">
+<meta name="description" content="하니타로 맞춤 원석 팔찌 · 키링 — 생일과 지금 상태에 맞는 보유 원석을 찾고 카드로 한 번 더 확인해 드려요. 가격은 문의">
+<title>하니타로 · 맞춤 원석 팔찌 · 키링</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg1:#F2F2F4;
+    --bg2:#E9E9EE;
+    --card:#FFFFFF;
+    --ink:#26252C;
+    --ink2:#56555F;
+    --mute:#8A8894;
+    --line:#E3E1EA;
+    --line2:#D4D0E0;
+    --p1:#6E5494;
+    --p2:#8E73B5;
+    --p-soft:#F1ECF8;
+    --p-soft2:#E4DAF1;
+    --ok:#4E7A62;
+    --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;-webkit-text-size-adjust:100%}
+  body{
+    background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+  .app{
+    position:relative;
+    max-width:430px;
+    margin:0 auto;
+    padding:calc(22px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom));
+    min-height:100vh;
+    min-height:100dvh;
+  }
+  /* ── 헤더 ── */
+  .top{padding:2px 4px 18px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--p1)}
+  .brand i{display:block;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--p2),var(--p1));transform:rotate(45deg)}
+  .top h1{margin:12px 0 0;font-size:23px;line-height:1.3;font-weight:700;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+  .top .lead{margin:9px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+  .top .lead b{font-weight:600;color:var(--p1)}
+
+  /* ── 진행 표시 ── */
+  .progress{display:flex;align-items:center;gap:10px;margin:0 4px 12px}
+  .bar{flex:1;height:3px;border-radius:999px;background:#DCD9E6;overflow:hidden}
+  .bar i{display:block;height:100%;width:20%;border-radius:999px;background:linear-gradient(90deg,var(--p1),var(--p2));transition:width .28s ease}
+  .cnt{font-size:11.5px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+  /* ── 공통 카드 ── */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:18px 16px 18px;
+    box-shadow:0 10px 26px rgba(60,48,90,.07),0 1px 0 rgba(255,255,255,.8) inset;
+  }
+  .step{animation:stepIn .26s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .q{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}
+  .q .no{flex:0 0 auto;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--p2)}
+  .q h2{margin:0;font-size:17px;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+  .q-sub{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute);word-break:keep-all}
+  .body{margin-top:14px}
+
+  /* 선택 카드 (팔찌/키링) */
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pick{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:18px 10px 15px;border-radius:16px;border:1.5px solid var(--line);
+    background:#FBFAFD;color:var(--ink);font-family:inherit;cursor:pointer;text-align:center;
+    transition:border-color .16s ease,background .16s ease,transform .12s ease;
+  }
+  .pick:active{transform:scale(.98)}
+  .pick .pi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--p-soft);color:var(--p1)}
+  .pick .pi svg{width:26px;height:26px}
+  .pick b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .pick small{font-size:11.5px;line-height:1.4;color:var(--mute)}
+  .pick.on{border-color:var(--p1);background:linear-gradient(180deg,#F7F3FC,#EFE8F8);box-shadow:0 6px 16px rgba(110,84,148,.14)}
+  .pick.on .pi{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff}
+  .note{margin:11px 2px 0;font-size:12px;line-height:1.5;color:var(--mute)}
+
+  /* 생일 셀렉트 */
+  .birth{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .sel{position:relative}
+  .sel select{
+    -webkit-appearance:none;appearance:none;width:100%;height:52px;padding:0 38px 0 14px;
+    border-radius:14px;border:1.5px solid var(--line);background:#FBFAFD;color:var(--ink);
+    font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;
+  }
+  .sel select:focus{outline:none;border-color:var(--p2)}
+  .sel::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;border-right:1.8px solid var(--mute);border-bottom:1.8px solid var(--mute);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .sel select.empty{color:var(--mute);font-weight:500}
+
+  /* 칩 */
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chip{
+    display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 10px;
+    border-radius:13px;border:1.5px solid var(--line);background:#FBFAFD;color:var(--ink2);
+    font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.01em;cursor:pointer;text-align:center;line-height:1.3;word-break:keep-all;
+    transition:border-color .15s ease,background .15s ease,color .15s ease,transform .1s ease;
+  }
+  .chip:active{transform:scale(.98)}
+  .chip.on{border-color:var(--p1);background:linear-gradient(180deg,#F6F2FB,#ECE4F7);color:var(--p1);box-shadow:0 4px 12px rgba(110,84,148,.12)}
+  .chips.wide .chip{justify-content:flex-start}
+
+  /* 색 체크 */
+  .fresh{margin:0 0 10px;font-size:12px;line-height:1.5;color:var(--mute)}
+  .colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .color{
+    position:relative;display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 8px;
+    border-radius:13px;border:1.5px solid var(--line);background:#FBFAFD;cursor:pointer;
+    font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;
+    transition:border-color .15s ease,background .15s ease,color .15s ease;
+  }
+  .color input{position:absolute;opacity:0;pointer-events:none}
+  .color .dot{flex:0 0 18px;width:18px;height:18px;border-radius:999px;border:1px solid rgba(40,35,55,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .color.on{border-color:var(--p1);background:#EFE8F8;color:var(--p1)}
+  .color:active{transform:scale(.98)}
+
+  /* 손목 둘레 */
+  .wrist-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .wrist-chips .chip{min-height:42px;font-size:13px;padding:6px 2px}
+  .custom{margin-top:9px;display:flex;align-items:center;gap:8px}
+  .custom input{
+    flex:1;height:46px;padding:0 14px;border-radius:13px;border:1.5px solid var(--line);background:#FBFAFD;
+    font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);
+  }
+  .custom input:focus{outline:none;border-color:var(--p2)}
+  .custom span{font-size:13px;color:var(--mute)}
+  .field-label{display:block;margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--ink2)}
+  .field-label:first-child{margin-top:0}
+  .err{margin:8px 2px 0;font-size:12px;color:#B24C5A}
+
+  /* 다음/이전 */
+  .nav{display:flex;gap:10px;margin-top:16px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;padding:0 16px;
+    border-radius:16px;border:1.5px solid transparent;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;
+    cursor:pointer;text-decoration:none;transition:transform .1s ease,opacity .15s ease,background .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn:focus-visible,.pick:focus-visible,.chip:focus-visible,.color:focus-visible input,.flip:focus-visible{outline:2px solid var(--p1);outline-offset:2px}
+  .btn.primary{flex:1;background:linear-gradient(135deg,var(--p1) 0%,var(--p2) 100%);color:#fff;box-shadow:0 8px 18px rgba(110,84,148,.26)}
+  .btn.primary:disabled{opacity:.38;box-shadow:none;cursor:default}
+  .btn.ghost{flex:0 0 92px;background:#fff;border-color:var(--line2);color:var(--ink2)}
+  .btn.ghost:disabled{opacity:.4}
+
+  /* ── 결과 ── */
+  .res-top{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+  .res-kicker{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--p1)}
+  .linkbtn{border:0;background:none;padding:4px 2px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--mute);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+  .stone-card{position:relative;overflow:hidden;padding:18px 16px 16px}
+  .stone-card::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:999px;background:radial-gradient(circle at 35% 35%,rgba(142,115,181,.20),rgba(142,115,181,0) 70%);pointer-events:none}
+  .stone-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+  .swatch{flex:0 0 58px;width:58px;height:58px;border-radius:999px;border:1px solid rgba(40,35,55,.14);box-shadow:inset 0 2px 4px rgba(255,255,255,.45),inset 0 -3px 6px rgba(30,20,50,.18),0 4px 12px rgba(60,48,90,.14)}
+  .stone-top .tt{min-width:0}
+  .stone-top .k{font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--p2);margin:0}
+  .stone-top h2{margin:3px 0 0;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+  .stone-top .s{margin:4px 0 0;font-size:12.5px;color:var(--mute);word-break:keep-all}
+  .kindline{margin:13px 0 0;padding:10px 12px;border-radius:12px;background:var(--p-soft);font-size:13px;line-height:1.45;color:var(--p1);font-weight:600;word-break:keep-all}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
+  .tag{padding:5px 9px;border-radius:999px;border:1px solid var(--line2);background:#FBFAFD;font-size:11.5px;font-weight:600;color:var(--ink2)}
+
+  .story-card{margin-top:12px;padding:16px 16px 15px}
+  .story-label{margin:0 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--p2)}
+  .story-line{position:relative;margin:0 0 9px;padding-left:14px;font-size:13.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
+  .story-line:last-child{margin-bottom:0}
+  .story-line::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:1.5px;background:linear-gradient(135deg,var(--p2),var(--p1));transform:rotate(45deg)}
+  .story-line.birth{color:var(--p1);font-weight:600}
+
+  /* 마지막 확인 카드 */
+  .confirm-card{margin-top:12px;padding:16px 14px 16px;text-align:center}
+  .confirm-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 2px}
+  .confirm-head .k{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--p2)}
+  .round{font-size:11.5px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+  .confirm-hint{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute);word-break:keep-all}
+  .flip{width:164px;height:236px;margin:13px auto 0;perspective:900px;cursor:pointer;position:relative}
+  .flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .86s cubic-bezier(.25,.8,.25,1);transform:rotateY(0deg)}
+  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  .flip.deal{animation:dealIn .34s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes dealIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
+  .face{position:absolute;inset:0;border-radius:15px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;box-shadow:0 12px 24px rgba(60,48,90,.20)}
+  .face.back{
+    background:
+      repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,rgba(255,255,255,0) 2px 12px),
+      radial-gradient(90% 70% at 50% 30%,#8E73B5 0%,#6E5494 46%,#3E2D5E 100%);
+    border:1px solid rgba(255,255,255,.22);color:#F1EAF9;
+  }
+  .face.back .emblem{width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.34);display:grid;place-items:center;font-size:19px;color:#F1EAF9;transform:rotate(45deg)}
+  .face.back .emblem span{transform:rotate(-45deg)}
+  .face.back small{margin-top:18px;font-size:10.5px;letter-spacing:.26em;color:rgba(241,234,249,.72)}
+  .face.front{transform:rotateY(180deg);background:#fff;border:1.5px solid #D9CFEA;color:var(--ink)}
+  .face.front .pos{position:absolute;top:10px;left:10px;padding:3px 7px;border-radius:999px;background:var(--p-soft);font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--p1)}
+  .face.front .sym{font-size:13px;letter-spacing:.3em;color:var(--p2);margin-bottom:6px}
+  .face.front strong{font-size:24px;font-weight:700;letter-spacing:.12em;color:var(--ink)}
+  .face.front .rule{width:26px;height:1.5px;background:var(--p2);margin:10px 0 9px;border-radius:2px}
+  .face.front p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;animation:stepIn .2s ease both}
+  .verdict .btn{min-height:48px;font-size:14.5px}
+  .btn.ok{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;box-shadow:0 6px 14px rgba(110,84,148,.24)}
+  .btn.again{background:#fff;border-color:var(--line2);color:var(--ink2)}
+  .verdict-badge{display:inline-flex;align-items:center;gap:5px;margin:12px auto 0;padding:6px 12px;border-radius:999px;background:#EAF3ED;color:var(--ok);font-size:12.5px;font-weight:700}
+  .swap-note{margin:10px 0 0;font-size:12px;color:var(--mute);word-break:keep-all}
+  .stop-note{
+    margin:12px 0 0;padding:14px 14px;border-radius:15px;border:1px solid #E4D6EC;background:#F8F3FB;
+    font-size:13.5px;line-height:1.55;font-weight:600;color:var(--p1);text-align:left;word-break:keep-all;
+    animation:stepIn .24s ease both;
+  }
+  .stop-note small{display:block;margin-top:6px;font-size:12px;font-weight:500;color:var(--ink2);line-height:1.5}
+
+  /* 문의 */
+  .ask-card{margin-top:14px;padding:16px 15px 15px;animation:stepIn .26s ease both}
+  .ask-title{margin:0 0 10px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .claim{margin:0 0 11px;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:#FAFAFC;font-size:11.5px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+  .pend{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer}
+  .pend input{width:18px;height:18px;accent-color:var(--p1);margin:0}
+  .ask-card .btn + .btn{margin-top:9px}
+  .btn.kakao{background:#FEE500;color:#241E00;box-shadow:0 6px 14px rgba(200,170,0,.18)}
+  .price-note{margin:11px 2px 0;font-size:12px;line-height:1.5;color:var(--mute);text-align:center;word-break:keep-all}
+
+  /* 빈 결과 */
+  .empty-card{margin-top:12px;padding:20px 16px;text-align:center}
+  .empty-card p{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+
+  .foot{margin-top:26px;text-align:center;font-size:11px;letter-spacing:.14em;color:#9C9AA8}
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    max-width:calc(100vw - 40px);padding:11px 16px;border-radius:999px;background:rgba(38,37,44,.92);color:#fff;
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;word-break:keep-all;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 숨은 관리자 (?admin=1) ── */
+  .admin-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:70;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--p1);font-family:inherit;font-size:12.5px;font-weight:700;box-shadow:0 8px 18px rgba(60,48,90,.18);cursor:pointer}
+  .admin{position:fixed;inset:0;z-index:80;background:rgba(30,26,40,.45);display:flex;align-items:flex-end;justify-content:center}
+  .admin-panel{width:min(100%,460px);max-height:88vh;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(30,20,50,.3)}
+  .admin-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+  .admin-head strong{font-size:15px;letter-spacing:-.01em}
+  .admin-head button{border:0;background:var(--p-soft);color:var(--p1);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .admin-row{padding:11px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px}
+  .admin-row .nm{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:8px}
+  .admin-row .nm .dot{width:14px;height:14px;border-radius:999px;border:1px solid rgba(40,35,55,.18)}
+  .admin-row .nm .del{margin-left:auto;border:0;background:none;color:#B24C5A;font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;text-decoration:underline}
+  .tgts{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .tgl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink2);cursor:pointer}
+  .tgl input{width:16px;height:16px;accent-color:var(--p1);margin:0}
+  .admin-add{margin-top:6px;border:1px dashed var(--line2);border-radius:14px;padding:10px 12px}
+  .admin-add summary{font-size:12.5px;font-weight:700;color:var(--p1);cursor:pointer}
+  .admin-add .fld{margin-top:10px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+  .admin-add .fld input[type=text],.admin-add .fld textarea,.admin-add .fld select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line2);background:#FBFAFD;font-family:inherit;font-size:13px;color:var(--ink);font-weight:500}
+  .admin-add .fld textarea{min-height:56px;resize:vertical}
+  .admin-checks{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:4px}
+  .admin-actions{display:flex;gap:8px;margin-top:12px}
+  .admin-actions .btn{min-height:44px;font-size:13px}
+  .admin-json{margin-top:10px;font-size:11px;line-height:1.45;color:var(--mute);word-break:break-all;background:#FAFAFC;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+
+  @media (max-width:350px){
+    .app{padding-left:14px;padding-right:14px}
+    .top h1{font-size:21px}
+    .chips{grid-template-columns:1fr 1fr}
+    .chip{font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand"><i aria-hidden="true"></i>하니타로 · 원석 매칭</div>
+    <h1>지금 나한테 맞는 돌 찾기</h1>
+    <p class="lead"><b>효능 안 믿으셔도 돼요</b> · 예쁘고 손에 붙는 돌로 골라요</p>
+  </header>
+
+  <!-- ══════════ 입력 5단계 ══════════ -->
+  <section id="formView" aria-label="원석 매칭 신청">
+    <div class="progress"><span class="bar" aria-hidden="true"><i id="progBar"></i></span><span class="cnt" id="progCnt">1 / 5</span></div>
+
+    <!-- 1. 팔찌 / 키링 -->
+    <div class="card step" data-step="1">
+      <div class="q"><span class="no">01</span><h2>어떤 걸 만들까요?</h2></div>
+      <div class="body">
+        <div class="picks" role="radiogroup" aria-label="종류 선택">
+          <button class="pick" type="button" data-kind="bracelet" role="radio" aria-checked="false">
+            <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="4.8" r="1.5" fill="currentColor" stroke="none"/><circle cx="19.2" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19.2" r="1.5" fill="currentColor" stroke="none"/><circle cx="4.8" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.1" cy="6.9" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.1" cy="17.1" r="1.5" fill="currentColor" stroke="none"/><circle cx="6.9" cy="17.1" r="1.5" fill="currentColor" stroke="none"/><circle cx="6.9" cy="6.9" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+            <b>팔찌</b>
+            <small>손목 둘레에 맞춰 드려요</small>
+          </button>
+          <button class="pick" type="button" data-kind="keyring" role="radio" aria-checked="false">
+            <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.6" r="4.6"/><path d="M9.4 11.7 7 14.2v3.2l2.2 2.2"/><circle cx="14.6" cy="16.4" r="2.3"/></svg></span>
+            <b>키링</b>
+            <small>가방이나 열쇠에 달아요</small>
+          </button>
+        </div>
+        <p class="note">키링은 요청이 많아 처음 만들었어요</p>
+      </div>
+    </div>
+
+    <!-- 2. 생일 -->
+    <div class="card step" data-step="2" hidden>
+      <div class="q"><span class="no">02</span><h2>생일을 알려 주세요</h2></div>
+      <p class="q-sub">태어난 달의 탄생석 계열을 보조 기준으로 같이 봐요</p>
+      <div class="body">
+        <div class="birth">
+          <div class="sel"><select id="selMonth" aria-label="생일 월"><option value="">월</option></select></div>
+          <div class="sel"><select id="selDay" aria-label="생일 일"><option value="">일</option></select></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 지금 제일 힘든 장면 -->
+    <div class="card step" data-step="3" hidden>
+      <div class="q"><span class="no">03</span><h2>지금 제일 힘든 장면은요?</h2></div>
+      <p class="q-sub">하나만 골라 주세요 · 제일 먼저 보는 기준이에요</p>
+      <div class="body">
+        <div class="chips" id="stateChips" role="radiogroup" aria-label="지금 제일 힘든 장면"></div>
+      </div>
+    </div>
+
+    <!-- 4. 피하고 싶은 색 -->
+    <div class="card step" data-step="4" hidden>
+      <div class="q"><span class="no">04</span><h2>피하고 싶은 색이 있나요?</h2></div>
+      <p class="q-sub">여러 개 골라도 돼요 · 없으면 그냥 다음으로 넘어가세요</p>
+      <div class="body">
+        <div class="colors" id="colorChecks"></div>
+      </div>
+    </div>
+
+    <!-- 5. 손목 둘레 + 금속 알레르기 -->
+    <div class="card step" data-step="5" hidden>
+      <div class="q"><span class="no">05</span><h2 id="step5Title">손목 둘레와 금속 알레르기</h2></div>
+      <p class="q-sub" id="step5Sub">마지막이에요 · 만들 때 맞추는 데만 써요</p>
+      <div class="body">
+        <div id="wristBlock">
+          <span class="field-label">손목 둘레</span>
+          <div class="wrist-chips" id="wristChips" role="radiogroup" aria-label="손목 둘레">
+            <button class="chip" type="button" data-w="14">14cm</button>
+            <button class="chip" type="button" data-w="15">15cm</button>
+            <button class="chip" type="button" data-w="16">16cm</button>
+            <button class="chip" type="button" data-w="17">17cm</button>
+            <button class="chip" type="button" data-w="18">18cm</button>
+            <button class="chip" type="button" data-w="19">19cm</button>
+            <button class="chip" type="button" data-w="custom" style="grid-column:span 2">직접 입력</button>
+          </div>
+          <div class="custom" id="wristCustomWrap" hidden>
+            <input id="wristCustom" type="number" inputmode="decimal" step="0.5" min="12" max="23" placeholder="예: 16.5" aria-label="손목 둘레 직접 입력">
+            <span>cm</span>
+          </div>
+          <p class="err" id="wristErr" hidden>손목 둘레는 12cm에서 23cm 사이로 적어 주세요</p>
+        </div>
+        <span class="field-label" id="allergyLabel">금속 알레르기가 있으세요?</span>
+        <div class="chips" id="allergyChips" role="radiogroup" aria-label="금속 알레르기 여부">
+          <button class="chip" type="button" data-a="yes">있음</button>
+          <button class="chip" type="button" data-a="no">없음</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn ghost" id="btnPrev" type="button" disabled>이전</button>
+      <button class="btn primary" id="btnNext" type="button" disabled>다음</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 결과 ══════════ -->
+  <section id="resultView" aria-label="매칭 결과" hidden>
+    <div class="res-top">
+      <span class="res-kicker">매칭 결과</span>
+      <button class="linkbtn" id="btnEdit" type="button">입력 다시 하기</button>
+    </div>
+
+    <div id="resultBody">
+      <div class="card stone-card">
+        <div class="stone-top">
+          <span class="swatch" id="resSwatch" aria-hidden="true"></span>
+          <div class="tt">
+            <p class="k">오늘의 매칭 원석</p>
+            <h2 id="resName">—</h2>
+            <p class="s" id="resSub">—</p>
+          </div>
+        </div>
+        <p class="kindline" id="resKind">—</p>
+        <div class="tags" id="resTags"></div>
+      </div>
+
+      <div class="card story-card">
+        <p class="story-label">이 돌로 나온 이유</p>
+        <p class="story-line birth" id="storyBirth"></p>
+        <p class="story-line" id="storyNow"></p>
+        <p class="story-line" id="storyMean"></p>
+      </div>
+
+      <div class="card confirm-card" id="confirmCard">
+        <div class="confirm-head">
+          <span class="k">마지막 확인 카드</span>
+          <span class="round" id="cardRound">1 / 3</span>
+        </div>
+        <p class="confirm-hint" id="confirmHint">카드를 눌러 한 장 넘겨 보세요</p>
+        <div class="flip" id="flip" role="button" tabindex="0" aria-label="확인 카드 뒤집기">
+          <div class="flip-inner">
+            <div class="face back" aria-hidden="true">
+              <span class="emblem"><span>◆</span></span>
+              <small>HANITAROT</small>
+            </div>
+            <div class="face front" aria-hidden="true">
+              <span class="pos">정방향</span>
+              <span class="sym">✦</span>
+              <strong id="cardName">별</strong>
+              <span class="rule"></span>
+              <p id="cardLine"></p>
+            </div>
+          </div>
+        </div>
+        <div class="verdict" id="verdict" hidden>
+          <button class="btn ok" id="btnOk" type="button">잘 맞아요</button>
+          <button class="btn again" id="btnAgain" type="button">다시 보기</button>
+        </div>
+        <div class="verdict-badge" id="okBadge" hidden>✓ 이 원석으로 확정할게요</div>
+        <p class="swap-note" id="swapNote" hidden></p>
+        <div class="stop-note" id="stopNote" hidden>
+          지금은 억지로 고를 때가 아니에요 · 잠시 쉬었다가 보거나 끌리는 색으로 문의해 주세요
+          <small id="stopSeen"></small>
+        </div>
+      </div>
+
+      <div class="card ask-card" id="askCard" hidden>
+        <p class="ask-title" id="askTitle">이 원석으로 문의하기</p>
+        <p class="claim">천연석 특성상 내포물·색 편차가 있으며, 주문 제작 상품은 제작 착수 후 단순 변심 교환·환불이 어려워요 · 제작 전 조합 사진 확인 후 진행해요</p>
+        <label class="pend"><input type="checkbox" id="pend"> 펜듈럼 추가 확인 원함 (선택)</label>
+        <button class="btn primary" id="btnCopy" type="button">카톡 문의 내용 복사</button>
+        <a class="btn kakao" id="btnKakao" href="https://pf.kakao.com/_HuttG" target="_blank" rel="noopener noreferrer">카톡채널 “하니타로” 열기</a>
+        <p class="price-note">가격은 문의로 안내해 드려요 · 매칭 결과 확인 후 제작을 시작해요</p>
+      </div>
+    </div>
+
+    <div class="card empty-card" id="emptyCard" hidden>
+      <p id="emptyMsg"></p>
+      <button class="btn primary" id="btnEmptyBack" type="button">색 조건 다시 고르기</button>
+    </div>
+  </section>
+
+  <footer class="foot">하니타로 · 맞춤 원석 팔찌 · 키링</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 숨은 관리자 (?admin=1) -->
+<button class="admin-fab" id="adminFab" type="button" hidden>관리</button>
+<div class="admin" id="adminPanel" hidden>
+  <div class="admin-panel" role="dialog" aria-modal="true" aria-label="보유 원석 관리">
+    <div class="admin-head"><strong>보유 원석 관리 · 로컬 저장</strong><button id="adminClose" type="button">닫기</button></div>
+    <div id="adminList"></div>
+    <details class="admin-add">
+      <summary>＋ 새 원석 추가</summary>
+      <label class="fld">이름<input type="text" id="newName" placeholder="예: 아쿠아마린"></label>
+      <label class="fld">색감 표기<input type="text" id="newColorText" placeholder="예: 연한 파랑"></label>
+      <label class="fld">색 계열 (피하고 싶은 색과 비교)
+        <div class="admin-checks" id="newColors"></div>
+      </label>
+      <label class="fld">탄생석 표기<input type="text" id="newBirthLabel" placeholder="예: 3월 탄생석 (없으면 비움)"></label>
+      <label class="fld">탄생석 월 (쉼표)<input type="text" id="newBirthMonths" placeholder="예: 3"></label>
+      <label class="fld">의미 한 줄<textarea id="newMeaning" placeholder="예전부터 ~한 의미로 알려져 있어요"></textarea></label>
+      <label class="fld">어울리는 힘든 장면
+        <div class="admin-checks" id="newStates"></div>
+      </label>
+      <div class="admin-checks" style="margin-top:10px">
+        <label class="tgl"><input type="checkbox" id="newBracelet" checked> 팔찌 가능</label>
+        <label class="tgl"><input type="checkbox" id="newKeyring" checked> 키링 가능</label>
+      </div>
+      <div class="admin-actions"><button class="btn primary" id="adminAddBtn" type="button">추가하기</button></div>
+    </details>
+    <div class="admin-actions">
+      <button class="btn primary" id="adminCopy" type="button">설정 JSON 복사</button>
+      <button class="btn ghost" id="adminReset" type="button" style="flex:1">기본값으로</button>
+    </div>
+    <div class="admin-json" id="adminJson"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ════════════ 기본 데이터 ════════════ */
+  const CFG_KEY = 'hanitarot_gem_config_v1';
+  const CFG_VERSION = 1;
+
+  const COLORS = [
+    { id: 'purple', label: '보라', swatch: 'linear-gradient(135deg,#B79CE0,#6E5494)' },
+    { id: 'black',  label: '검정', swatch: 'linear-gradient(135deg,#55555F,#15151A)' },
+    { id: 'blue',   label: '파랑', swatch: 'linear-gradient(135deg,#6E9BD8,#1F3A7A)' },
+    { id: 'pink',   label: '분홍', swatch: 'linear-gradient(135deg,#F6CDD5,#DC94A4)' },
+    { id: 'white',  label: '흰·투명', swatch: 'linear-gradient(135deg,#FFFFFF,#CDD3E2)' }
+  ];
+
+  const STATES = [
+    { id: 'thinking', label: '밤에 생각 과다', line: '밤에 생각이 안 멈추는 상태라' },
+    { id: 'mood',     label: '감정 기복', line: '감정 기복이 큰 상태라' },
+    { id: 'stuck',    label: '실행 막힘', line: '실행이 막혀 있는 상태라' },
+    { id: 'money',    label: '현실·돈 불안', line: '현실과 돈 걱정이 큰 상태라' },
+    { id: 'absorb',   label: '남 기분 떠안음', line: '남의 기분을 대신 떠안고 있는 상태라' },
+    { id: 'rush',     label: '조급함', line: '조급함이 올라와 있는 상태라' },
+    { id: 'esteem',   label: '자존감 저하', line: '자존감이 내려가 있는 상태라' }
+  ];
+
+  /* 12개월 전체 대체 탄생석 계열 매칭표 — 보유하지 않은 달도 죽은 길이 없다
+     real 이 있으면 그 달의 실제 탄생석 계열(자수정·수정) 그대로, 없으면 계열 대체로 안내한다 */
+  const BIRTH_ALT = {
+    1:  { ids: ['deep-amethyst', 'matte-black-agate'] },                 // 붉은·어두운 계열
+    2:  { ids: ['lavender-amethyst', 'deep-amethyst'], real: '자수정' },
+    3:  { ids: ['blue-lace-agate', 'blue-tigers-eye'] },                 // 하늘·파랑 계열
+    4:  { ids: ['white-quartz'], real: '수정' },
+    5:  { ids: ['white-quartz', 'blue-lace-agate'] },                    // 차분한 자연 계열
+    6:  { ids: ['rose-quartz', 'white-quartz'] },                        // 연분홍·투명 계열
+    7:  { ids: ['rose-quartz', 'deep-amethyst'] },                       // 따뜻한·깊은 계열
+    8:  { ids: ['white-quartz', 'blue-lace-agate'] },                    // 맑은·활기 계열
+    9:  { ids: ['lapis-lazuli', 'blue-tigers-eye'] },                    // 사파이어 계열
+    10: { ids: ['rose-quartz', 'lavender-amethyst'] },                   // 연분홍·보라 계열
+    11: { ids: ['matte-black-agate', 'blue-tigers-eye'] },               // 차분·현실 계열
+    12: { ids: ['lapis-lazuli', 'purple-tigers-eye'] }                   // 터키석·탄자나이트 계열
+  };
+
+  const DEFAULT_STONES = [
+    {
+      id: 'lavender-amethyst', name: '라벤더 자수정', colors: ['purple'], colorText: '보라',
+      swatch: 'linear-gradient(135deg,#C6B0E8,#7E5FB0)', birth: [2], birthLabel: '2월 탄생석',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { thinking: 3, mood: 3, rush: 1, esteem: 1 },
+      tags: ['생각 과다', '밤에 생각 안 멈춤', '감정 진정'],
+      meaning: '예전부터 과하게 오르는 생각을 가라앉히고 마음을 진정시키는 의미로 알려져 있어요'
+    },
+    {
+      id: 'deep-amethyst', name: '진자수정', colors: ['purple'], colorText: '진보라',
+      swatch: 'linear-gradient(135deg,#7B57B8,#3D2566)', birth: [2], birthLabel: '2월 탄생석',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { thinking: 3, esteem: 2, mood: 1 },
+      tags: ['생각 과다', '집중', '자존감 중심'],
+      meaning: '예전부터 흩어진 생각을 한곳에 모으고 자기 중심을 단단히 잡는 의미로 알려져 있어요'
+    },
+    {
+      id: 'matte-black-agate', name: '무광 블랙 마노', colors: ['black'], colorText: '검정',
+      swatch: 'linear-gradient(135deg,#565660,#17171C)', birth: [], birthLabel: '',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { money: 3, absorb: 3, thinking: 1, stuck: 1 },
+      tags: ['현실', '돈 불안', '남 기분 떠안음', '중심 잡기'],
+      meaning: '예전부터 남의 기분에 휩쓸리지 않고 현실의 중심을 잡는 돌로 알려져 있어요'
+    },
+    {
+      id: 'obsidian', name: '흑색담석', colors: ['black'], colorText: '검정',
+      swatch: 'linear-gradient(135deg,#3D3D46,#0E0E12)', birth: [], birthLabel: '',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { absorb: 3, money: 2, thinking: 1 },
+      tags: ['남 기분 떠안음', '현실 감각'],
+      meaning: '예전부터 다른 사람의 감정에 쉽게 옮지 않고 현실 감각을 지키는 상징으로 쓰여요'
+    },
+    {
+      id: 'lapis-lazuli', name: '라피스 라줄리', colors: ['blue'], colorText: '짙은 파랑',
+      swatch: 'linear-gradient(135deg,#3F6FC4,#16295E)', birth: [9, 12], birthLabel: '9월·12월 탄생석',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { rush: 3, thinking: 2, stuck: 1 },
+      tags: ['조급함', '생각 정리', '판단'],
+      meaning: '예전부터 조급하게 서두르는 마음을 다잡고 생각을 정리해 판단을 세우는 의미로 알려져 있어요'
+    },
+    {
+      id: 'rose-quartz', name: '로즈 쿼츠', colors: ['pink'], colorText: '연분홍',
+      swatch: 'linear-gradient(135deg,#F5D3DA,#DE9AA9)', birth: [10], birthLabel: '10월 보조 탄생석',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { esteem: 3, mood: 2 },
+      tags: ['자존감 저하', '감정 기복'],
+      meaning: '예전부터 오르내리는 감정을 부드럽게 다독이며 자존감을 챙기는 상징으로 쓰여요'
+    },
+    {
+      id: 'white-quartz', name: '화이트 쿼츠(백수정)', colors: ['white'], colorText: '투명/흰색',
+      swatch: 'linear-gradient(135deg,#FFFFFF,#CDD3E2)', birth: [4], birthLabel: '4월 탄생석',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { thinking: 3, rush: 2, mood: 1, stuck: 1 },
+      tags: ['복잡한 생각 과다', '조급함', '균형'],
+      meaning: '예전부터 복잡하게 얽힌 생각을 비우고 균형을 맞추는 의미로 알려져 있어요'
+    },
+    {
+      id: 'blue-lace-agate', name: '블루 레이스 아게이트', colors: ['blue'], colorText: '하늘색',
+      swatch: 'linear-gradient(135deg,#BFDDF5,#7FA8D6)', birth: [], birthLabel: '',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { mood: 3, absorb: 1, rush: 1 },
+      tags: ['감정 기복', '예민함'],
+      meaning: '예전부터 예민하게 흔들리는 감정을 잔잔하게 가라앉히는 상징으로 쓰여요'
+    },
+    {
+      id: 'blue-tigers-eye', name: '블루 타이거즈아이', colors: ['blue'], colorText: '남색/파랑',
+      swatch: 'linear-gradient(135deg,#3B5CA8,#101B3A)', birth: [], birthLabel: '',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { stuck: 3, money: 2, rush: 1 },
+      tags: ['실행 막힘', '현실 불안'],
+      meaning: '예전부터 막힌 자리에서 한 발 내딛는 실행과 현실 감각을 챙기는 상징으로 쓰여요'
+    },
+    {
+      id: 'purple-tigers-eye', name: '퍼플 타이거즈아이', colors: ['purple'], colorText: '보라/남색',
+      swatch: 'linear-gradient(135deg,#6A4A9E,#221C44)', birth: [], birthLabel: '',
+      kinds: ['bracelet', 'keyring'], on: true,
+      states: { stuck: 3, esteem: 2, money: 1 },
+      tags: ['실행 막힘', '자존감'],
+      meaning: '예전부터 멈춰 있는 자리에서 다시 움직이고 자기 자신을 믿는 상징으로 쓰여요'
+    }
+  ];
+
+  /* 마지막 확인 카드 — 정방향 상징 12장 */
+  const CARDS = [
+    { name: '별',   line: '멀리서 방향을 비추는 빛' },
+    { name: '달',   line: '보이지 않는 결을 읽는 밤' },
+    { name: '해',   line: '숨은 것을 드러내는 한낮' },
+    { name: '샘',   line: '막힌 곳에서 다시 솟는 물' },
+    { name: '길',   line: '한 번 가 본 사람이 남긴 선' },
+    { name: '문',   line: '닫힌 쪽 옆에 있는 다른 입구' },
+    { name: '씨앗', line: '아직 모양이 없는 시작' },
+    { name: '등불', line: '한 걸음 앞만 비추는 불' },
+    { name: '다리', line: '건너가야 보이는 자리' },
+    { name: '열쇠', line: '잡아야 열리는 자물쇠' },
+    { name: '나침반', line: '흔들려도 가리키는 한 점' },
+    { name: '손',   line: '쥐어야 내 것이 되는 것' }
+  ];
+
+  /* ════════════ 유틸 ════════════ */
+  const $ = function (s) { return document.querySelector(s); };
+  const $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  function hasBatchim(word) {
+    const s = String(word || '');
+    for (let i = s.length - 1; i >= 0; i--) {
+      const c = s.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 !== 0;
+    }
+    return false;
+  }
+  function josa(word, pair) { // pair: '이가' '은는' '을를' '과와'
+    return word + (hasBatchim(word) ? pair[0] : pair[1]);
+  }
+  function colorById(id) { return COLORS.filter(function (c) { return c.id === id; })[0] || { id: id, label: id, swatch: '#ccc' }; }
+  function stateById(id) { return STATES.filter(function (s) { return s.id === id; })[0] || { id: id, label: id, line: id }; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2200);
+  }
+
+  /* ════════════ 설정 (localStorage) ════════════ */
+  function defaultConfig() { return { version: CFG_VERSION, stones: clone(DEFAULT_STONES) }; }
+  function loadConfig() {
+    try {
+      const raw = localStorage.getItem(CFG_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && p.version === CFG_VERSION && Array.isArray(p.stones) && p.stones.length) return { version: CFG_VERSION, stones: p.stones };
+      }
+    } catch (e) {}
+    return defaultConfig();
+  }
+  function saveConfig(cfg) {
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+  let config = loadConfig();
+
+  /* ════════════ 상태 ════════════ */
+  const state = {
+    step: 1,
+    kind: null,           // 'bracelet' | 'keyring'
+    month: null,
+    day: null,
+    stateId: null,
+    avoid: [],            // color ids
+    wrist: null,          // '14'..'19' | 'custom'
+    wristCustom: '',
+    allergy: null         // 'yes' | 'no'
+  };
+
+  let candidates = [];
+  let candIdx = 0;
+  let swaps = 0;
+  const MAX_SWAPS = 2;
+  let flipped = false;
+  let verdict = null;     // null | 'ok' | 'stop'
+  let cardIdx = -1;
+
+  /* ════════════ 폼 그리기 ════════════ */
+  // 월/일 옵션
+  (function initBirth() {
+    const sm = $('#selMonth'), sd = $('#selDay');
+    for (let m = 1; m <= 12; m++) {
+      const o = document.createElement('option'); o.value = String(m); o.textContent = m + '월'; sm.appendChild(o);
+    }
+    function fillDays() {
+      const prev = sd.value;
+      const m = parseInt(sm.value, 10) || 0;
+      const max = m === 2 ? 29 : (m === 4 || m === 6 || m === 9 || m === 11 ? 30 : 31);
+      sd.innerHTML = '<option value="">일</option>';
+      for (let d = 1; d <= max; d++) {
+        const o = document.createElement('option'); o.value = String(d); o.textContent = d + '일'; sd.appendChild(o);
+      }
+      if (prev && parseInt(prev, 10) <= max) sd.value = prev;
+      else if (state.day && state.day > max) state.day = null;
+    }
+    sm.addEventListener('change', function () {
+      state.month = sm.value ? parseInt(sm.value, 10) : null;
+      sm.classList.toggle('empty', !sm.value);
+      fillDays();
+      updateNav();
+    });
+    sd.addEventListener('change', function () {
+      state.day = sd.value ? parseInt(sd.value, 10) : null;
+      sd.classList.toggle('empty', !sd.value);
+      updateNav();
+    });
+    fillDays();
+    sm.classList.add('empty'); sd.classList.add('empty');
+  })();
+
+  // 종류 선택
+  $$('.pick').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.kind = btn.getAttribute('data-kind');
+      $$('.pick').forEach(function (b) {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      updateNav();
+    });
+  });
+
+  // 힘든 장면 칩
+  (function initStates() {
+    const wrap = $('#stateChips');
+    STATES.forEach(function (s) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', 'false'); b.setAttribute('data-state', s.id);
+      b.textContent = s.label;
+      b.addEventListener('click', function () {
+        state.stateId = s.id;
+        Array.prototype.forEach.call(wrap.children, function (c) {
+          const on = c === b;
+          c.classList.toggle('on', on);
+          c.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        updateNav();
+      });
+      wrap.appendChild(b);
+    });
+  })();
+
+  // 피하고 싶은 색
+  (function initColors() {
+    const wrap = $('#colorChecks');
+    COLORS.forEach(function (c) {
+      const lab = document.createElement('label');
+      lab.className = 'color';
+      lab.innerHTML = '<input type="checkbox" value="' + c.id + '"><span class="dot" aria-hidden="true"></span><span>' + c.label + '</span>';
+      const dot = lab.querySelector('.dot'); dot.style.background = c.swatch;
+      const inp = lab.querySelector('input');
+      inp.addEventListener('change', function () {
+        lab.classList.toggle('on', inp.checked);
+        state.avoid = $$('#colorChecks input:checked').map(function (i) { return i.value; });
+      });
+      wrap.appendChild(lab);
+    });
+  })();
+
+  // 손목 둘레 + 알레르기
+  $$('#wristChips .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.wrist = b.getAttribute('data-w');
+      $$('#wristChips .chip').forEach(function (x) {
+        x.classList.toggle('on', x === b);
+        x.setAttribute('aria-checked', x === b ? 'true' : 'false');
+      });
+      $('#wristCustomWrap').hidden = state.wrist !== 'custom';
+      $('#wristErr').hidden = true;
+      if (state.wrist === 'custom') { setTimeout(function () { try { $('#wristCustom').focus(); } catch (e) {} }, 30); }
+      updateNav();
+    });
+  });
+  $('#wristCustom').addEventListener('input', function () {
+    state.wristCustom = this.value;
+    $('#wristErr').hidden = true;
+    updateNav();
+  });
+  $$('#allergyChips .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.allergy = b.getAttribute('data-a');
+      $$('#allergyChips .chip').forEach(function (x) { x.classList.toggle('on', x === b); });
+      updateNav();
+    });
+  });
+
+  function wristValid() {
+    if (state.kind !== 'bracelet') return true;
+    if (!state.wrist) return false;
+    if (state.wrist === 'custom') {
+      const v = parseFloat(state.wristCustom);
+      return !isNaN(v) && v >= 12 && v <= 23;
+    }
+    return true;
+  }
+  function stepValid(n) {
+    if (n === 1) return !!state.kind;
+    if (n === 2) return !!state.month && !!state.day;
+    if (n === 3) return !!state.stateId;
+    if (n === 4) return true;
+    if (n === 5) return wristValid() && !!state.allergy;
+    return false;
+  }
+
+  function showStep(n) {
+    state.step = Math.max(1, Math.min(5, n));
+    $$('#formView .step').forEach(function (el) {
+      el.hidden = parseInt(el.getAttribute('data-step'), 10) !== state.step;
+    });
+    $('#progBar').style.width = (state.step * 20) + '%';
+    $('#progCnt').textContent = state.step + ' / 5';
+    // step5 제목은 종류에 따라 달라진다
+    if (state.step === 5) {
+      const br = state.kind === 'bracelet';
+      $('#wristBlock').hidden = !br;
+      $('#step5Title').textContent = br ? '손목 둘레와 금속 알레르기' : '금속 알레르기';
+      $('#step5Sub').textContent = br ? '마지막이에요 · 만들 때 맞추는 데만 써요' : '마지막이에요 · 키링 고리에 쇠가 들어가요';
+      $('#allergyLabel').textContent = br ? '금속 알레르기가 있으세요?' : '금속(쇠) 알레르기가 있으세요?';
+    }
+    updateNav();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  }
+
+  function updateNav() {
+    const prev = $('#btnPrev'), next = $('#btnNext');
+    prev.disabled = state.step === 1;
+    next.disabled = !stepValid(state.step);
+    next.textContent = state.step === 5 ? '매칭 결과 보기' : '다음';
+  }
+
+  $('#btnPrev').addEventListener('click', function () {
+    if (state.step > 1) showStep(state.step - 1);
+  });
+  $('#btnNext').addEventListener('click', function () {
+    if (!stepValid(state.step)) return;
+    if (state.step === 5) {
+      if (state.kind === 'bracelet' && state.wrist === 'custom') {
+        const v = parseFloat(state.wristCustom);
+        if (isNaN(v) || v < 12 || v > 23) { $('#wristErr').hidden = false; return; }
+        state.wristValue = v;
+      } else if (state.kind === 'bracelet') {
+        state.wristValue = parseFloat(state.wrist);
+      }
+      runMatch();
+      return;
+    }
+    showStep(state.step + 1);
+  });
+
+  /* ════════════ 매칭 ════════════ */
+  function matchStones() {
+    const list = config.stones.filter(function (s) {
+      if (!s.on) return false;
+      if ((s.kinds || []).indexOf(state.kind) === -1) return false;
+      for (let i = 0; i < state.avoid.length; i++) {
+        if ((s.colors || []).indexOf(state.avoid[i]) !== -1) return false;
+      }
+      return true;
+    });
+    const scored = list.map(function (s, i) {
+      const st = (s.states && s.states[state.stateId]) || 0;
+      const alt = BIRTH_ALT[state.month];
+      const birthHit = (alt && alt.ids.indexOf(s.id) !== -1) ? 1 : 0;
+      const tie = (state.day * 7 + i * 13) % 10;
+      return { stone: s, st: st, birthHit: birthHit, score: st * 100 + birthHit * 40 + tie };
+    });
+    scored.sort(function (a, b) { return b.score - a.score; });
+    return scored;
+  }
+
+  function altAvailable(m) {
+    const alt = BIRTH_ALT[m];
+    if (!alt) return false;
+    return alt.ids.some(function (id) {
+      const s = config.stones.filter(function (x) { return x.id === id; })[0];
+      if (!s || !s.on) return false;
+      if ((s.kinds || []).indexOf(state.kind) === -1) return false;
+      for (let i = 0; i < state.avoid.length; i++) {
+        if ((s.colors || []).indexOf(state.avoid[i]) !== -1) return false;
+      }
+      return true;
+    });
+  }
+  function birthLine(s) {
+    const m = state.month;
+    const alt = BIRTH_ALT[m];
+    if (alt && alt.ids.indexOf(s.id) !== -1) {
+      if (alt.real) return '생일로는 ' + m + '월 · ' + m + '월 탄생석 ' + alt.real + ' 계열 그대로 ' + josa(s.name, '이에요예요');
+      return '생일로는 ' + m + '월 · ' + m + '월 탄생석 계열 대체로 ' + josa(s.name, '을를') + ' 참고했어요';
+    }
+    if (altAvailable(m)) return '생일로는 ' + m + '월 · 생일 계열 원석보다 지금 상태가 먼저라 이쪽으로 골랐어요';
+    return '생일로는 ' + m + '월 · 생일 계열 원석이 피할 색으로 빠져서 지금 상태를 먼저 봤어요';
+  }
+  function nowLine(s, st) {
+    const stObj = stateById(state.stateId);
+    if (st > 0) return '지금 ' + stObj.line;
+    return '지금 ' + stObj.label + ' 쪽에 딱 맞는 돌은 피할 색 때문에 빠져서, 남는 돌 중 가까운 쪽으로 골랐어요';
+  }
+  function kindLine(s) {
+    if (state.kind === 'bracelet') return '팔찌로 만들면 손목 ' + fmtWrist() + ' 기준으로 맞춰 드려요';
+    return '키링으로 만들면 가방이나 열쇠에 달 수 있어요';
+  }
+  function fmtWrist() {
+    const v = state.wristValue;
+    return (Math.round(v * 10) / 10) + 'cm';
+  }
+  function fmtAvoid() {
+    if (!state.avoid.length) return '없음';
+    return state.avoid.map(function (id) { return colorById(id).label; }).join(', ');
+  }
+
+  function runMatch() {
+    candidates = matchStones();
+    $('#formView').hidden = true;
+    $('#resultView').hidden = false;
+    if (!candidates.length) {
+      $('#resultBody').hidden = true;
+      $('#emptyCard').hidden = false;
+      $('#emptyMsg').textContent = '피하고 싶은 색을 다 빼면 남는 원석이 없어요 · 한 가지 색은 열어 두고 다시 보거나, 끌리는 색으로 문의해 주세요';
+      try { window.scrollTo(0, 0); } catch (e) {}
+      return;
+    }
+    $('#resultBody').hidden = false;
+    $('#emptyCard').hidden = true;
+    candIdx = 0; swaps = 0; verdict = null;
+    renderCandidate(firstDeal = true);
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  let firstDeal = false;
+
+  function currentStoneObj() { return candidates[candIdx].stone; }
+
+  function renderCandidate() {
+    const c = candidates[candIdx];
+    const s = c.stone;
+    $('#resSwatch').style.background = s.swatch || 'linear-gradient(135deg,#8E73B5,#6E5494)';
+    $('#resName').textContent = s.name;
+    const sub = [s.colorText];
+    if (s.birthLabel) sub.push(s.birthLabel);
+    sub.push('팔찌 · 키링');
+    $('#resSub').textContent = sub.join(' · ');
+    $('#resKind').textContent = kindLine(s);
+    $('#resTags').innerHTML = '';
+    (s.tags || []).forEach(function (t) {
+      const el = document.createElement('span'); el.className = 'tag'; el.textContent = t; $('#resTags').appendChild(el);
+    });
+    $('#storyBirth').textContent = birthLine(s);
+    $('#storyNow').textContent = nowLine(s, c.st);
+    $('#storyMean').textContent = s.meaning;
+
+    // 확인 카드 초기화
+    verdict = null; flipped = false;
+    $('#flip').classList.remove('flipped');
+    $('#verdict').hidden = true;
+    $('#okBadge').hidden = true;
+    $('#stopNote').hidden = true;
+    $('#askCard').hidden = true;
+    $('#cardRound').textContent = (candIdx + 1) + ' / 3';
+    $('#confirmHint').textContent = '카드를 눌러 한 장 넘겨 보세요';
+    if (swaps > 0) { $('#swapNote').hidden = false; $('#swapNote').textContent = '후보를 ' + (candIdx + 1) + '번째로 바꿨어요 · 카드를 다시 한 장 넘겨 주세요'; }
+    else { $('#swapNote').hidden = true; }
+    dealCard();
+  }
+
+  function dealCard() {
+    let n = Math.floor(Math.random() * CARDS.length);
+    if (CARDS.length > 1 && n === cardIdx) n = (n + 1 + Math.floor(Math.random() * (CARDS.length - 1))) % CARDS.length;
+    cardIdx = n;
+    const c = CARDS[cardIdx];
+    $('#cardName').textContent = c.name;
+    $('#cardLine').textContent = c.line;
+    const flip = $('#flip');
+    flip.classList.remove('deal');
+    void flip.offsetWidth;
+    flip.classList.add('deal');
+  }
+
+  function onFlip() {
+    if (flipped || verdict) return;
+    flipped = true;
+    $('#flip').classList.add('flipped');
+    setTimeout(function () {
+      if (!flipped || verdict) return;
+      $('#verdict').hidden = false;
+      $('#confirmHint').textContent = '이 카드와 잘 맞으면 “잘 맞아요”, 아니면 “다시 보기”를 눌러 주세요';
+    }, 700);
+  }
+  $('#flip').addEventListener('click', onFlip);
+  $('#flip').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onFlip(); }
+  });
+
+  function showAsk() {
+    $('#askCard').hidden = false;
+    $('#askTitle').textContent = verdict === 'stop' ? '끌리는 색으로 문의하기' : '이 원석으로 문의하기';
+    try { $('#askCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+
+  $('#btnOk').addEventListener('click', function () {
+    if (verdict) return;
+    verdict = 'ok';
+    $('#verdict').hidden = true;
+    $('#okBadge').hidden = false;
+    $('#confirmHint').textContent = '확정했어요 · 아래에서 카톡 문의 내용을 복사해 주세요';
+    showAsk();
+  });
+
+  $('#btnAgain').addEventListener('click', function () {
+    if (verdict) return;
+    if (swaps >= MAX_SWAPS || candIdx >= candidates.length - 1) {
+      // 3번째도 안 맞음 → 억지로 고르지 않는다
+      verdict = 'stop';
+      $('#verdict').hidden = true;
+      $('#stopNote').hidden = false;
+      const seen = candidates.slice(0, candIdx + 1).map(function (c) { return c.stone.name; });
+      $('#stopSeen').textContent = '함께 본 원석: ' + seen.join(' · ');
+      $('#confirmHint').textContent = '여기서 멈출게요';
+      showAsk();
+      return;
+    }
+    swaps++;
+    candIdx++;
+    renderCandidate();
+    try { $('#confirmCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    toast('후보를 바꿨어요 · ' + currentStoneObj().name);
+  });
+
+  $('#btnEdit').addEventListener('click', function () {
+    $('#resultView').hidden = true;
+    $('#formView').hidden = false;
+    showStep(2);
+  });
+  $('#btnEmptyBack').addEventListener('click', function () {
+    $('#resultView').hidden = true;
+    $('#formView').hidden = false;
+    showStep(4);
+  });
+
+  /* ════════════ 카톡 문의 내용 복사 ════════════ */
+  function buildMessage() {
+    const s = currentStoneObj();
+    const c = candidates[candIdx];
+    const lines = [];
+    lines.push('하니타로 원석 문의');
+    lines.push('');
+    lines.push('[신청 정보]');
+    lines.push('· 종류: ' + (state.kind === 'bracelet' ? '팔찌' : '키링'));
+    lines.push('· 생일: ' + state.month + '월 ' + state.day + '일');
+    lines.push('· 지금 제일 힘든 장면: ' + stateById(state.stateId).label);
+    lines.push('· 피하고 싶은 색: ' + fmtAvoid());
+    if (state.kind === 'bracelet') lines.push('· 손목 둘레: ' + fmtWrist());
+    lines.push('· 금속 알레르기: ' + (state.allergy === 'yes' ? '있음' : '없음'));
+    lines.push('');
+    lines.push('[매칭 원석]');
+    if (verdict === 'stop') {
+      lines.push('· 확정 전이에요 (마지막 확인 카드를 3번 다시 보기 해서 잠시 멈췄어요)');
+      lines.push('· 함께 본 원석: ' + candidates.slice(0, candIdx + 1).map(function (x) { return x.stone.name; }).join(' · '));
+    } else {
+      lines.push('· ' + s.name + ' (' + s.colorText + (s.birthLabel ? ' · ' + s.birthLabel : '') + ')');
+      lines.push('· 생일: ' + birthLine(s));
+      lines.push('· 지금: ' + nowLine(s, c.st));
+      lines.push('· 의미: ' + s.meaning);
+      lines.push('');
+      lines.push('[마지막 확인 카드]');
+      lines.push('· ' + CARDS[cardIdx].name + ' — ' + CARDS[cardIdx].line);
+      lines.push('· 판정: ' + (verdict === 'ok' ? '잘 맞아요 (확정 · 후보 ' + (candIdx + 1) + '번째)' : '아직 확인 전'));
+    }
+    lines.push('· 펜듈럼 추가 확인 원함: ' + ($('#pend').checked ? '네' : '아니요'));
+    lines.push('');
+    lines.push('가격 문의드려요');
+    return lines.join('\n');
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }).catch(function () { resolve(fallbackCopy(text)); });
+      } else {
+        resolve(fallbackCopy(text));
+      }
+    });
+  }
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  $('#btnCopy').addEventListener('click', function () {
+    if (!verdict) return;
+    const msg = buildMessage();
+    copyText(msg).then(function (ok) {
+      if (ok) toast('복사했어요 · 카톡채널에 붙여 넣어 주세요');
+      else {
+        toast('복사가 안 돼요 · 길게 눌러 직접 복사해 주세요');
+        try { window.prompt('아래 내용을 복사해 주세요', msg); } catch (e) {}
+      }
+    });
+  });
+
+  /* ════════════ 숨은 관리자 (?admin=1) ════════════ */
+  (function initAdmin() {
+    let isAdmin = false;
+    try { isAdmin = new URLSearchParams(location.search).get('admin') === '1'; } catch (e) {}
+    if (!isAdmin) return;
+    const fab = $('#adminFab'), panel = $('#adminPanel'), list = $('#adminList');
+    fab.hidden = false;
+
+    // 새 원석 폼 초기화
+    const nc = $('#newColors');
+    COLORS.forEach(function (c) {
+      const lab = document.createElement('label'); lab.className = 'tgl';
+      lab.innerHTML = '<input type="checkbox" value="' + c.id + '"> ' + c.label;
+      nc.appendChild(lab);
+    });
+    const ns = $('#newStates');
+    STATES.forEach(function (s) {
+      const lab = document.createElement('label'); lab.className = 'tgl';
+      lab.innerHTML = '<input type="checkbox" value="' + s.id + '"> ' + s.label;
+      ns.appendChild(lab);
+    });
+
+    function renderAdmin() {
+      list.innerHTML = '';
+      config.stones.forEach(function (s, i) {
+        const row = document.createElement('div'); row.className = 'admin-row';
+        const sw = COLORS.filter(function (c) { return (s.colors || []).indexOf(c.id) !== -1; })[0];
+        row.innerHTML =
+          '<div class="nm"><span class="dot"></span><span>' + s.name + '</span><button class="del" type="button">삭제</button></div>' +
+          '<div class="tgts">' +
+            '<label class="tgl"><input type="checkbox" data-f="on"> 보유 ON</label>' +
+            '<label class="tgl"><input type="checkbox" data-f="bracelet"> 팔찌 가능</label>' +
+            '<label class="tgl"><input type="checkbox" data-f="keyring"> 키링 가능</label>' +
+          '</div>';
+        row.querySelector('.dot').style.background = s.swatch || (sw ? sw.swatch : '#ccc');
+        const on = row.querySelector('[data-f="on"]'); on.checked = !!s.on;
+        const br = row.querySelector('[data-f="bracelet"]'); br.checked = (s.kinds || []).indexOf('bracelet') !== -1;
+        const kr = row.querySelector('[data-f="keyring"]'); kr.checked = (s.kinds || []).indexOf('keyring') !== -1;
+        on.addEventListener('change', function () { config.stones[i].on = on.checked; commit(); });
+        br.addEventListener('change', function () { setKind(i, 'bracelet', br.checked); });
+        kr.addEventListener('change', function () { setKind(i, 'keyring', kr.checked); });
+        row.querySelector('.del').addEventListener('click', function () {
+          config.stones.splice(i, 1); commit(); renderAdmin();
+        });
+        list.appendChild(row);
+      });
+      $('#adminJson').textContent = JSON.stringify(config);
+    }
+    function setKind(i, kind, val) {
+      const ks = config.stones[i].kinds || [];
+      const idx = ks.indexOf(kind);
+      if (val && idx === -1) ks.push(kind);
+      if (!val && idx !== -1) ks.splice(idx, 1);
+      config.stones[i].kinds = ks;
+      commit();
+    }
+    let jsonTimer = null;
+    function commit() {
+      saveConfig(config);
+      clearTimeout(jsonTimer);
+      jsonTimer = setTimeout(function () { $('#adminJson').textContent = JSON.stringify(config); }, 60);
+    }
+
+    fab.addEventListener('click', function () { panel.hidden = false; renderAdmin(); });
+    $('#adminClose').addEventListener('click', function () { panel.hidden = true; });
+    panel.addEventListener('click', function (e) { if (e.target === panel) panel.hidden = true; });
+
+    $('#adminAddBtn').addEventListener('click', function () {
+      const name = $('#newName').value.trim();
+      if (!name) { toast('이름을 적어 주세요'); return; }
+      const colors = $$('#newColors input:checked').map(function (i) { return i.value; });
+      if (!colors.length) { toast('색 계열을 하나 이상 골라 주세요'); return; }
+      const states = {};
+      $$('#newStates input:checked').forEach(function (i) { states[i.value] = 3; });
+      const months = $('#newBirthMonths').value.split(',').map(function (x) { return parseInt(x.trim(), 10); }).filter(function (n) { return n >= 1 && n <= 12; });
+      const kinds = [];
+      if ($('#newBracelet').checked) kinds.push('bracelet');
+      if ($('#newKeyring').checked) kinds.push('keyring');
+      const sw = COLORS.filter(function (c) { return c.id === colors[0]; })[0].swatch;
+      config.stones.push({
+        id: 'custom-' + Date.now(),
+        name: name,
+        colors: colors,
+        colorText: $('#newColorText').value.trim() || (COLORS.filter(function (c) { return c.id === colors[0]; })[0].label),
+        swatch: sw,
+        birth: months,
+        birthLabel: $('#newBirthLabel').value.trim(),
+        kinds: kinds,
+        on: true,
+        states: states,
+        tags: [],
+        meaning: $('#newMeaning').value.trim() || '예전부터 지금 상태를 챙기는 상징으로 알려져 있어요'
+      });
+      commit();
+      $('#newName').value = ''; $('#newColorText').value = ''; $('#newBirthLabel').value = ''; $('#newBirthMonths').value = ''; $('#newMeaning').value = '';
+      $$('#newColors input, #newStates input').forEach(function (i) { i.checked = false; });
+      renderAdmin();
+      toast('원석을 추가했어요');
+    });
+
+    $('#adminCopy').addEventListener('click', function () {
+      copyText(JSON.stringify(config, null, 2)).then(function (ok) { toast(ok ? '설정 JSON을 복사했어요' : '복사에 실패했어요'); });
+    });
+    $('#adminReset').addEventListener('click', function () {
+      config = defaultConfig(); saveConfig(config); renderAdmin(); toast('기본값으로 되돌렸어요');
+    });
+    renderAdmin();
+  })();
+
+  /* 시작 */
+  showStep(1);
+})();
+</script>
+</body>
+</html>
