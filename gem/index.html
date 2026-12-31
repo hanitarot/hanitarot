@@ -32,7 +32,6 @@
   html,body{margin:0;padding:0;-webkit-text-size-adjust:100%}
   body{
     background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
-    background-attachment:fixed;
     color:var(--ink);
     font-family:var(--sans);
     -webkit-font-smoothing:antialiased;
@@ -919,7 +918,7 @@
     const m = state.month;
     const alt = BIRTH_ALT[m];
     if (alt && alt.ids.indexOf(s.id) !== -1) {
-      if (alt.real) return '생일로는 ' + m + '월 · ' + m + '월 탄생석 ' + alt.real + ' 계열 그대로 ' + josa(s.name, '이에요예요');
+      if (alt.real) return '생일로는 ' + m + '월 · ' + m + '월 탄생석 ' + alt.real + ' 계열 그대로 ' + josa(s.name, ['이에요', '예요']);
       return '생일로는 ' + m + '월 · ' + m + '월 탄생석 계열 대체로 ' + josa(s.name, '을를') + ' 참고했어요';
     }
     if (altAvailable(m)) return '생일로는 ' + m + '월 · 생일 계열 원석보다 지금 상태가 먼저라 이쪽으로 골랐어요';
