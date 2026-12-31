@@ -138,16 +138,7 @@
   .color.on{border-color:var(--acc);background:rgba(142,115,181,.24);color:#d8c7f5}
   .color:active{transform:scale(.98)}
 
-  /* 손목 둘레 */
-  .wrist-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-  .wrist-chips .chip{min-height:42px;font-size:13px;padding:6px 2px}
-  .custom{margin-top:9px;display:flex;align-items:center;gap:8px}
-  .custom input{
-    flex:1;height:46px;padding:0 14px;border-radius:13px;border:1.5px solid var(--line2);background:var(--field);
-    font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);
-  }
-  .custom input:focus{outline:none;border-color:var(--acc)}
-  .custom span{font-size:13px;color:var(--mute)}
+  /* 라벨 */
   .field-label{display:block;margin:16px 0 8px;font-size:13px;font-weight:600;color:var(--ink2)}
   .field-label:first-child{margin-top:0}
   .err{margin:8px 2px 0;font-size:12px;color:var(--bad)}
@@ -190,18 +181,25 @@
   .story-line::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:1.5px;background:linear-gradient(135deg,var(--acc),var(--p1));transform:rotate(45deg)}
   .story-line.birth{color:var(--acc);font-weight:600}
 
+  /* 참고 사진 */
+  .ref-card{margin-top:12px;padding:14px 14px 13px}
+  .ref-label{margin:0 0 9px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--acc)}
+  .ref-thumb{display:block;width:100%;border-radius:14px;overflow:hidden;background:var(--box);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+  .ref-thumb img{display:block;width:100%;height:auto}
+  .ref-cap{margin:9px 2px 0;font-size:12px;line-height:1.5;color:var(--mute);word-break:keep-all}
+
   /* 마지막 확인 카드 */
   .confirm-card{margin-top:12px;padding:16px 14px 16px;text-align:center}
   .confirm-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 2px}
   .confirm-head .k{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--acc)}
   .round{font-size:11.5px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
   .confirm-hint{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute);word-break:keep-all}
-  .flip{width:164px;height:236px;margin:13px auto 0;perspective:900px;cursor:pointer;position:relative}
-  .flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .86s cubic-bezier(.25,.8,.25,1);transform:rotateY(0deg)}
-  .flip.flipped .flip-inner{transform:rotateY(180deg)}
+  /* 확인 카드 — 2D scaleX 전환(rotateY·backface-visibility 없음): 앞면이 거울상으로 보이지 않는다 */
+  .flip{width:164px;height:236px;margin:13px auto 0;cursor:pointer;position:relative}
+  .flip-inner{position:relative;width:100%;height:100%}
   .flip.deal{animation:dealIn .34s cubic-bezier(.2,.8,.25,1) both}
   @keyframes dealIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}
-  .face{position:absolute;inset:0;border-radius:15px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;box-shadow:0 12px 24px rgba(0,0,0,.45)}
+  .face{position:absolute;inset:0;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;box-shadow:0 12px 24px rgba(0,0,0,.45);transform-origin:50% 50%;transition:transform .26s ease,opacity .2s ease}
   .face.back{
     background:
       repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,rgba(255,255,255,0) 2px 12px),
@@ -211,7 +209,9 @@
   .face.back .emblem{width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.34);display:grid;place-items:center;font-size:19px;color:#F1EAF9;transform:rotate(45deg)}
   .face.back .emblem span{transform:rotate(-45deg)}
   .face.back small{margin-top:18px;font-size:10.5px;letter-spacing:.26em;color:rgba(241,234,249,.72)}
-  .face.front{transform:rotateY(180deg);background:#20222c;border:1.5px solid rgba(179,148,230,.35);color:var(--ink)}
+  .face.front{transform:scaleX(0);opacity:0;background:#20222c;border:1.5px solid rgba(179,148,230,.35);color:var(--ink)}
+  .flip.flipped .face.back{transform:scaleX(0);opacity:0}
+  .flip.flipped .face.front{transform:scaleX(1);opacity:1;transition-delay:.26s}
   .face.front .pos{position:absolute;top:10px;left:10px;padding:3px 7px;border-radius:999px;background:rgba(142,115,181,.24);font-size:10px;font-weight:700;letter-spacing:.06em;color:#d8c7f5}
   .face.front .sym{font-size:13px;letter-spacing:.3em;color:var(--acc);margin-bottom:6px}
   .face.front strong{font-size:24px;font-weight:700;letter-spacing:.12em;color:var(--ink)}
@@ -408,33 +408,17 @@
       </div>
     </div>
 
-    <!-- 5. 손목 둘레 + 금속 알레르기 -->
+    <!-- 5. 금속 알레르기 -->
     <div class="card step" data-step="5" hidden>
-      <div class="q"><span class="no">05</span><h2 id="step5Title">손목 둘레와 금속 알레르기</h2></div>
-      <p class="q-sub" id="step5Sub">마지막이에요 · 만들 때 맞추는 데만 써요</p>
+      <div class="q"><span class="no">05</span><h2 id="step5Title">금속 알레르기</h2></div>
+      <p class="q-sub" id="step5Sub">마지막이에요 · 금속 알레르기만 확인할게요</p>
       <div class="body">
-        <div id="wristBlock">
-          <span class="field-label">손목 둘레</span>
-          <div class="wrist-chips" id="wristChips" role="radiogroup" aria-label="손목 둘레">
-            <button class="chip" type="button" data-w="14">14cm</button>
-            <button class="chip" type="button" data-w="15">15cm</button>
-            <button class="chip" type="button" data-w="16">16cm</button>
-            <button class="chip" type="button" data-w="17">17cm</button>
-            <button class="chip" type="button" data-w="18">18cm</button>
-            <button class="chip" type="button" data-w="19">19cm</button>
-            <button class="chip" type="button" data-w="custom" style="grid-column:span 2">직접 입력</button>
-          </div>
-          <div class="custom" id="wristCustomWrap" hidden>
-            <input id="wristCustom" type="number" inputmode="decimal" step="0.5" min="12" max="23" placeholder="예: 16.5" aria-label="손목 둘레 직접 입력">
-            <span>cm</span>
-          </div>
-          <p class="err" id="wristErr" hidden>손목 둘레는 12cm에서 23cm 사이로 적어 주세요</p>
-        </div>
         <span class="field-label" id="allergyLabel">금속 알레르기가 있으세요?</span>
         <div class="chips" id="allergyChips" role="radiogroup" aria-label="금속 알레르기 여부">
           <button class="chip" type="button" data-a="yes">있음</button>
           <button class="chip" type="button" data-a="no">없음</button>
         </div>
+        <p class="note" id="wristNote">손목 둘레는 카톡 문의 때 같이 맞춰 드려요</p>
       </div>
     </div>
 
@@ -463,6 +447,12 @@
         </div>
         <p class="kindline" id="resKind">—</p>
         <div class="tags" id="resTags"></div>
+      </div>
+
+      <div class="card ref-card" id="refCard">
+        <p class="ref-label">참고 사진</p>
+        <span class="ref-thumb"><img id="refImg" src="" alt="" decoding="async"></span>
+        <p class="ref-cap">제작 참고 예시 · 실제 원석 조합은 제작 전 사진으로 다시 확인해 드려요</p>
       </div>
 
       <div class="card story-card">
@@ -685,14 +675,52 @@
   ];
 
   const STATES = [
-    { id: 'thinking', label: '밤에 생각 과다', line: '밤에 생각이 안 멈추는 상태라' },
-    { id: 'mood',     label: '감정 기복', line: '감정 기복이 큰 상태라' },
-    { id: 'stuck',    label: '실행 막힘', line: '실행이 막혀 있는 상태라' },
-    { id: 'money',    label: '현실·돈 불안', line: '현실과 돈 걱정이 큰 상태라' },
-    { id: 'absorb',   label: '남 기분 떠안음', line: '남의 기분을 대신 떠안고 있는 상태라' },
-    { id: 'rush',     label: '조급함', line: '조급함이 올라와 있는 상태라' },
-    { id: 'esteem',   label: '자존감 저하', line: '자존감이 내려가 있는 상태라' }
+    { id: 'thinking', label: '밤에 생각 과다', line: '지금은 밤에 생각이 많아지는 상태라서, 차분한 톤으로 어울리는 돌을 먼저 골랐어요' },
+    { id: 'mood',     label: '감정 기복', line: '지금은 감정 기복이 큰 상태라서, 마음을 가라앉히는 쪽으로 어울리는 돌을 먼저 골랐어요' },
+    { id: 'stuck',    label: '실행 막힘', line: '지금은 실행이 막혀 있는 상태라서, 한 걸음 움직이는 쪽으로 어울리는 돌을 먼저 골랐어요' },
+    { id: 'money',    label: '현실·돈 불안', line: '지금은 현실과 돈 걱정이 큰 상태라서, 현실 중심을 잡는 쪽으로 어울리는 돌을 먼저 골랐어요' },
+    { id: 'absorb',   label: '남 기분 떠안음', line: '지금은 남의 기분을 대신 떠안고 있는 상태라서, 내 중심을 지키는 쪽으로 어울리는 돌을 먼저 골랐어요' },
+    { id: 'rush',     label: '조급함', line: '지금은 조급함이 올라와 있는 상태라서, 속도를 다잡는 쪽으로 어울리는 돌을 먼저 골랐어요' },
+    { id: 'esteem',   label: '자존감 저하', line: '지금은 자존감이 내려가 있는 상태라서, 나를 챙기는 쪽으로 어울리는 돌을 먼저 골랐어요' }
   ];
+
+  /* 결과 화면 참고 사진 — 원석 이름을 단정하지 않고 색감 계열만 맞춘다 */
+  const GALLERY_BASE = '../assets/gallery/';
+  const REF_BY_ID = {
+    'lavender-amethyst': 'b02-purple-white-rose.jpg',
+    'deep-amethyst':     'b02-purple-white-rose.jpg',
+    'purple-tigers-eye': 'b02-purple-white-rose.jpg',
+    'matte-black-agate': 'b11-black-metal.jpg',
+    'obsidian':          'b11-black-metal.jpg',
+    'lapis-lazuli':      'b07-deepblue-white.jpg',
+    'blue-tigers-eye':   'b07-deepblue-white.jpg',
+    'blue-lace-agate':   'b08-sky-white-half.jpg',
+    'white-quartz':      'b10-white-lotus.jpg',
+    'rose-quartz':       'b09-sky-pink-white.jpg'
+  };
+  const REF_BY_COLOR = {
+    purple: 'b02-purple-white-rose.jpg',
+    black:  'b11-black-metal.jpg',
+    blue:   'b07-deepblue-white.jpg',
+    white:  'b10-white-lotus.jpg',
+    pink:   'b09-sky-pink-white.jpg'
+  };
+  const REF_ALTS = {
+    'b02-purple-white-rose.jpg': '보라 · 화이트 · 실버 포인트 팔찌 참고 사진',
+    'b11-black-metal.jpg': '무광 블랙 · 실버 메탈 팔찌 참고 사진',
+    'b07-deepblue-white.jpg': '딥 블루 · 화이트 팔찌 참고 사진',
+    'b08-sky-white-half.jpg': '하늘 · 화이트 반반 팔찌 참고 사진',
+    'b10-white-lotus.jpg': '화이트 · 투명 · 연꽃 참 팔찌 참고 사진',
+    'b09-sky-pink-white.jpg': '하늘 · 핑크 · 화이트 팔찌 참고 사진',
+    'b01-group.jpg': '맞춤 팔찌 모음 참고 사진',
+    'k01-pink-purple-tassel.jpg': '핑크 · 보라 태슬 키링 참고 사진'
+  };
+  function refPhotoFor(s) {
+    let file;
+    if (state.kind === 'keyring') file = 'k01-pink-purple-tassel.jpg';
+    else file = REF_BY_ID[s.id] || REF_BY_COLOR[(s.colors || [])[0]] || 'b01-group.jpg';
+    return { src: GALLERY_BASE + file, alt: REF_ALTS[file] || '맞춤 원석 참고 사진' };
+  }
 
   /* 12개월 전체 대체 탄생석 계열 매칭표 — 보유하지 않은 달도 죽은 길이 없다
      real 이 있으면 그 달의 실제 탄생석 계열(자수정·수정) 그대로, 없으면 계열 대체로 안내한다 */
@@ -717,8 +745,8 @@
       swatch: 'linear-gradient(135deg,#C6B0E8,#7E5FB0)', birth: [2], birthLabel: '2월 탄생석',
       kinds: ['bracelet', 'keyring'], on: true,
       states: { thinking: 3, mood: 3, rush: 1, esteem: 1 },
-      tags: ['생각 과다', '밤에 생각 안 멈춤', '감정 진정'],
-      meaning: '예전부터 과하게 오르는 생각을 가라앉히고 마음을 진정시키는 의미로 알려져 있어요'
+      tags: ['생각 과다', '밤에 생각 안 멈춤', '마음 가라앉힘'],
+      meaning: '예전부터 마음이 복잡할 때 가라앉히는 의미로 알려져 있어요'
     },
     {
       id: 'deep-amethyst', name: '진자수정', colors: ['purple'], colorText: '진보라',
@@ -726,7 +754,7 @@
       kinds: ['bracelet', 'keyring'], on: true,
       states: { thinking: 3, esteem: 2, mood: 1 },
       tags: ['생각 과다', '집중', '자존감 중심'],
-      meaning: '예전부터 흩어진 생각을 한곳에 모으고 자기 중심을 단단히 잡는 의미로 알려져 있어요'
+      meaning: '예전부터 흩어진 생각을 한곳에 모으고 자기 중심을 잡는 의미로 알려져 있어요'
     },
     {
       id: 'matte-black-agate', name: '무광 블랙 마노', colors: ['black'], colorText: '검정',
@@ -863,8 +891,6 @@
     day: null,
     stateId: null,
     avoid: [],            // color ids
-    wrist: null,          // '14'..'19' | 'custom'
-    wristCustom: '',
     allergy: null         // 'yes' | 'no'
   };
 
@@ -961,25 +987,7 @@
     });
   })();
 
-  // 손목 둘레 + 알레르기
-  $$('#wristChips .chip').forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.wrist = b.getAttribute('data-w');
-      $$('#wristChips .chip').forEach(function (x) {
-        x.classList.toggle('on', x === b);
-        x.setAttribute('aria-checked', x === b ? 'true' : 'false');
-      });
-      $('#wristCustomWrap').hidden = state.wrist !== 'custom';
-      $('#wristErr').hidden = true;
-      if (state.wrist === 'custom') { setTimeout(function () { try { $('#wristCustom').focus(); } catch (e) {} }, 30); }
-      updateNav();
-    });
-  });
-  $('#wristCustom').addEventListener('input', function () {
-    state.wristCustom = this.value;
-    $('#wristErr').hidden = true;
-    updateNav();
-  });
+  // 금속 알레르기
   $$('#allergyChips .chip').forEach(function (b) {
     b.addEventListener('click', function () {
       state.allergy = b.getAttribute('data-a');
@@ -988,21 +996,12 @@
     });
   });
 
-  function wristValid() {
-    if (state.kind !== 'bracelet') return true;
-    if (!state.wrist) return false;
-    if (state.wrist === 'custom') {
-      const v = parseFloat(state.wristCustom);
-      return !isNaN(v) && v >= 12 && v <= 23;
-    }
-    return true;
-  }
   function stepValid(n) {
     if (n === 1) return !!state.kind;
     if (n === 2) return !!state.month && !!state.day;
     if (n === 3) return !!state.stateId;
     if (n === 4) return true;
-    if (n === 5) return wristValid() && !!state.allergy;
+    if (n === 5) return !!state.allergy;
     return false;
   }
 
@@ -1013,12 +1012,12 @@
     });
     $('#progBar').style.width = (state.step * 20) + '%';
     $('#progCnt').textContent = state.step + ' / 5';
-    // step5 제목은 종류에 따라 달라진다
+    // step5 문구는 종류에 따라 달라진다
     if (state.step === 5) {
       const br = state.kind === 'bracelet';
-      $('#wristBlock').hidden = !br;
-      $('#step5Title').textContent = br ? '손목 둘레와 금속 알레르기' : '금속 알레르기';
-      $('#step5Sub').textContent = br ? '마지막이에요 · 만들 때 맞추는 데만 써요' : '마지막이에요 · 키링 고리에 쇠가 들어가요';
+      $('#wristNote').hidden = !br;
+      $('#step5Title').textContent = '금속 알레르기';
+      $('#step5Sub').textContent = br ? '마지막이에요 · 금속 알레르기만 확인할게요' : '마지막이에요 · 키링 고리에 쇠가 들어가요';
       $('#allergyLabel').textContent = br ? '금속 알레르기가 있으세요?' : '금속(쇠) 알레르기가 있으세요?';
     }
     updateNav();
@@ -1038,13 +1037,6 @@
   $('#btnNext').addEventListener('click', function () {
     if (!stepValid(state.step)) return;
     if (state.step === 5) {
-      if (state.kind === 'bracelet' && state.wrist === 'custom') {
-        const v = parseFloat(state.wristCustom);
-        if (isNaN(v) || v < 12 || v > 23) { $('#wristErr').hidden = false; return; }
-        state.wristValue = v;
-      } else if (state.kind === 'bracelet') {
-        state.wristValue = parseFloat(state.wrist);
-      }
       runMatch();
       return;
     }
@@ -1089,24 +1081,21 @@
     const m = state.month;
     const alt = BIRTH_ALT[m];
     if (alt && alt.ids.indexOf(s.id) !== -1) {
-      if (alt.real) return '생일로는 ' + m + '월 · ' + m + '월 탄생석 ' + alt.real + ' 계열 그대로 ' + josa(s.name, ['이에요', '예요']);
-      return '생일로는 ' + m + '월 · ' + m + '월 탄생석 계열 대체로 ' + josa(s.name, '을를') + ' 참고했어요';
+      if (alt.real) return m + '월 탄생석 ' + alt.real + ' 계열 그대로 ' + josa(s.name, ['이에요', '예요']);
+      const cLabel = colorById((s.colors || [])[0]).label;
+      return m + '월 탄생석 자체는 없지만, 가까운 ' + cLabel + ' 계열로 ' + josa(s.name, '을를') + ' 함께 참고했어요';
     }
-    if (altAvailable(m)) return '생일로는 ' + m + '월 · 생일 계열 원석보다 지금 상태가 먼저라 이쪽으로 골랐어요';
-    return '생일로는 ' + m + '월 · 생일 계열 원석이 피할 색으로 빠져서 지금 상태를 먼저 봤어요';
+    if (altAvailable(m)) return '태어난 달 ' + m + '월 계열보다 지금 상태가 먼저라 이쪽으로 골랐어요';
+    return '태어난 달 ' + m + '월 계열이 피할 색으로 빠져서 지금 상태를 먼저 봤어요';
   }
   function nowLine(s, st) {
     const stObj = stateById(state.stateId);
-    if (st > 0) return '지금 ' + stObj.line;
+    if (st > 0) return stObj.line;
     return '지금 ' + stObj.label + ' 쪽에 딱 맞는 돌은 피할 색 때문에 빠져서, 남는 돌 중 가까운 쪽으로 골랐어요';
   }
   function kindLine(s) {
-    if (state.kind === 'bracelet') return '팔찌로 만들면 손목 ' + fmtWrist() + ' 기준으로 맞춰 드려요';
+    if (state.kind === 'bracelet') return '팔찌로 만들면 손목 둘레는 카톡 문의 때 같이 맞춰 드려요';
     return '키링으로 만들면 가방이나 열쇠에 달 수 있어요';
-  }
-  function fmtWrist() {
-    const v = state.wristValue;
-    return (Math.round(v * 10) / 10) + 'cm';
   }
   function fmtAvoid() {
     if (!state.avoid.length) return '없음';
@@ -1141,9 +1130,13 @@
     $('#resName').textContent = s.name;
     const sub = [s.colorText];
     if (s.birthLabel) sub.push(s.birthLabel);
-    sub.push('팔찌 · 키링');
+    sub.push(state.kind === 'bracelet' ? '팔찌' : '키링');
     $('#resSub').textContent = sub.join(' · ');
     $('#resKind').textContent = kindLine(s);
+    const rp = refPhotoFor(s);
+    $('#refImg').src = rp.src;
+    $('#refImg').alt = rp.alt;
+    $('#refCard').hidden = false;
     $('#resTags').innerHTML = '';
     (s.tags || []).forEach(function (t) {
       const el = document.createElement('span'); el.className = 'tag'; el.textContent = t; $('#resTags').appendChild(el);
@@ -1254,7 +1247,7 @@
     lines.push('· 생일: ' + state.month + '월 ' + state.day + '일');
     lines.push('· 지금 제일 힘든 장면: ' + stateById(state.stateId).label);
     lines.push('· 피하고 싶은 색: ' + fmtAvoid());
-    if (state.kind === 'bracelet') lines.push('· 손목 둘레: ' + fmtWrist());
+    if (state.kind === 'bracelet') lines.push('· 손목 둘레: 문의 시 안내');
     lines.push('· 금속 알레르기: ' + (state.allergy === 'yes' ? '있음' : '없음'));
     lines.push('');
     lines.push('[매칭 원석]');
@@ -1263,8 +1256,8 @@
       lines.push('· 함께 본 원석: ' + candidates.slice(0, candIdx + 1).map(function (x) { return x.stone.name; }).join(' · '));
     } else {
       lines.push('· ' + s.name + ' (' + s.colorText + (s.birthLabel ? ' · ' + s.birthLabel : '') + ')');
-      lines.push('· 생일 기준: ' + birthLine(s).replace(/^생일로는 /, ''));
-      lines.push('· 지금 상태: ' + nowLine(s, c.st).replace(/^지금 /, ''));
+      lines.push('· 생일 기준: ' + birthLine(s));
+      lines.push('· 지금 상태: ' + nowLine(s, c.st));
       lines.push('· 의미: ' + s.meaning);
       lines.push('');
       lines.push('[마지막 확인 카드]');
