@@ -664,7 +664,7 @@
 
   /* ════════════ 기본 데이터 ════════════ */
   const CFG_KEY = 'hanitarot_gem_config_v1';
-  const CFG_VERSION = 1;
+  const CFG_VERSION = 2;
 
   const COLORS = [
     { id: 'purple', label: '보라', swatch: 'linear-gradient(135deg,#B79CE0,#6E5494)' },
@@ -689,11 +689,9 @@
   const REF_BY_ID = {
     'lavender-amethyst': 'b02-purple-white-rose.jpg',
     'deep-amethyst':     'b02-purple-white-rose.jpg',
-    'purple-tigers-eye': 'b02-purple-white-rose.jpg',
     'matte-black-agate': 'b11-black-metal.jpg',
     'obsidian':          'b11-black-metal.jpg',
     'lapis-lazuli':      'b07-deepblue-white.jpg',
-    'blue-tigers-eye':   'b07-deepblue-white.jpg',
     'blue-lace-agate':   'b08-sky-white-half.jpg',
     'white-quartz':      'b10-white-lotus.jpg',
     'rose-quartz':       'b09-sky-pink-white.jpg'
@@ -727,16 +725,16 @@
   const BIRTH_ALT = {
     1:  { ids: ['deep-amethyst', 'matte-black-agate'] },                 // 붉은·어두운 계열
     2:  { ids: ['lavender-amethyst', 'deep-amethyst'], real: '자수정' },
-    3:  { ids: ['blue-lace-agate', 'blue-tigers-eye'] },                 // 하늘·파랑 계열
+    3:  { ids: ['blue-lace-agate', 'lapis-lazuli'] },                    // 하늘·파랑 계열
     4:  { ids: ['white-quartz'], real: '수정' },
     5:  { ids: ['white-quartz', 'blue-lace-agate'] },                    // 차분한 자연 계열
     6:  { ids: ['rose-quartz', 'white-quartz'] },                        // 연분홍·투명 계열
     7:  { ids: ['rose-quartz', 'deep-amethyst'] },                       // 따뜻한·깊은 계열
     8:  { ids: ['white-quartz', 'blue-lace-agate'] },                    // 맑은·활기 계열
-    9:  { ids: ['lapis-lazuli', 'blue-tigers-eye'] },                    // 사파이어 계열
+    9:  { ids: ['lapis-lazuli', 'blue-lace-agate'] },                    // 사파이어 계열
     10: { ids: ['rose-quartz', 'lavender-amethyst'] },                   // 연분홍·보라 계열
-    11: { ids: ['matte-black-agate', 'blue-tigers-eye'] },               // 차분·현실 계열
-    12: { ids: ['lapis-lazuli', 'purple-tigers-eye'] }                   // 터키석·탄자나이트 계열
+    11: { ids: ['matte-black-agate', 'obsidian'] },                      // 차분·현실 계열
+    12: { ids: ['lapis-lazuli', 'deep-amethyst'] }                       // 터키석·탄자나이트 계열
   };
 
   const DEFAULT_STONES = [
@@ -760,23 +758,23 @@
       id: 'matte-black-agate', name: '무광 블랙 마노', colors: ['black'], colorText: '검정',
       swatch: 'linear-gradient(135deg,#565660,#17171C)', birth: [], birthLabel: '',
       kinds: ['bracelet', 'keyring'], on: true,
-      states: { money: 3, absorb: 3, thinking: 1, stuck: 1 },
-      tags: ['현실', '돈 불안', '남 기분 떠안음', '중심 잡기'],
-      meaning: '예전부터 남의 기분에 휩쓸리지 않고 현실의 중심을 잡는 돌로 알려져 있어요'
+      states: { money: 3, absorb: 3, thinking: 1, stuck: 2 },
+      tags: ['불안', '보호', '집중', '중심'],
+      meaning: '예전부터 외부 시선이나 불안에서 마음을 보호하고 현실 중심과 집중을 잡는 의미로 알려져 있어요'
     },
     {
       id: 'obsidian', name: '흑색담석', colors: ['black'], colorText: '검정',
       swatch: 'linear-gradient(135deg,#3D3D46,#0E0E12)', birth: [], birthLabel: '',
       kinds: ['bracelet', 'keyring'], on: true,
-      states: { absorb: 3, money: 2, thinking: 1 },
-      tags: ['남 기분 떠안음', '현실 감각'],
-      meaning: '예전부터 다른 사람의 감정에 쉽게 옮지 않고 현실 감각을 지키는 상징으로 쓰여요'
+      states: { absorb: 3, money: 2, thinking: 1, stuck: 2 },
+      tags: ['감정 분리', '보호', '현실 감각', '중심'],
+      meaning: '예전부터 남의 기분에 휘둘릴 때 감정 선을 긋고 보호와 현실 감각을 챙기는 상징으로 쓰여요'
     },
     {
       id: 'lapis-lazuli', name: '라피스 라줄리', colors: ['blue'], colorText: '짙은 파랑',
       swatch: 'linear-gradient(135deg,#3F6FC4,#16295E)', birth: [9, 12], birthLabel: '9월·12월 탄생석',
       kinds: ['bracelet', 'keyring'], on: true,
-      states: { rush: 3, thinking: 2, stuck: 1 },
+      states: { rush: 3, thinking: 2, stuck: 3 },
       tags: ['조급함', '스트레스', '생각 정리', '안정'],
       meaning: '예전부터 조급함이나 스트레스로 서두르는 마음을 다잡고 안정을 찾아 생각을 정리하고 판단을 세우는 의미로 알려져 있어요'
     },
@@ -803,22 +801,6 @@
       states: { mood: 3, absorb: 1, rush: 1 },
       tags: ['감정 기복', '스트레스', '안정'],
       meaning: '예전부터 예민해지거나 스트레스가 쌓였을 때 마음을 차분히 안정시키는 의미로 알려져 있어요'
-    },
-    {
-      id: 'blue-tigers-eye', name: '블루 타이거즈아이', colors: ['blue'], colorText: '남색/파랑',
-      swatch: 'linear-gradient(135deg,#3B5CA8,#101B3A)', birth: [], birthLabel: '',
-      kinds: ['bracelet', 'keyring'], on: true,
-      states: { stuck: 3, money: 2, rush: 1 },
-      tags: ['실행 막힘', '현실 불안'],
-      meaning: '예전부터 막힌 자리에서 한 발 내딛는 실행과 현실 감각을 챙기는 상징으로 쓰여요'
-    },
-    {
-      id: 'purple-tigers-eye', name: '퍼플 타이거즈아이', colors: ['purple'], colorText: '보라/남색',
-      swatch: 'linear-gradient(135deg,#6A4A9E,#221C44)', birth: [], birthLabel: '',
-      kinds: ['bracelet', 'keyring'], on: true,
-      states: { stuck: 3, esteem: 2, money: 1 },
-      tags: ['실행 막힘', '자존감'],
-      meaning: '예전부터 멈춰 있는 자리에서 다시 움직이고 자기 자신을 믿는 상징으로 쓰여요'
     }
   ];
 
