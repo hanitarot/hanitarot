@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="고민 하나를 카드 4장으로 조금 더 자세히 짚어 보는 무료 체험">
 <meta property="og:title" content="타로카드 3 + 화선 오라클 1장 · 하니타로">
-<meta property="og:description" content="조금 더 자세한 · 무료 총 3회">
+<meta property="og:description" content="조금 더 자세한 · 무료 총 1회">
 <title>타로카드 3 + 화선 오라클 1장 · 하니타로</title>
 <link rel="icon" type="image/png" href="../logo-mark.png">
 <link rel="apple-touch-icon" href="../logo-mark.png">
@@ -244,7 +244,7 @@
 
   <!-- 1. 시작 -->
   <section class="screen active" id="s-intro">
-    <p class="lead">타로카드 3 + 화선 오라클 1장<small>조금 더 자세한 · 무료 총 3회</small></p>
+    <p class="lead">타로카드 3 + 화선 오라클 1장<small>조금 더 자세한 · 무료 총 1회</small></p>
     <p class="echo-line">주제를 고르고 질문을 적은 뒤 카드를 직접 뽑아요</p>
     <div class="field">
       <label>궁금한 주제</label>
@@ -333,14 +333,14 @@ const FIX={
 
 let topic=TOPICS[0], decks=null, busy=false, step=0;
 let poolUni=[], poolHw=[], pickedUni=[], pickedHw=[];
-const KEY='hani_uni3_used_v1', LIMIT=3;
+const KEY='hani_uni3_used_v1', LIMIT=1;
 const unlock=new URLSearchParams(location.search).get('unlock')==='hani';
 function $(id){return document.getElementById(id)}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='s-'+id));window.scrollTo(0,0)}
 
 function used(){try{return Math.min(LIMIT,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){const m=document.cookie.match(/(?:^|; )hani_uni3_used_v1=(\d+)/);return m?Math.min(LIMIT,+m[1]):0}}
 function saveUsed(n){try{localStorage.setItem(KEY,String(n))}catch(e){} document.cookie=KEY+'='+n+'; Max-Age=31536000; Path=/hanitarot/uni3/; SameSite=Lax'}
-function remainText(){const left=unlock?LIMIT:LIMIT-used();$('remain').textContent=unlock?'검수용이라 횟수 제한 없이 볼 수 있어요 · 실제 서비스는 무료 총 3회예요':(left>0?'무료 체험 '+left+'회 남았어요':'무료 체험 3회를 다 썼어요');$('draw').disabled=left<=0||busy;const uc=$('usedConsult');if(uc)uc.hidden=!(left<=0)}
+function remainText(){const left=unlock?LIMIT:LIMIT-used();$('remain').textContent=unlock?'검수용이라 횟수 제한 없이 볼 수 있어요 · 실제 서비스는 무료 총 1회예요':(left>0?'무료 체험 '+left+'회 남았어요':'무료 체험 1회를 다 썼어요');$('draw').disabled=left<=0||busy;const uc=$('usedConsult');if(uc)uc.hidden=!(left<=0)}
 
 const chips=$('chips');
 TOPICS.forEach(t=>{const b=document.createElement('button');b.className='chip'+(t===topic?' on':'');b.type='button';b.innerHTML='<b>'+esc(t.name)+'</b>';b.onclick=()=>{topic=t;[...chips.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};chips.appendChild(b)});
@@ -2087,10 +2087,10 @@ function composeReading(uni,hw){
  }));
   const leftAfter=unlock?LIMIT:Math.max(0,LIMIT-(used()+1));
   const remainLine=unlock
-   ?'검수용이라 횟수 제한 없이 볼 수 있어요 · 실제 서비스는 무료 총 3회예요'
+   ?'검수용이라 횟수 제한 없이 볼 수 있어요 · 실제 서비스는 무료 총 1회예요'
    :leftAfter>0
    ?'무료 '+leftAfter+'회 남았어요, 다른 질문은 다시 뽑기로 보고 이 질문을 이어가려면 채널로 오세요'
-   :'무료 3회를 다 썼어요, 이어지는 질문은 채널로 오세요 · 문의 환영';
+   :'무료 1회를 다 썼어요, 이어지는 질문은 채널로 오세요 · 문의 환영';
   window.__summary='[하니타로 무료 체험 요약]\n주제: '+topic.name
    +(q?'\n질문: '+q:'')
    +'\n뽑은 카드: '+uni.map(c=>c.name).join(', ')+' + 화선 '+hw.name
@@ -2493,7 +2493,7 @@ $('draw').onclick=async()=>{
 };
 $('btn-quit').onclick=again;
 const VER='uni3 2026-12-29d';window.__uni3ver=VER;
-if(unlock){const sm=document.querySelector('#s-intro .lead small');if(sm)sm.textContent='조금 더 자세한 · 검수용 · 실제 무료 총 3회 · '+VER}
+if(unlock){const sm=document.querySelector('#s-intro .lead small');if(sm)sm.textContent='조금 더 자세한 · 검수용 · 실제 무료 총 1회 · '+VER}
 remainText();
 </script>
 <script>
