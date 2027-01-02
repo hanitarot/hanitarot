@@ -345,15 +345,11 @@
     <details class="acc" id="acc-guide">
       <summary class="acc-head">
         <span class="acc-dot" aria-hidden="true"></span>
-        <span class="acc-t"><b id="sec-guide">상담 안내 · 가격표</b><small>비용 · 진행 방식</small></span>
+        <span class="acc-t"><b id="sec-guide">상담 안내 · 가격표</b></span>
         <span class="acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="acc-body">
         <div class="btn btn-guide">
-          <button class="guide-head" id="open-notice" type="button" aria-haspopup="dialog" aria-controls="lightbox">
-            <span class="bt"><b>상담 안내 · 자격 · 가격표</b><small>진행 방식 · 타로 수강 · 상담 비용 미리보기</small></span>
-            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-          </button>
           <div class="guide-thumbs">
             <button class="guide-thumb" type="button" data-slide="0" aria-label="상담 안내 1장 크게 보기"><img src="../assets/counseling-1.jpg" alt="" width="1254" height="1254" draggable="false"></button>
             <button class="guide-thumb" type="button" data-slide="1" aria-label="상담 안내 2장 · 타로 수강 크게 보기"><img src="../assets/counseling-2.jpg" alt="" width="1254" height="1254" draggable="false"></button>
@@ -640,7 +636,8 @@
   /* ── 상담 안내 · 가격표 3장 라이트박스 ── */
   var guideLb = createLightbox(document.getElementById('lightbox'));
   guideLb.adopt();
-  document.getElementById('open-notice').addEventListener('click', function () { guideLb.open(0); });
+  var guideOpenBtn = document.getElementById('open-notice');
+  if (guideOpenBtn) guideOpenBtn.addEventListener('click', function () { guideLb.open(0); });
   Array.prototype.forEach.call(document.querySelectorAll('.guide-thumb'), function (el) {
     el.addEventListener('click', function () { guideLb.open(parseInt(el.getAttribute('data-slide'), 10) || 0); });
   });
